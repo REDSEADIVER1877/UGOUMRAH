@@ -1,0 +1,54 @@
+[
+  {
+    "id": "pkg-1",
+    "slug": "essential-umrah-7-day",
+    "title": "Essential Umrah — 7 Days",
+    "location": "Makkah & Madinah",
+    "duration": "7 days",
+    "price": 1450,
+    "currency": "USD",
+    "rating": 4.7,
+    "image": "https://images.unsplash.com/photo-1591604442262-6a7f04b1f5f9?q=80&w=1200",
+    "description": "A focused week covering both holy cities with comfortable 3-star hotels and guided rituals support.",
+    "highlights": ["Return flights", "3-star hotels", "Ziyarat tours", "Visa included"]
+  },
+  {
+    "id": "pkg-2",
+    "slug": "premium-umrah-10-day",
+    "title": "Premium Umrah — 10 Days",
+    "location": "Makkah & Madinah",
+    "duration": "10 days",
+    "price": 2650,
+    "currency": "USD",
+    "rating": 4.9,
+    "image": "https://images.unsplash.com/photo-1519817650390-64a93db51149?q=80&w=1200",
+    "description": "Extended stay with 5-star hotels within walking distance of the Haram and Prophet's Mosque.",
+    "highlights": ["5-star hotels", "Haram-view rooms", "Private transfers", "24/7 concierge"]
+  },
+  {
+    "id": "pkg-3",
+    "slug": "family-umrah-14-day",
+    "title": "Family Umrah — 14 Days",
+    "location": "Makkah, Madinah & Jeddah",
+    "duration": "14 days",
+    "price": 3900,
+    "currency": "USD",
+    "rating": 4.8,
+    "image": "https://images.unsplash.com/photo-1564769662040-cf07ba667a92?q=80&w=1200",
+    "description": "A relaxed pace built for families, with connecting rooms, kid-friendly transfers, and a Jeddah stopover.",
+    "highlights": ["Connecting rooms", "Family transfers", "Jeddah city tour", "Dedicated coordinator"]
+  },
+  {
+    "id": "pkg-4",
+    "slug": "ramadan-umrah-special",
+    "title": "Ramadan Umrah Special",
+    "location": "Makkah & Madinah",
+    "duration": "12 days",
+    "price": 4200,
+    "currency": "USD",
+    "rating": 5,
+    "image": "https://images.unsplash.com/photo-1604580864964-0462f5d5b1a8?q=80&w=1200",
+    "description": "Experience the holy month in the holy cities, with Iftar arrangements and Laylat al-Qadr guidance.",
+    "highlights": ["Iftar included", "Taraweeh access", "Premium hotels", "Priority visa processing"]
+  }
+]

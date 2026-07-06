@@ -1,0 +1,38 @@
+{
+  "groups": [
+    {
+      "title": "Explore",
+      "links": [
+        { "label": "Packages", "href": "/packages" },
+        { "label": "Hotels", "href": "/hotels" },
+        { "label": "Tours", "href": "/tours" },
+        { "label": "Umrah+", "href": "/umrah-plus" }
+      ]
+    },
+    {
+      "title": "Services",
+      "links": [
+        { "label": "Transfers", "href": "/transfers" },
+        { "label": "Visa Services", "href": "/visa" },
+        { "label": "AI Concierge", "href": "/ai-concierge" },
+        { "label": "Pilgrim Wallet", "href": "/pilgrim-wallet" }
+      ]
+    },
+    {
+      "title": "Holy Cities",
+      "links": [
+        { "label": "Makkah", "href": "/makkah" },
+        { "label": "Madinah", "href": "/madinah" }
+      ]
+    },
+    {
+      "title": "Company",
+      "links": [
+        { "label": "About Us", "href": "/about" },
+        { "label": "Contact", "href": "/contact" },
+        { "label": "B2B Portal", "href": "/login" }
+      ]
+    }
+  ],
+  "copyright": "\u00a9 2026 UGOUmrah. All rights reserved."
+}

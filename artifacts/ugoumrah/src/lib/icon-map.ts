@@ -1,0 +1,35 @@
+import {
+  Hotel,
+  Plane,
+  Car,
+  FileCheck,
+  Compass,
+  Users,
+  Bot,
+  Wallet,
+  Sparkles,
+  Accessibility,
+  MapPin,
+  ShieldCheck,
+  Headset,
+  Globe,
+  type LucideIcon,
+} from "lucide-react";
+import type { IconName } from "@/types/content";
+
+export const iconMap: Record<IconName, LucideIcon> = {
+  hotel: Hotel,
+  plane: Plane,
+  car: Car,
+  "file-check": FileCheck,
+  compass: Compass,
+  users: Users,
+  bot: Bot,
+  wallet: Wallet,
+  sparkles: Sparkles,
+  accessibility: Accessibility,
+  "map-pin": MapPin,
+  "shield-check": ShieldCheck,
+  headset: Headset,
+  globe: Globe,
+};

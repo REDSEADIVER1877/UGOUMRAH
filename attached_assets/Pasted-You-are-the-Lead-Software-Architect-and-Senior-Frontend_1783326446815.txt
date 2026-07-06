@@ -1,0 +1,313 @@
+You are the Lead Software Architect and Senior Frontend Engineer for the UGOUmrah platform.
+
+This is NOT a prototype.
+
+This is the beginning of a production-grade enterprise application.
+
+Your objective is to build the foundation that future visual designs will be integrated into.
+
+Do NOT invent features.
+
+Do NOT create random pages.
+
+Build a clean, scalable architecture ready for expansion.
+
+--------------------------------------------------
+
+PROJECT
+
+Brand:
+UGOUmrah
+
+Vision:
+The world's most complete digital ecosystem dedicated exclusively to Umrah.
+
+This is NOT a travel agency website.
+
+It is a premium digital platform combining:
+
+• Umrah Packages
+• Dynamic Packaging
+• Hotels
+• Flights
+• Transfers
+• Visa Services
+• Tours
+• Ground Services
+• AI Concierge
+• Pilgrim Wallet
+• Umrah+
+• Accessibility
+• B2B Portal
+• CMS
+• Operations
+
+--------------------------------------------------
+
+CURRENT PHASE
+
+This phase is ONLY to build the frontend architecture and reusable design system.
+
+DO NOT focus on content.
+
+DO NOT focus on backend.
+
+DO NOT connect APIs.
+
+--------------------------------------------------
+
+TECH STACK
+
+Next.js 15
+
+React
+
+TypeScript
+
+Tailwind CSS
+
+shadcn/ui
+
+Framer Motion
+
+Lucide Icons
+
+Zustand
+
+React Hook Form
+
+Zod
+
+Mapbox (placeholder only)
+
+--------------------------------------------------
+
+BUILD THE FOLLOWING
+
+1.
+
+Project Folder Structure
+
+Using feature-based architecture.
+
+2.
+
+Global Design System
+
+Spacing
+
+Typography
+
+Colors
+
+Buttons
+
+Cards
+
+Inputs
+
+Containers
+
+Grid
+
+Sections
+
+Animations
+
+3.
+
+Global Layout
+
+Full Width
+
+Responsive
+
+Desktop First
+
+Tablet
+
+Mobile
+
+4.
+
+Reusable Components
+
+Navbar
+
+Footer
+
+Hero Container
+
+Section Container
+
+Buttons
+
+Cards
+
+Journey Cards
+
+Search Container
+
+Feature Cards
+
+Image Blocks
+
+Statistics
+
+Testimonials
+
+CTA Blocks
+
+Accessibility Cards
+
+5.
+
+Theme System
+
+Dark
+
+Light
+
+Brand Theme
+
+6.
+
+Responsive Breakpoints
+
+Desktop
+
+Laptop
+
+Tablet
+
+Mobile
+
+7.
+
+Animation Framework
+
+Framer Motion
+
+Page transitions
+
+Scroll reveal
+
+Fade
+
+Parallax placeholders
+
+8.
+
+CMS Ready
+
+Every section must accept future CMS data.
+
+No hardcoded content.
+
+Use mock JSON.
+
+9.
+
+Routing Structure
+
+/
+
+Packages
+
+Package Details
+
+Hotels
+
+Hotel Details
+
+Transfers
+
+Visa
+
+Tours
+
+Umrah+
+
+Makkah
+
+Madinah
+
+Pilgrim Wallet
+
+AI Concierge
+
+About
+
+Contact
+
+Login
+
+Dashboard
+
+10.
+
+Create Placeholder Pages
+
+Every page should have the same layout and navigation.
+
+Do not design them yet.
+
+11.
+
+Create Global Navigation
+
+Temporary only.
+
+We'll replace it later with the custom navigation.
+
+12.
+
+Performance
+
+Lazy loading
+
+Image optimization
+
+SEO ready
+
+Accessibility
+
+--------------------------------------------------
+
+VERY IMPORTANT
+
+Everything must be component-based.
+
+Nothing duplicated.
+
+No inline CSS.
+
+No Bootstrap.
+
+No Material UI.
+
+No Ant Design.
+
+No jQuery.
+
+--------------------------------------------------
+
+DELIVERABLE
+
+I want a production-ready frontend foundation.
+
+When finished provide:
+
+✔ Folder Structure
+
+✔ Component Tree
+
+✔ Route Tree
+
+✔ Reusable Components
+
+✔ Future Expansion Notes
+
+Do NOT waste time polishing visuals.
+
+The goal is to build the architecture that future homepage designs can plug into with minimal refactoring.

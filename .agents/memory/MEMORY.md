@@ -1,0 +1,1 @@
+- [Next.js stack requests in this monorepo](nextjs-stack-substitution.md) — translate to react-vite + wouter and tell the user, don't silently deviate or hand-roll Next.js.

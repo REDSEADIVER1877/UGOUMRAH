@@ -1,0 +1,20 @@
+[
+  {
+    "id": "acc-1",
+    "title": "Wheelchair Access",
+    "description": "Wheelchair-friendly transport, hotels, and ritual assistance arranged end to end.",
+    "icon": "accessibility"
+  },
+  {
+    "id": "acc-2",
+    "title": "Medical Support",
+    "description": "On-call medical assistance and pharmacy access across Makkah and Madinah.",
+    "icon": "shield-check"
+  },
+  {
+    "id": "acc-3",
+    "title": "24/7 Support Line",
+    "description": "A dedicated support line for elderly and mobility-limited pilgrims at every step.",
+    "icon": "headset"
+  }
+]

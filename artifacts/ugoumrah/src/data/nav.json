@@ -1,0 +1,14 @@
+[
+  { "label": "Packages", "href": "/packages" },
+  { "label": "Hotels", "href": "/hotels" },
+  { "label": "Transfers", "href": "/transfers" },
+  { "label": "Visa", "href": "/visa" },
+  { "label": "Tours", "href": "/tours" },
+  { "label": "Umrah+", "href": "/umrah-plus" },
+  { "label": "Makkah", "href": "/makkah" },
+  { "label": "Madinah", "href": "/madinah" },
+  { "label": "AI Concierge", "href": "/ai-concierge" },
+  { "label": "Pilgrim Wallet", "href": "/pilgrim-wallet" },
+  { "label": "About", "href": "/about" },
+  { "label": "Contact", "href": "/contact" }
+]

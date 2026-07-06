@@ -1,0 +1,72 @@
+[
+  {
+    "id": "packages",
+    "title": "Umrah Packages",
+    "description": "Curated, all-inclusive journeys with flights, hotels, and ground services bundled together.",
+    "icon": "compass",
+    "href": "/packages"
+  },
+  {
+    "id": "dynamic-packaging",
+    "title": "Dynamic Packaging",
+    "description": "Build a journey piece by piece — flights, hotels, and transfers combined your way.",
+    "icon": "sparkles",
+    "href": "/packages"
+  },
+  {
+    "id": "hotels",
+    "title": "Hotels",
+    "description": "Stay steps from the Haram in Makkah and the Prophet's Mosque in Madinah.",
+    "icon": "hotel",
+    "href": "/hotels"
+  },
+  {
+    "id": "flights",
+    "title": "Flights",
+    "description": "Direct and connecting flights to Jeddah and Madinah from anywhere in the world.",
+    "icon": "plane",
+    "href": "/packages"
+  },
+  {
+    "id": "transfers",
+    "title": "Transfers",
+    "description": "Private and shared ground transport between airports, hotels, and the holy sites.",
+    "icon": "car",
+    "href": "/transfers"
+  },
+  {
+    "id": "visa",
+    "title": "Visa Services",
+    "description": "End-to-end Umrah visa processing with document guidance and status tracking.",
+    "icon": "file-check",
+    "href": "/visa"
+  },
+  {
+    "id": "tours",
+    "title": "Tours",
+    "description": "Guided historical and spiritual tours across Makkah, Madinah, and beyond.",
+    "icon": "globe",
+    "href": "/tours"
+  },
+  {
+    "id": "ai-concierge",
+    "title": "AI Concierge",
+    "description": "A always-available assistant for planning, rituals guidance, and itinerary changes.",
+    "icon": "bot",
+    "href": "/ai-concierge"
+  },
+  {
+    "id": "pilgrim-wallet",
+    "title": "Pilgrim Wallet",
+    "description": "One wallet for bookings, spending, and refunds across the entire journey.",
+    "icon": "wallet",
+    "href": "/pilgrim-wallet"
+  },
+  {
+    "id": "accessibility",
+    "title": "Accessibility",
+    "description": "Wheelchair access, mobility support, and assisted services for every pilgrim.",
+    "icon": "accessibility",
+    "href": "/umrah-plus"
+  }
+]

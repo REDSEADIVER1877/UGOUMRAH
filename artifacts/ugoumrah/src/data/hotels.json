@@ -1,0 +1,54 @@
+[
+  {
+    "id": "htl-1",
+    "slug": "swissotel-al-maqam-makkah",
+    "name": "Swissotel Al Maqam Makkah",
+    "city": "Makkah",
+    "distanceToHaram": "80m",
+    "rating": 4.6,
+    "pricePerNight": 220,
+    "currency": "USD",
+    "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1200",
+    "amenities": ["Haram view", "Breakfast included", "Free WiFi", "24h front desk"],
+    "description": "Steps from the Haram with panoramic views of the Kaaba from select rooms."
+  },
+  {
+    "id": "htl-2",
+    "slug": "pullman-zamzam-madinah",
+    "name": "Pullman Zamzam Madinah",
+    "city": "Madinah",
+    "distanceToHaram": "50m",
+    "rating": 4.7,
+    "pricePerNight": 190,
+    "currency": "USD",
+    "image": "https://images.unsplash.com/photo-1542206395-9feb3edaa68d?q=80&w=1200",
+    "amenities": ["Mosque view", "Airport shuttle", "Family rooms", "Concierge"],
+    "description": "A short walk from the Prophet's Mosque with dedicated pilgrim services."
+  },
+  {
+    "id": "htl-3",
+    "slug": "hilton-suites-makkah",
+    "name": "Hilton Suites Makkah",
+    "city": "Makkah",
+    "distanceToHaram": "300m",
+    "rating": 4.4,
+    "pricePerNight": 140,
+    "currency": "USD",
+    "image": "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=1200",
+    "amenities": ["Free WiFi", "Restaurant", "Prayer room", "Laundry"],
+    "description": "A comfortable, value-driven stay a short shuttle ride from the Grand Mosque."
+  },
+  {
+    "id": "htl-4",
+    "slug": "anwar-al-madinah-mövenpick",
+    "name": "Anwar Al Madinah Mövenpick",
+    "city": "Madinah",
+    "distanceToHaram": "20m",
+    "rating": 4.8,
+    "pricePerNight": 260,
+    "currency": "USD",
+    "image": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?q=80&w=1200",
+    "amenities": ["Direct mosque access", "Rooftop dining", "Spa", "Business center"],
+    "description": "Directly connected to the Prophet's Mosque plaza — the closest possible stay in Madinah."
+  }
+]

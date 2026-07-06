@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "fvP7VQAG-6mV8FnTBSRb7"
+uri = "file://replit.md"
+type = "text"
+title = "UGOUmrah Architecture Overview"

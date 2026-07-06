@@ -1,0 +1,288 @@
+==================================================
+UGOUMRAH DESIGN LANGUAGE (MANDATORY)
+==================================================
+
+The visual language of UGOUmrah is one of the project's biggest differentiators.
+
+This platform must NEVER resemble a travel agency website.
+
+It must feel like a premium digital luxury product with spiritual elegance.
+
+The design language combines:
+
+• Apple
+• Aman Resorts
+• Four Seasons
+• Airbnb
+• Stripe
+• Notion
+
+while expressing the calm and dignity of the Umrah journey.
+
+--------------------------------------------------
+
+DESIGN PRINCIPLES
+
+Every screen must communicate:
+
+Calm
+
+Trust
+
+Elegance
+
+Premium Quality
+
+Spiritual Journey
+
+Luxury Hospitality
+
+Confidence
+
+Simplicity
+
+Every design decision should reduce stress and make the pilgrim feel cared for.
+
+--------------------------------------------------
+
+VISUAL STYLE
+
+Full-width layouts
+
+Large cinematic photography
+
+Editorial typography
+
+Minimal interface
+
+Luxury spacing
+
+Soft shadows
+
+Premium glassmorphism
+
+Large rounded corners
+
+Smooth gradients
+
+Immersive storytelling
+
+No visual clutter
+
+No crowded interfaces
+
+No generic dashboards
+
+--------------------------------------------------
+
+WHITE SPACE
+
+Whitespace is part of the design.
+
+Never try to fill empty space.
+
+Allow content to breathe.
+
+Premium websites always feel spacious.
+
+--------------------------------------------------
+
+TYPOGRAPHY
+
+Headlines
+
+Elegant Serif
+
+Large
+
+Editorial
+
+Luxurious
+
+Body
+
+Modern Sans Serif
+
+Simple
+
+Highly readable
+
+Comfortable spacing
+
+--------------------------------------------------
+
+COLOR LANGUAGE
+
+Midnight Navy
+
+The color of confidence, depth and spirituality.
+
+Warm Ivory
+
+Calm reading experience.
+
+Heritage Gold
+
+Represents light.
+
+Use sparingly.
+
+White
+
+Luxury whitespace.
+
+Soft Grey
+
+Structure.
+
+Logo Blue
+
+Accent only.
+
+Never dominate the interface.
+
+--------------------------------------------------
+
+MOTION
+
+Motion must feel expensive.
+
+Everything should move slowly and naturally.
+
+Preferred animations:
+
+Fade
+
+Reveal
+
+Slide
+
+Depth
+
+Glass transitions
+
+Parallax
+
+Micro-interactions
+
+Avoid flashy animations.
+
+--------------------------------------------------
+
+CARD DESIGN
+
+Large rounded corners.
+
+Soft shadows.
+
+Floating appearance.
+
+Subtle gradients.
+
+Cards should look collectible rather than functional.
+
+--------------------------------------------------
+
+BUTTONS
+
+Large
+
+Comfortable
+
+Elegant
+
+No aggressive colors.
+
+Primary CTA:
+
+Midnight Navy
+
+Secondary:
+
+Warm Ivory with Navy border.
+
+Gold reserved for premium actions.
+
+--------------------------------------------------
+
+ICONS
+
+Use Lucide Icons only.
+
+Minimal.
+
+Consistent stroke width.
+
+Never mix icon libraries.
+
+--------------------------------------------------
+
+IMAGERY
+
+Every image should feel cinematic.
+
+Blue hour.
+
+Golden hour.
+
+Authentic pilgrims.
+
+Real Saudi landscapes.
+
+Luxury hotels.
+
+Beautiful architecture.
+
+No stock-photo feeling.
+
+--------------------------------------------------
+
+ACCESSIBILITY
+
+Accessibility is part of the design.
+
+Not a settings page.
+
+Accessibility options should integrate naturally throughout the experience.
+
+--------------------------------------------------
+
+RESPONSIVE PHILOSOPHY
+
+Desktop First
+
+Tablet Optimized
+
+Mobile Native
+
+The mobile app should feel like a companion to the pilgrimage.
+
+Not simply a smaller website.
+
+--------------------------------------------------
+
+COMPONENT PHILOSOPHY
+
+Every UI element must be reusable.
+
+Everything should be built as independent components.
+
+Nothing duplicated.
+
+Everything CMS-ready.
+
+--------------------------------------------------
+
+QUALITY STANDARD
+
+Every page should feel worthy of being featured on:
+
+Awwwards
+
+CSS Design Awards
+
+FWA
+
+Behance
+
+The objective is to create one of the most beautiful travel and pilgrimage platforms ever built.

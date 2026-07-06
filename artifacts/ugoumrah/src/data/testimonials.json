@@ -1,0 +1,23 @@
+[
+  {
+    "id": "test-1",
+    "name": "Amina Yusuf",
+    "location": "London, UK",
+    "quote": "Every detail was handled — from visa to transfers. I could focus entirely on my worship.",
+    "rating": 5
+  },
+  {
+    "id": "test-2",
+    "name": "Farhan Malik",
+    "location": "Toronto, Canada",
+    "quote": "The AI Concierge answered questions at 3am when I was anxious about my flight change.",
+    "rating": 5
+  },
+  {
+    "id": "test-3",
+    "name": "Sara Ahmed",
+    "location": "Jakarta, Indonesia",
+    "quote": "Booking for my parents was simple, and the accessibility support made their trip possible.",
+    "rating": 4.8
+  }
+]
