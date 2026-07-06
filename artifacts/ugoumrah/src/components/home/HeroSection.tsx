@@ -36,11 +36,11 @@ export function HeroSection({ info }: HeroSectionProps) {
       </motion.div>
       <div
         className="absolute inset-0"
-        style={{ background: "linear-gradient(180deg, rgba(8,15,24,.85) 0%, rgba(8,15,24,.55) 100%)" }}
+        style={{ background: "linear-gradient(180deg, rgba(10,29,43,.85) 0%, rgba(10,29,43,.55) 100%)" }}
       />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-col gap-10 px-6 pb-24 sm:px-12">
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col gap-10 px-6 pb-24 sm:px-12">
+        <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}

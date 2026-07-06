@@ -327,7 +327,7 @@
  * collide with the app-wide shadcn theme tokens used elsewhere.
  */
 :root {
-  --home-bg-primary: #08131f;
+  --home-bg-primary: #0a1d2b;
   --home-bg-secondary: #111827;
   --home-bg-card: rgba(17, 24, 39, 0.6);
   --home-text-primary: #ffffff;

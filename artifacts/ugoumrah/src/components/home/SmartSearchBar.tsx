@@ -78,7 +78,7 @@ export function SmartSearchBar() {
   ];
 
   return (
-    <div className="relative z-20 -mt-16 w-full px-6 sm:-mt-20 sm:px-12">
+    <div className="relative z-20 mx-auto -mt-[48px] w-full max-w-[1440px] px-6 sm:px-12">
       <motion.form
         onSubmit={handleSubmit}
         initial={{ opacity: 0, y: 30 }}

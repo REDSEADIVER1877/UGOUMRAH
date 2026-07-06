@@ -71,10 +71,10 @@ export function Navbar() {
       style={
         transparent
           ? undefined
-          : { background: "rgba(8, 19, 31, 0.75)", borderBottom: "1px solid var(--home-border-glass)" }
+          : { background: "rgba(10, 29, 43, 0.75)", borderBottom: "1px solid var(--home-border-glass)" }
       }
     >
-      <div className="mx-auto flex h-full max-w-[1600px] items-center justify-between px-6 sm:px-12">
+      <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-6 sm:px-12">
         <Link href="/" className="flex items-center" style={{ height: 46 }}>
           <span className="font-serif text-2xl font-medium tracking-tight text-[var(--home-text-primary)]">
             UGOUmrah
