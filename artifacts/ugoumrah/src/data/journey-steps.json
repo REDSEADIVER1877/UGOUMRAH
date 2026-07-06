@@ -1,0 +1,58 @@
+[
+  {
+    "id": "plan",
+    "step": 1,
+    "title": "Plan",
+    "description": "Tell us your dates, group size, and preferences — we shape a journey around you.",
+    "icon": "compass",
+    "image": "https://images.pexels.com/photos/17184744/pexels-photo-17184744/free-photo-of-compass-on-the-background-of-the-map-travel-concept-route-planning-find-your-direction-in-life.jpeg?auto=compress&cs=tinysrgb&w=1200"
+  },
+  {
+    "id": "book",
+    "step": 2,
+    "title": "Book",
+    "description": "Packages, hotels, and flights reserved together, confirmed in minutes.",
+    "icon": "file-check",
+    "image": "https://images.unsplash.com/photo-1653795163859-9ee39ecc6d62?fm=jpg&q=80&w=1200&auto=format&fit=crop"
+  },
+  {
+    "id": "prepare",
+    "step": 3,
+    "title": "Prepare",
+    "description": "Visa, documents, and a personal checklist — handled well before you fly.",
+    "icon": "shield-check",
+    "image": "https://images.pexels.com/photos/9185882/pexels-photo-9185882.jpeg?auto=compress&cs=tinysrgb&w=1200"
+  },
+  {
+    "id": "travel",
+    "step": 4,
+    "title": "Travel",
+    "description": "Private transfers meet you at the airport and move you between cities with ease.",
+    "icon": "plane",
+    "image": "https://images.unsplash.com/photo-1548017968-fd5d9c7a9170?fm=jpg&q=80&w=1200&auto=format&fit=crop"
+  },
+  {
+    "id": "perform",
+    "step": 5,
+    "title": "Perform Umrah",
+    "description": "Guided rites in Makkah, with quiet, unhurried time before the Kaaba.",
+    "icon": "sparkles",
+    "image": "https://images.unsplash.com/photo-1565330770968-0240c0046ce3?fm=jpg&q=80&w=1200&auto=format&fit=crop"
+  },
+  {
+    "id": "ziyarat",
+    "step": 6,
+    "title": "Ziyarat",
+    "description": "Visit the sacred sites of Madinah and the historic corners of the Hijaz.",
+    "icon": "map-pin",
+    "image": "https://images.unsplash.com/photo-1523151164408-6540213bd2c8?fm=jpg&q=80&w=1200&auto=format&fit=crop"
+  },
+  {
+    "id": "return",
+    "step": 7,
+    "title": "Return Home",
+    "description": "A smooth departure, and a concierge on call for whatever you need next.",
+    "icon": "headset",
+    "image": "https://images.unsplash.com/photo-1741813203115-e4a83fc6e9d5?fm=jpg&q=80&w=1200&auto=format&fit=crop"
+  }
+]

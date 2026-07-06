@@ -1,0 +1,37 @@
+[
+  {
+    "id": "alula",
+    "name": "AlUla",
+    "tagline": "Ancient tombs, living desert",
+    "image": "https://images.pexels.com/photos/29436403/pexels-photo-29436403/free-photo-of-elephant-rock-in-alula-saudi-arabia-landscape.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "href": "/umrah-plus"
+  },
+  {
+    "id": "red-sea",
+    "name": "Red Sea",
+    "tagline": "Untouched reefs, private islands",
+    "image": "https://images.pexels.com/photos/5967950/pexels-photo-5967950.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "href": "/umrah-plus"
+  },
+  {
+    "id": "jeddah",
+    "name": "Jeddah",
+    "tagline": "Historic corniche, modern soul",
+    "image": "https://images.squarespace-cdn.com/content/v1/5c6dbaa90490793de81cd392/864e29ec-9640-48cf-8dfb-ee41b7f23c57/jeddah+corniche+mosque.JPG",
+    "href": "/umrah-plus"
+  },
+  {
+    "id": "taif",
+    "name": "Taif",
+    "tagline": "Rose gardens in the highlands",
+    "image": "https://images.pexels.com/photos/14325910/pexels-photo-14325910.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "href": "/umrah-plus"
+  },
+  {
+    "id": "riyadh",
+    "name": "Riyadh",
+    "tagline": "A capital reimagined",
+    "image": "https://images.pexels.com/photos/35761/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=1200",
+    "href": "/umrah-plus"
+  }
+]

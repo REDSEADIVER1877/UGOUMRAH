@@ -1,1 +1,2 @@
 - [Next.js stack requests in this monorepo](nextjs-stack-substitution.md) — translate to react-vite + wouter and tell the user, don't silently deviate or hand-roll Next.js.
+- [Fixed glass Navbar overlay padding](fixed-navbar-overlay-padding.md) — a fixed transparent-over-hero Navbar needs page-level top padding on every non-hero route or content is clipped.

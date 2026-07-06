@@ -105,82 +105,85 @@
   --elevate-1: rgba(17,24,55, .035);
   --elevate-2: rgba(17,24,55, .08);
 
-  --background: hsl(40 33% 97%);
+  --background: hsl(40 60% 90%);
 
-  --foreground: hsl(222 45% 13%);
+  --foreground: hsl(205 62% 10%);
 
-  --border: hsl(222 14% 88%);
+  --border: hsl(205 18% 85%);
 
   --card: hsl(0 0% 100%);
 
-  --card-foreground: hsl(222 45% 13%);
+  --card-foreground: hsl(205 62% 10%);
 
-  --card-border: hsl(222 14% 91%);
+  --card-border: hsl(205 18% 89%);
 
-  --sidebar: hsl(222 47% 11%);
+  --sidebar: hsl(205 62% 8%);
 
-  --sidebar-foreground: hsl(40 30% 95%);
+  --sidebar-foreground: hsl(40 60% 94%);
 
-  --sidebar-border: hsl(222 32% 20%);
+  --sidebar-border: hsl(205 45% 16%);
 
-  --sidebar-primary: hsl(38 62% 58%);
+  --sidebar-primary: hsl(46 65% 52%);
 
-  --sidebar-primary-foreground: hsl(222 47% 10%);
+  --sidebar-primary-foreground: hsl(205 62% 8%);
 
-  --sidebar-accent: hsl(222 34% 18%);
+  --sidebar-accent: hsl(205 45% 15%);
 
-  --sidebar-accent-foreground: hsl(40 30% 95%);
+  --sidebar-accent-foreground: hsl(40 60% 94%);
 
-  --sidebar-ring: hsl(38 62% 58%);
+  --sidebar-ring: hsl(46 65% 52%);
 
   --popover: hsl(0 0% 100%);
 
-  --popover-foreground: hsl(222 45% 13%);
+  --popover-foreground: hsl(205 62% 10%);
 
-  --popover-border: hsl(222 14% 91%);
+  --popover-border: hsl(205 18% 89%);
 
-  --primary: hsl(222 47% 16%);
+  --primary: hsl(205 62% 10%);
 
-  --primary-foreground: hsl(40 33% 97%);
+  --primary-foreground: hsl(40 60% 95%);
 
-  --secondary: hsl(40 33% 95%);
+  --secondary: hsl(40 60% 95%);
 
-  --secondary-foreground: hsl(222 47% 16%);
+  --secondary-foreground: hsl(205 62% 10%);
 
-  --muted: hsl(220 14% 95%);
+  --muted: hsl(210 12% 94%);
 
-  --muted-foreground: hsl(222 12% 42%);
+  --muted-foreground: hsl(210 10% 38%);
 
-  --accent: hsl(38 55% 93%);
+  --accent: hsl(46 65% 92%);
 
-  --accent-foreground: hsl(32 55% 28%);
+  --accent-foreground: hsl(38 65% 26%);
 
   --destructive: hsl(0 62% 46%);
 
   --destructive-foreground: hsl(0 0% 100%);
 
-  --input: hsl(222 14% 88%);
-  --ring: hsl(222 47% 16%);
-  --chart-1: hsl(222 47% 30%);
-  --chart-2: hsl(38 62% 55%);
-  --chart-3: hsl(206 55% 46%);
+  --input: hsl(205 18% 85%);
+  --ring: hsl(205 62% 10%);
+  --chart-1: hsl(205 62% 24%);
+  --chart-2: hsl(46 65% 52%);
+  --chart-3: hsl(212 68% 52%);
   --chart-4: hsl(280 22% 52%);
   --chart-5: hsl(20 45% 50%);
 
+  /* Heritage Gold, UGOUmrah Blue, and Dark Charcoal are rare-use accents, not part of the primary theme scale. */
+  --heritage-gold: hsl(46 65% 52%);
   --logo-blue: hsl(212 68% 52%);
+  --charcoal: hsl(220 15% 14%);
 
   --app-font-sans: 'Inter', sans-serif;
-  --app-font-serif: 'Fraunces', Georgia, serif;
+  --app-font-serif: 'Playfair Display', Georgia, serif;
   --app-font-mono: Menlo, monospace;
   --radius: 1.1rem; /* large, editorial rounded corners */
-  --shadow-2xs: 0px 1px 2px 0px hsl(222 45% 15% / 0.04);
-  --shadow-xs: 0px 2px 4px 0px hsl(222 45% 15% / 0.05);
-  --shadow-sm: 0px 4px 8px -2px hsl(222 45% 15% / 0.06), 0px 1px 3px -1px hsl(222 45% 15% / 0.05);
-  --shadow: 0px 6px 16px -4px hsl(222 45% 15% / 0.07), 0px 2px 6px -2px hsl(222 45% 15% / 0.05);
-  --shadow-md: 0px 10px 24px -6px hsl(222 45% 15% / 0.09), 0px 4px 10px -4px hsl(222 45% 15% / 0.06);
-  --shadow-lg: 0px 20px 40px -10px hsl(222 45% 15% / 0.12), 0px 8px 16px -6px hsl(222 45% 15% / 0.07);
-  --shadow-xl: 0px 30px 60px -14px hsl(222 45% 15% / 0.16), 0px 12px 24px -8px hsl(222 45% 15% / 0.08);
-  --shadow-2xl: 0px 40px 80px -18px hsl(222 45% 15% / 0.2);
+  --shadow-2xs: 0px 1px 2px 0px hsl(205 62% 10% / 0.04);
+  --shadow-xs: 0px 2px 4px 0px hsl(205 62% 10% / 0.05);
+  --shadow-sm: 0px 4px 8px -2px hsl(205 62% 10% / 0.06), 0px 1px 3px -1px hsl(205 62% 10% / 0.05);
+  --shadow: 0px 6px 16px -4px hsl(205 62% 10% / 0.07), 0px 2px 6px -2px hsl(205 62% 10% / 0.05);
+  --shadow-md: 0px 10px 24px -6px hsl(205 62% 10% / 0.09), 0px 4px 10px -4px hsl(205 62% 10% / 0.06);
+  --shadow-lg: 0px 20px 40px -10px hsl(205 62% 10% / 0.12), 0px 8px 16px -6px hsl(205 62% 10% / 0.07);
+  --shadow-xl: 0px 30px 60px -14px hsl(205 62% 10% / 0.16), 0px 12px 24px -8px hsl(205 62% 10% / 0.08);
+  --shadow-2xl: 0px 40px 80px -18px hsl(205 62% 10% / 0.2);
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 
@@ -225,70 +228,72 @@
   --elevate-1: rgba(255,255,255, .04);
   --elevate-2: rgba(255,255,255, .09);
 
-  --background: hsl(222 47% 7%);
+  --background: hsl(205 62% 6%);
 
-  --foreground: hsl(40 28% 94%);
+  --foreground: hsl(40 40% 94%);
 
-  --border: hsl(222 30% 18%);
+  --border: hsl(205 40% 17%);
 
-  --card: hsl(222 42% 10%);
+  --card: hsl(205 55% 9%);
 
-  --card-foreground: hsl(40 28% 94%);
+  --card-foreground: hsl(40 40% 94%);
 
-  --card-border: hsl(222 30% 18%);
+  --card-border: hsl(205 40% 17%);
 
-  --sidebar: hsl(222 50% 5%);
+  --sidebar: hsl(205 65% 4%);
 
-  --sidebar-foreground: hsl(40 26% 93%);
+  --sidebar-foreground: hsl(40 40% 93%);
 
-  --sidebar-border: hsl(222 32% 15%);
+  --sidebar-border: hsl(205 40% 14%);
 
-  --sidebar-primary: hsl(38 62% 58%);
+  --sidebar-primary: hsl(46 65% 58%);
 
-  --sidebar-primary-foreground: hsl(222 47% 8%);
+  --sidebar-primary-foreground: hsl(205 62% 8%);
 
-  --sidebar-accent: hsl(222 32% 14%);
+  --sidebar-accent: hsl(205 40% 13%);
 
-  --sidebar-accent-foreground: hsl(40 26% 93%);
+  --sidebar-accent-foreground: hsl(40 40% 93%);
 
-  --sidebar-ring: hsl(38 62% 58%);
+  --sidebar-ring: hsl(46 65% 58%);
 
-  --popover: hsl(222 42% 10%);
+  --popover: hsl(205 55% 9%);
 
-  --popover-foreground: hsl(40 28% 94%);
+  --popover-foreground: hsl(40 40% 94%);
 
-  --popover-border: hsl(222 30% 18%);
+  --popover-border: hsl(205 40% 17%);
 
-  --primary: hsl(40 30% 92%);
+  --primary: hsl(40 45% 92%);
 
-  --primary-foreground: hsl(222 47% 10%);
+  --primary-foreground: hsl(205 62% 10%);
 
-  --secondary: hsl(222 30% 15%);
+  --secondary: hsl(205 40% 14%);
 
-  --secondary-foreground: hsl(40 28% 94%);
+  --secondary-foreground: hsl(40 40% 94%);
 
-  --muted: hsl(222 26% 15%);
+  --muted: hsl(205 35% 14%);
 
-  --muted-foreground: hsl(40 12% 68%);
+  --muted-foreground: hsl(40 15% 68%);
 
-  --accent: hsl(38 40% 20%);
+  --accent: hsl(46 45% 20%);
 
-  --accent-foreground: hsl(38 62% 72%);
+  --accent-foreground: hsl(46 65% 72%);
 
   --destructive: hsl(0 58% 52%);
 
   --destructive-foreground: hsl(0 0% 100%);
 
   /* Used as the border around inputs. Dark mode: Should be a border that is light enough to have high contrast when rendered on a --card background. More contrast than standard --border */
-  --input: hsl(222 30% 20%);
-  --ring: hsl(38 62% 58%);
-  --chart-1: hsl(40 30% 80%);
-  --chart-2: hsl(38 62% 58%);
-  --chart-3: hsl(206 55% 60%);
+  --input: hsl(205 40% 19%);
+  --ring: hsl(46 65% 58%);
+  --chart-1: hsl(40 45% 80%);
+  --chart-2: hsl(46 65% 58%);
+  --chart-3: hsl(212 68% 62%);
   --chart-4: hsl(280 22% 62%);
   --chart-5: hsl(20 45% 58%);
 
+  --heritage-gold: hsl(46 65% 58%);
   --logo-blue: hsl(212 70% 62%);
+  --charcoal: hsl(220 15% 90%);
 
   --shadow-2xs: 0px 1px 2px 0px hsl(0 0% 0% / 0.20);
   --shadow-xs: 0px 2px 4px 0px hsl(0 0% 0% / 0.24);
@@ -303,14 +308,14 @@
 
 /* BRAND THEME — Heritage Gold forward variant on top of light mode, selected via data-theme="brand" */
 .theme-brand {
-  --background: hsl(42 40% 96%);
-  --primary: hsl(38 62% 45%);
-  --primary-foreground: hsl(40 33% 98%);
-  --secondary: hsl(222 47% 16%);
-  --secondary-foreground: hsl(40 33% 98%);
-  --accent: hsl(38 55% 89%);
-  --accent-foreground: hsl(32 60% 26%);
-  --ring: hsl(38 62% 45%);
+  --background: hsl(42 55% 95%);
+  --primary: hsl(46 65% 45%);
+  --primary-foreground: hsl(40 60% 98%);
+  --secondary: hsl(205 62% 12%);
+  --secondary-foreground: hsl(40 60% 98%);
+  --accent: hsl(46 60% 89%);
+  --accent-foreground: hsl(38 65% 24%);
+  --ring: hsl(46 65% 45%);
 }
 
 @layer base {

@@ -44,11 +44,13 @@ A premium, multi-service Umrah platform — packages, hotels, transfers, visa, t
 
 ## Product
 
-UGOUmrah's frontend architecture foundation is in place: global design system (tokens, spacing, typography, theming), shared navigation/footer shell, and full route coverage for every planned service (packages, hotels, transfers, visa, tours, Umrah+, Makkah/Madinah city pages, AI concierge, pilgrim wallet, login, dashboard). Visual design has intentionally not been polished — this phase is structural.
+UGOUmrah's frontend architecture foundation is in place: global design system (tokens, spacing, typography, theming), shared navigation/footer shell, and full route coverage for every planned service (packages, hotels, transfers, visa, tours, Umrah+, Makkah/Madinah city pages, AI concierge, pilgrim wallet, login, dashboard).
+
+**Home page** has received a full luxury visual redesign (Apple/Aman Resorts/Four Seasons/Airbnb/Stripe/Notion-inspired, explicitly not a "travel agency" look): glass Navbar (transparent over the hero, crossfades to dark glass on scroll or on every other route), full-screen cinematic Hero with a floating glass prayer-time/date info card and Smart Search bar, Pilgrim Journey (7 steps), Featured Packages, Discover Makkah & Madinah, Umrah+ destinations, dark-glass AI Concierge preview, Accessibility, Why UGOUmrah stats, and a premium dark Midnight Navy Footer. All other pages still use the earlier structural/unpolished design (`PlaceholderPage`) and are intentionally out of scope until approved.
 
 ## User preferences
 
-_None recorded yet._
+- Redesign work should proceed page-by-page with explicit approval between pages — do not extend a homepage/page-specific redesign to other pages, the CMS, or the Dashboard without being asked.
 
 ## Gotchas
 

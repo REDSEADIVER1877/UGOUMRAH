@@ -1,0 +1,6 @@
+[
+  { "id": "m1", "role": "user", "text": "I have 9 days in November, traveling with my parents." },
+  { "id": "m2", "role": "assistant", "text": "A gentle pace suits that well — 4 nights Makkah, 3 nights Madinah, with a private transfer between. Shall I hold two Haram-view rooms?" },
+  { "id": "m3", "role": "user", "text": "Yes, and something calm for my father who uses a wheelchair." },
+  { "id": "m4", "role": "assistant", "text": "Noted. I'll route ground-floor access and reserved Tawaf assistance into the itinerary now." }
+]

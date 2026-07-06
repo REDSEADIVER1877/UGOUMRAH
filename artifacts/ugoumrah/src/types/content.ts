@@ -106,3 +106,55 @@ export interface FooterContent {
   groups: FooterLinkGroup[];
   copyright: string;
 }
+
+/** A single step in the 7-step pilgrim journey shown on the homepage. */
+export interface JourneyStepItem {
+  id: string;
+  step: number;
+  title: string;
+  description: string;
+  icon: IconName;
+  image: string;
+}
+
+/** Makkah / Madinah split-screen "Discover" cards. */
+export interface CityHighlightItem {
+  id: string;
+  city: "Makkah" | "Madinah";
+  title: string;
+  description: string;
+  image: string;
+  cta: CTAConfig;
+}
+
+/** Umrah+ destination cards (AlUla, Red Sea, Jeddah, Taif, Riyadh, ...). */
+export interface DestinationItem {
+  id: string;
+  name: string;
+  tagline: string;
+  image: string;
+  href: string;
+}
+
+/** Example exchange shown inside the AI Concierge chat mock. */
+export interface ConciergeMessageItem {
+  id: string;
+  role: "user" | "assistant";
+  text: string;
+}
+
+/** Static mock data for the hero's floating glass info card — no live APIs yet. */
+export interface PilgrimInfoSnapshot {
+  location: string;
+  hijriDate: string;
+  gregorianDate: string;
+  weather: {
+    tempC: number;
+    condition: string;
+  };
+  prayerTimes: {
+    name: string;
+    time: string;
+  }[];
+  nextPrayer: string;
+}

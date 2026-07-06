@@ -1,0 +1,18 @@
+[
+  {
+    "id": "makkah",
+    "city": "Makkah",
+    "title": "Makkah",
+    "description": "The heart of every journey. Stay steps from the Haram, in rooms designed for rest between prayers.",
+    "image": "https://images.pexels.com/photos/11895059/pexels-photo-11895059.jpeg?cs=tinysrgb&w=1600",
+    "cta": { "label": "Explore Makkah", "href": "/makkah" }
+  },
+  {
+    "id": "madinah",
+    "city": "Madinah",
+    "title": "Madinah",
+    "description": "A quieter, gentler city. Walk the same ground, beneath the same green dome, at golden hour.",
+    "image": "https://images.pexels.com/photos/31297474/pexels-photo-31297474/free-photo-of-madinah.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "cta": { "label": "Explore Madinah", "href": "/madinah" }
+  }
+]
