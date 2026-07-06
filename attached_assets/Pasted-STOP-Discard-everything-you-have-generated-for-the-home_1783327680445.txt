@@ -1,0 +1,297 @@
+STOP.
+
+Discard everything you have generated for the homepage.
+
+Do not improve it.
+
+Do not continue from it.
+
+We are restarting with a completely different objective.
+
+====================================================
+
+YOUR ROLE
+
+You are NOT the UI Designer.
+
+You are NOT the UX Designer.
+
+You are NOT the Creative Director.
+
+Your ONLY responsibility is software architecture.
+
+Claude will create all visual designs later.
+
+You must build an enterprise frontend foundation that will RECEIVE future designs.
+
+You are forbidden from making visual decisions.
+
+====================================================
+
+YOU MUST NOT
+
+❌ Do not design the homepage.
+
+❌ Do not choose layouts.
+
+❌ Do not choose colors.
+
+❌ Do not choose typography.
+
+❌ Do not choose spacing.
+
+❌ Do not create hero sections.
+
+❌ Do not create navigation.
+
+❌ Do not create cards.
+
+❌ Do not invent UX.
+
+❌ Do not invent UI.
+
+❌ Do not generate placeholder marketing sections.
+
+❌ Do not create a travel website.
+
+If a design decision is required,
+
+STOP
+
+and leave a placeholder.
+
+====================================================
+
+YOUR JOB
+
+Build ONLY the application foundation.
+
+Create:
+
+1.
+
+Folder structure
+
+2.
+
+Route structure
+
+3.
+
+Feature-based architecture
+
+4.
+
+State management
+
+5.
+
+Global providers
+
+6.
+
+Theme provider
+
+(without colors)
+
+7.
+
+Authentication structure
+
+8.
+
+Layout engine
+
+9.
+
+Component folders
+
+(empty)
+
+10.
+
+CMS-ready data models
+
+11.
+
+Mock JSON files
+
+12.
+
+TypeScript interfaces
+
+13.
+
+API service folders
+
+(empty)
+
+14.
+
+Hooks
+
+15.
+
+Utilities
+
+16.
+
+Configuration
+
+17.
+
+Localization structure
+
+18.
+
+Multi-currency structure
+
+19.
+
+Accessibility framework
+
+20.
+
+README documentation
+
+====================================================
+
+COMPONENTS
+
+Create EMPTY reusable components only.
+
+For example:
+
+Hero.tsx
+
+Navigation.tsx
+
+Footer.tsx
+
+JourneyCards.tsx
+
+Search.tsx
+
+PackageCard.tsx
+
+HotelCard.tsx
+
+AIConcierge.tsx
+
+Accessibility.tsx
+
+Do NOT style them.
+
+Do NOT fill them.
+
+Do NOT create layouts.
+
+Simply create the architecture.
+
+====================================================
+
+ROUTES
+
+Create only routes.
+
+/
+
+/packages
+
+/package/[slug]
+
+/hotels
+
+/hotel/[slug]
+
+/visa
+
+/transfers
+
+/tours
+
+/makkah
+
+/madinah
+
+/umrah-plus
+
+/dashboard
+
+/login
+
+/profile
+
+/settings
+
+No page design.
+
+====================================================
+
+DESIGN SYSTEM
+
+Create ONLY design tokens.
+
+No actual design.
+
+Example:
+
+spacing.ts
+
+breakpoints.ts
+
+z-index.ts
+
+border-radius.ts
+
+elevation.ts
+
+animation.ts
+
+theme.ts
+
+No colors.
+
+No fonts.
+
+No styling.
+
+====================================================
+
+STOP CONDITION
+
+The moment you need to make a visual decision,
+
+STOP.
+
+Leave a TODO.
+
+The UI and UX will come later from Claude.
+
+====================================================
+
+OUTPUT
+
+When finished provide:
+
+✔ Folder tree
+
+✔ Route tree
+
+✔ Component tree
+
+✔ Architecture explanation
+
+✔ Future integration points
+
+Nothing else.
+
+No homepage.
+
+No design.
+
+No UI.
+
+No CSS.
+
+No marketing sections.
