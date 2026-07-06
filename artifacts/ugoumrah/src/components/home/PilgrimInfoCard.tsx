@@ -20,16 +20,21 @@ export function PilgrimInfoCard({ info, className }: PilgrimInfoCardProps) {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: motionTokens.duration.slow, delay: 0.4, ease: motionTokens.ease.entrance }}
       className={
-        "w-full max-w-sm rounded-[1.75rem] border border-white/20 bg-white/10 p-6 text-white shadow-2xl backdrop-blur-2xl " +
+        "w-full max-w-sm rounded-[24px] border p-6 text-[var(--home-text-primary)] backdrop-blur-[20px] " +
         (className ?? "")
       }
+      style={{
+        background: "var(--home-bg-card)",
+        borderColor: "var(--home-border-glass)",
+        boxShadow: "var(--home-shadow-glass)",
+      }}
     >
       <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-sm text-white/80">
+        <div className="flex items-center gap-2 text-sm text-[var(--home-text-secondary)]">
           <MapPin className="h-4 w-4" />
           {info.location}
         </div>
-        <div className="flex items-center gap-1.5 text-sm text-white/80">
+        <div className="flex items-center gap-1.5 text-sm text-[var(--home-text-secondary)]">
           <Sun className="h-4 w-4" />
           {info.weather.tempC}°C
         </div>
@@ -37,15 +42,15 @@ export function PilgrimInfoCard({ info, className }: PilgrimInfoCardProps) {
 
       <div className="mt-4 flex items-baseline justify-between">
         <p className="font-serif text-xl">{info.hijriDate}</p>
-        <p className="text-xs text-white/60">{info.gregorianDate}</p>
+        <p className="text-xs text-[var(--home-text-muted)]">{info.gregorianDate}</p>
       </div>
 
-      <div className="mt-5 h-px w-full bg-white/15" />
+      <div className="mt-5 h-px w-full" style={{ background: "var(--home-border-glass)" }} />
 
       <div className="mt-5 flex items-center justify-between">
-        <span className="flex items-center gap-1.5 text-xs uppercase tracking-[0.2em] text-white/50">
-          <Moon className="h-3.5 w-3.5 text-[hsl(var(--heritage-gold))]" />
-          Next: {info.nextPrayer}
+        <span className="flex items-center gap-1.5 text-xs uppercase tracking-[0.2em] text-[var(--home-text-muted)]">
+          <Moon className="h-3.5 w-3.5 text-[var(--home-gold-primary)]" />
+          Next prayer: {info.nextPrayer} {info.prayerTimes.find((p) => p.name === info.nextPrayer)?.time}
         </span>
       </div>
 
@@ -53,19 +58,24 @@ export function PilgrimInfoCard({ info, className }: PilgrimInfoCardProps) {
         {info.prayerTimes.map((prayer) => (
           <div
             key={prayer.name}
-            className={
-              "flex flex-col items-center gap-1 rounded-2xl px-1 py-2 text-center " +
-              (prayer.name === info.nextPrayer
-                ? "bg-[hsl(var(--heritage-gold))]/20 ring-1 ring-[hsl(var(--heritage-gold))]/40"
-                : "")
+            className="flex flex-col items-center gap-1 rounded-[12px] px-1 py-2 text-center"
+            style={
+              prayer.name === info.nextPrayer
+                ? { background: "rgba(212, 175, 55, 0.15)", boxShadow: "inset 0 0 0 1px rgba(212, 175, 55, 0.35)" }
+                : undefined
             }
           >
-            <span className="text-[0.65rem] uppercase tracking-wide text-white/60">
+            <span className="text-[0.65rem] uppercase tracking-wide text-[var(--home-text-muted)]">
               {prayer.name}
             </span>
-            <span className="text-xs font-medium text-white">{prayer.time}</span>
+            <span className="text-xs font-medium text-[var(--home-text-primary)]">{prayer.time}</span>
           </div>
         ))}
+      </div>
+
+      <div className="mt-4 flex items-center justify-between text-xs text-[var(--home-text-secondary)]">
+        <span>{info.weather.condition}</span>
+        <span>Wind {info.weather.windKph} km/h</span>
       </div>
     </motion.div>
   );

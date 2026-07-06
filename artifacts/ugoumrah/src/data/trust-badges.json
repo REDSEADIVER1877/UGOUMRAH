@@ -1,0 +1,8 @@
+[
+  { "id": "millions", "title": "Trusted by Millions", "subtitle": "of Pilgrims", "icon": "users" },
+  { "id": "secure", "title": "100% Secure", "subtitle": "Payments", "icon": "shield-check" },
+  { "id": "support", "title": "24/7 Support", "subtitle": "Always Here", "icon": "headset" },
+  { "id": "price", "title": "Best Price", "subtitle": "Guarantee", "icon": "credit-card" },
+  { "id": "flexible", "title": "Flexible Booking", "subtitle": "Peace of Mind", "icon": "calendar-check" },
+  { "id": "values", "title": "Islamic Values", "subtitle": "First", "icon": "heart" }
+]

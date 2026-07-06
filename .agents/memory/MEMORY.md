@@ -1,2 +1,3 @@
 - [Next.js stack requests in this monorepo](nextjs-stack-substitution.md) — translate to react-vite + wouter and tell the user, don't silently deviate or hand-roll Next.js.
 - [Fixed glass Navbar overlay padding](fixed-navbar-overlay-padding.md) — a fixed transparent-over-hero Navbar needs page-level top padding on every non-hero route or content is clipped.
+- [Exact-reference color tokens vs shadcn theme](exact-reference-color-tokens.md) — when matching a pixel-exact design spec, add a separate raw-hex token namespace instead of reusing/renaming existing HSL shadcn tokens.

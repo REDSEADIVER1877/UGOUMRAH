@@ -1,14 +1,14 @@
 {
   "location": "Makkah, Saudi Arabia",
   "hijriDate": "16 Rajab 1447",
-  "gregorianDate": "6 July 2026",
-  "weather": { "tempC": 34, "condition": "Clear" },
+  "gregorianDate": "Thursday, 6 July 2026",
+  "weather": { "tempC": 32, "condition": "Clear sky", "windKph": 12 },
   "prayerTimes": [
     { "name": "Fajr", "time": "4:42 AM" },
     { "name": "Dhuhr", "time": "12:21 PM" },
     { "name": "Asr", "time": "3:47 PM" },
-    { "name": "Maghrib", "time": "7:02 PM" },
+    { "name": "Maghrib", "time": "6:15 PM" },
     { "name": "Isha", "time": "8:32 PM" }
   ],
-  "nextPrayer": "Asr"
+  "nextPrayer": "Maghrib"
 }

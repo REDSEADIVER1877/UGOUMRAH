@@ -38,7 +38,11 @@ export type IconName =
   | "map-pin"
   | "shield-check"
   | "headset"
-  | "globe";
+  | "globe"
+  | "package"
+  | "credit-card"
+  | "calendar-check"
+  | "heart";
 
 export interface FeatureItem {
   id: string;
@@ -117,14 +121,14 @@ export interface JourneyStepItem {
   image: string;
 }
 
-/** Makkah / Madinah split-screen "Discover" cards. */
+/** "Explore Saudi Arabia" carousel card. */
 export interface CityHighlightItem {
   id: string;
-  city: "Makkah" | "Madinah";
+  city: string;
   title: string;
-  description: string;
+  subtitle: string;
   image: string;
-  cta: CTAConfig;
+  href: string;
 }
 
 /** Umrah+ destination cards (AlUla, Red Sea, Jeddah, Taif, Riyadh, ...). */
@@ -151,10 +155,41 @@ export interface PilgrimInfoSnapshot {
   weather: {
     tempC: number;
     condition: string;
+    windKph: number;
   };
   prayerTimes: {
     name: string;
     time: string;
   }[];
   nextPrayer: string;
+}
+
+/** Quick-access icon link shown in the row below the hero search bar. */
+export interface QuickLinkItem {
+  id: string;
+  label: string;
+  subtitle: string;
+  icon: IconName;
+  href: string;
+}
+
+/** Trust/reassurance badge shown in the row above the footer. */
+export interface TrustBadgeItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  icon: IconName;
+}
+
+/** Suggested quick-reply chip shown under the AI Concierge chat preview. */
+export interface ConciergeQuickReply {
+  id: string;
+  label: string;
+}
+
+/** Mobile app download promo card content (App Store / Google Play). */
+export interface AppPromoContent {
+  title: string;
+  description: string;
+  screenshots: string[];
 }

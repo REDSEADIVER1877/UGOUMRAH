@@ -1,0 +1,465 @@
+STOP.
+
+The attached homepage image is NOT inspiration.
+
+It is the OFFICIAL DESIGN SPECIFICATION for the UGOUmrah homepage.
+
+Your mission is NOT to redesign it.
+
+Your mission is to recreate it as accurately as technically possible.
+
+====================================================
+
+PROJECT
+
+UGOUmrah
+
+The World's Most Complete Digital Umrah Platform
+
+====================================================
+
+YOUR ROLE
+
+You are NOT a designer.
+
+You are an expert Frontend Engineer.
+
+Pretend a Senior UI Designer has already approved this design.
+
+Your responsibility is to convert it into a responsive, production-quality webpage.
+
+DO NOT improve the design.
+
+DO NOT simplify the design.
+
+DO NOT modernize the design.
+
+DO NOT replace layouts.
+
+DO NOT invent anything.
+
+====================================================
+
+THE ATTACHED IMAGE IS THE SOURCE OF TRUTH.
+
+Everything should follow it:
+
+Layout
+
+Spacing
+
+Hierarchy
+
+Colors
+
+Typography
+
+Glass cards
+
+Rounded corners
+
+Search bar
+
+Hero layout
+
+Floating prayer card
+
+Destination cards
+
+Mobile preview
+
+Footer
+
+Section spacing
+
+Animations
+
+Everything.
+
+====================================================
+
+DESIGN PHILOSOPHY
+
+The website must feel like:
+
+Apple
+
+Aman Resorts
+
+Four Seasons
+
+Luxury Hospitality
+
+Premium Technology
+
+Spiritual Journey
+
+NOT
+
+Booking.com
+
+Expedia
+
+Travel Agency
+
+====================================================
+
+HEADER
+
+Recreate exactly.
+
+Transparent.
+
+Logo on left.
+
+Top right contains ONLY:
+
+Language
+
+Currency
+
+Prayer Time
+
+Weather
+
+Golden Circle Button
+
+IMPORTANT
+
+There must be NO traditional navigation menu.
+
+NO Packages.
+
+NO Hotels.
+
+NO Transfers.
+
+NO Visa.
+
+NO Tours.
+
+NO text navigation.
+
+The ONLY navigation trigger is the GOLDEN CIRCLE containing THREE DOTS.
+
+Clicking this button later will open a FULL SCREEN OVERLAY MENU.
+
+For now,
+
+create the button only.
+
+Leave the overlay as a placeholder.
+
+====================================================
+
+HERO
+
+Exactly like the reference.
+
+Full viewport.
+
+Dark cinematic photography.
+
+Strong editorial typography.
+
+Luxury spacing.
+
+Glass prayer information card.
+
+Floating search bar.
+
+Everything aligned exactly like the image.
+
+====================================================
+
+SEARCH BAR
+
+Floating.
+
+Large.
+
+Glassmorphism.
+
+Rounded.
+
+Premium.
+
+Large spacing.
+
+Icons only where appropriate.
+
+====================================================
+
+SECTION ORDER
+
+DO NOT CHANGE.
+
+Hero
+
+Floating Search
+
+Quick Services
+
+Saudi Destinations
+
+Mobile App
+
+AI Concierge
+
+Trust Section
+
+Footer
+
+====================================================
+
+QUICK SERVICES
+
+Exactly like image.
+
+Rounded square cards.
+
+Gold outline icons.
+
+Dark background.
+
+Hover animation.
+
+NO redesign.
+
+====================================================
+
+DESTINATION CARDS
+
+Carousel.
+
+Large photography.
+
+Rounded corners.
+
+Dark overlay.
+
+Luxury hover effect.
+
+====================================================
+
+MOBILE APP SECTION
+
+Same layout.
+
+Phone mockups left.
+
+Content center.
+
+Features right.
+
+====================================================
+
+FOOTER
+
+Exactly like image.
+
+Large.
+
+Dark.
+
+Minimal.
+
+Luxury spacing.
+
+====================================================
+
+COLOR PALETTE
+
+Background
+
+#0A1D2B
+
+Cards
+
+#111827
+
+Gold
+
+#D4AF37
+
+Gold Hover
+
+#F3C969
+
+Warm Ivory
+
+#F5EBD7
+
+Primary Text
+
+#FFFFFF
+
+Secondary Text
+
+rgba(255,255,255,0.75)
+
+Muted
+
+rgba(255,255,255,0.55)
+
+Borders
+
+rgba(255,255,255,0.08)
+
+====================================================
+
+TYPOGRAPHY
+
+Headings
+
+Playfair Display
+
+Body
+
+Inter
+
+Do NOT substitute fonts.
+
+====================================================
+
+SPACING
+
+Large whitespace.
+
+Luxury layout.
+
+Never crowded.
+
+Premium breathing room.
+
+====================================================
+
+BORDER RADIUS
+
+Cards
+
+24px
+
+Buttons
+
+18px
+
+Search
+
+28px
+
+Floating cards
+
+32px
+
+====================================================
+
+GLASSMORPHISM
+
+Use:
+
+backdrop-filter: blur(20px)
+
+background: rgba(17,24,39,0.60)
+
+border:1px solid rgba(255,255,255,.08)
+
+soft shadow
+
+====================================================
+
+SHADOWS
+
+Very soft.
+
+Never harsh.
+
+Luxury only.
+
+====================================================
+
+ICONS
+
+Lucide Icons only.
+
+Stroke 1.75
+
+Gold outline.
+
+====================================================
+
+ANIMATIONS
+
+Framer Motion.
+
+Fade.
+
+Reveal.
+
+Float.
+
+Scale.
+
+Parallax.
+
+300-600ms.
+
+Premium.
+
+====================================================
+
+RESPONSIVE
+
+Desktop first.
+
+1920px
+
+1600px
+
+1440px
+
+1280px
+
+Tablet
+
+Mobile
+
+Maintain exactly the same design language.
+
+====================================================
+
+DO NOT
+
+Do NOT redesign.
+
+Do NOT invent.
+
+Do NOT improve.
+
+Do NOT simplify.
+
+Do NOT add sections.
+
+Do NOT remove sections.
+
+Do NOT change typography.
+
+Do NOT change colors.
+
+Do NOT change layout.
+
+====================================================
+
+SUCCESS CRITERIA
+
+If I compare the implementation side-by-side with the attached image,
+
+the result should look like the same website brought to life.
+
+Every effort should be made to match the composition, spacing, proportions, hierarchy, and premium visual language of the supplied design.
+
+If any implementation decision is unclear,
+
+choose the option that most closely reproduces the attached reference.
+
+The image is the design authority.

@@ -1,0 +1,10 @@
+[
+  { "id": "packages", "label": "Packages", "subtitle": "Best Deals", "icon": "package", "href": "/packages" },
+  { "id": "hotels", "label": "Hotels", "subtitle": "Near Haram", "icon": "hotel", "href": "/hotels" },
+  { "id": "flights", "label": "Flights", "subtitle": "Best Prices", "icon": "plane", "href": "/packages" },
+  { "id": "transfers", "label": "Transfers", "subtitle": "Comfort & Safe", "icon": "car", "href": "/transfers" },
+  { "id": "visa", "label": "Visa", "subtitle": "Fast & Easy", "icon": "file-check", "href": "/visa" },
+  { "id": "tours", "label": "Tours", "subtitle": "Spiritual Tours", "icon": "compass", "href": "/tours" },
+  { "id": "ai-concierge", "label": "AI Concierge", "subtitle": "24/7 Support", "icon": "bot", "href": "/ai-concierge" },
+  { "id": "umrah-plus", "label": "Umrah+", "subtitle": "Explore More", "icon": "sparkles", "href": "/umrah-plus" }
+]

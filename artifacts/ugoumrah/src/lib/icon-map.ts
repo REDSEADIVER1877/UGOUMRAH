@@ -13,6 +13,10 @@ import {
   ShieldCheck,
   Headset,
   Globe,
+  Package,
+  CreditCard,
+  CalendarCheck,
+  Heart,
   type LucideIcon,
 } from "lucide-react";
 import type { IconName } from "@/types/content";
@@ -32,4 +36,8 @@ export const iconMap: Record<IconName, LucideIcon> = {
   "shield-check": ShieldCheck,
   headset: Headset,
   globe: Globe,
+  package: Package,
+  "credit-card": CreditCard,
+  "calendar-check": CalendarCheck,
+  heart: Heart,
 };
