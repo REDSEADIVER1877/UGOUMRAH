@@ -327,15 +327,16 @@
  * collide with the app-wide shadcn theme tokens used elsewhere.
  */
 :root {
-  --home-bg-primary: #040f17;
+  --home-bg-primary: #08131f;
   --home-bg-secondary: #111827;
   --home-bg-card: rgba(17, 24, 39, 0.6);
   --home-text-primary: #ffffff;
-  --home-text-secondary: #9ca3af;
-  --home-text-muted: #6b7280;
+  --home-text-secondary: rgba(255, 255, 255, 0.72);
+  --home-text-muted: #9ca3af;
   --home-gold-primary: #d4af37;
   --home-gold-light: #f3c969;
   --home-gold-dark: #b8860b;
+  --home-ivory: #f5ebd7;
   --home-border-glass: rgba(255, 255, 255, 0.08);
   --home-border-light: rgba(255, 255, 255, 0.12);
 

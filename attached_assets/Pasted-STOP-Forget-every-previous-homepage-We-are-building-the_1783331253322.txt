@@ -1,0 +1,305 @@
+STOP.
+
+Forget every previous homepage.
+
+We are building the UGOUmrah homepage one section at a time.
+
+The attached image is the ONLY design reference.
+
+Do NOT redesign it.
+
+======================================================
+
+PHASE 1
+
+Build ONLY:
+
+1. Transparent Header
+
+2. Hero Section
+
+3. Floating Search Bar
+
+Nothing else.
+
+======================================================
+
+HEADER
+
+NO traditional navigation links.
+
+Logo on left.
+
+Top-right icons ONLY.
+
+Use Lucide Icons.
+
+Icons:
+
+🌐 Language
+
+💱 Currency
+
+🕌 Prayer Time
+
+☀️ Weather
+
+👤 Login
+
+● Gold Circular Button with THREE DOTS
+
+The Gold Three-Dot button is the ONLY navigation.
+
+Do NOT create Packages / Hotels / Visa links.
+
+======================================================
+
+HEADER STYLE
+
+Position:
+
+Fixed
+
+Transparent
+
+Height:88px
+
+Padding:
+
+48px left
+
+48px right
+
+Glass effect appears after scrolling.
+
+Logo height:
+
+46px
+
+Icons:
+
+44px circles
+
+Spacing:
+
+20px
+
+Three-dot button:
+
+56x56
+
+Perfect circle
+
+Gold background
+
+Dark icon
+
+Soft shadow
+
+Hover:
+
+Scale 1.05
+
+======================================================
+
+HERO
+
+Height:
+
+100vh
+
+Background:
+
+Large cinematic photograph.
+
+Dark luxury overlay.
+
+Gradient:
+
+top
+
+rgba(8,15,24,.85)
+
+bottom
+
+rgba(8,15,24,.55)
+
+======================================================
+
+CONTENT
+
+Left aligned.
+
+Large editorial headline.
+
+Maximum width:
+
+720px
+
+Headline:
+
+Playfair Display
+
+72px
+
+Bold
+
+White
+
+Subtitle:
+
+Inter
+
+22px
+
+Soft white
+
+Spacing:
+
+48px
+
+Buttons:
+
+Primary
+
+Gold
+
+Rounded 18px
+
+Secondary
+
+Glass
+
+======================================================
+
+RIGHT SIDE
+
+Floating Glass Card.
+
+Contains:
+
+Prayer Times
+
+Hijri Date
+
+Today's Weather
+
+Current Location
+
+Rounded:
+
+32px
+
+Blur:
+
+24px
+
+Background:
+
+rgba(17,24,39,.60)
+
+Border:
+
+1px solid rgba(255,255,255,.08)
+
+======================================================
+
+FLOATING SEARCH
+
+Position:
+
+Bottom overlapping Hero.
+
+Width:
+
+85%
+
+Centered.
+
+Glass container.
+
+Radius:
+
+28px
+
+Fields:
+
+Destination
+
+Travel Date
+
+Travelers
+
+Package Type
+
+Search
+
+Icons only.
+
+Large spacing.
+
+Luxury shadows.
+
+======================================================
+
+COLORS
+
+Background
+
+#08131F
+
+Card
+
+#111827
+
+Gold
+
+#D4AF37
+
+Gold Hover
+
+#F3C969
+
+Ivory
+
+#F5EBD7
+
+Text
+
+#FFFFFF
+
+Secondary
+
+rgba(255,255,255,.72)
+
+======================================================
+
+TYPOGRAPHY
+
+Playfair Display
+
+Inter
+
+======================================================
+
+Animation
+
+Framer Motion.
+
+Fade
+
+Reveal
+
+Scale
+
+Nothing flashy.
+
+======================================================
+
+IMPORTANT
+
+Do NOT continue below the Hero.
+
+Do NOT create other sections.
+
+Wait for approval before building the rest.
