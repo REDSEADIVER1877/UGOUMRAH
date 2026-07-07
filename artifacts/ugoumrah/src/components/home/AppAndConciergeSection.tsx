@@ -74,7 +74,7 @@ function AppPromoCard() {
           style={{
             position:"absolute", inset:0,
             width:"100%", height:"100%",
-            objectFit:"cover", objectPosition:"center top",
+            objectFit:"contain", objectPosition:"center bottom",
           }}
         />
         {/* right-edge fade into text panel */}
@@ -267,7 +267,7 @@ function ConciergeCard() {
           style={{
             position:"absolute", inset:0,
             width:"100%", height:"100%",
-            objectFit:"cover", objectPosition:"center",
+            objectFit:"cover", objectPosition:"right center",
           }}
         />
         {/* left-edge fade into the dark panel */}
