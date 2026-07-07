@@ -19,7 +19,7 @@ export function AppAndConciergeSection() {
   return (
     <section style={{ background:"#08131F", padding:"80px 0 88px" }}>
       <div style={{
-        maxWidth:1340, margin:"0 auto", padding:"0 28px",
+        maxWidth:1600, margin:"0 auto", padding:"0 20px",
         display:"grid", gridTemplateColumns:"1fr 1fr", gap:20,
         alignItems:"stretch",
       }}>
@@ -56,32 +56,32 @@ function AppPromoCard() {
       border:"1px solid rgba(255,255,255,0.06)",
       boxShadow:"0 20px 60px rgba(0,0,0,0.5)",
       display:"grid",
-      gridTemplateColumns:"50% 50%",
+      gridTemplateColumns:"55% 45%",
       minHeight:460,
     }}>
-      {/* ── phone image — cover fills the full panel height ── */}
-      <div style={{ position:"relative", overflow:"hidden" }}>
+      {/* ── phone image — contain so both phones always fully visible ── */}
+      <div style={{ position:"relative", overflow:"hidden", background:"#0c1622" }}>
         <img
           src={PHONES_IMG}
           alt="UGOUmrah app screens"
           style={{
             position:"absolute", inset:0,
             width:"100%", height:"100%",
-            objectFit:"cover",
+            objectFit:"contain",
             objectPosition:"center center",
           }}
         />
         {/* fade right edge into the dark text panel */}
         <div style={{
           position:"absolute", inset:0,
-          background:"linear-gradient(to right, transparent 50%, #0c1622 95%)",
+          background:"linear-gradient(to right, transparent 60%, #0c1622 100%)",
         }}/>
       </div>
 
       {/* ── text + badges ── */}
       <div style={{
         display:"flex", flexDirection:"column", justifyContent:"center",
-        padding:"44px 32px 44px 0", gap:20,
+        padding:"44px 32px 44px 4px", gap:20,
       }}>
         <div>
           <p style={{
