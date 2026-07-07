@@ -40,42 +40,51 @@ function ThemeProvider({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
+function ScrollToTop() {
+  const [location] = useLocation();
+  useEffect(() => { window.scrollTo(0, 0); }, [location]);
+  return null;
+}
+
 function Router() {
   const [location] = useLocation();
 
   return (
-    <Switch>
-      {/* Full-chrome-free routes — own layout, no Navbar/Footer */}
-      <Route path="/destinations" component={Destinations} />
+    <>
+      <ScrollToTop />
+      <Switch>
+        {/* Full-chrome-free routes — own layout, no Navbar/Footer */}
+        <Route path="/destinations" component={Destinations} />
 
-      {/* All other routes — wrapped in PageLayout */}
-      <Route>
-        <PageLayout>
-          <PageTransition routeKey={location}>
-            <Switch>
-              <Route path="/" component={Home} />
-              <Route path="/packages" component={Packages} />
-              <Route path="/packages/:slug" component={PackageDetail} />
-              <Route path="/hotels" component={Hotels} />
-              <Route path="/hotels/:slug" component={HotelDetail} />
-              <Route path="/transfers" component={Transfers} />
-              <Route path="/visa" component={Visa} />
-              <Route path="/tours" component={Tours} />
-              <Route path="/umrah-plus" component={UmrahPlus} />
-              <Route path="/makkah" component={Makkah} />
-              <Route path="/madinah" component={Madinah} />
-              <Route path="/ai-concierge" component={AIConcierge} />
-              <Route path="/pilgrim-wallet" component={PilgrimWallet} />
-              <Route path="/about" component={About} />
-              <Route path="/contact" component={Contact} />
-              <Route path="/login" component={Login} />
-              <Route path="/dashboard" component={Dashboard} />
-              <Route component={NotFound} />
-            </Switch>
-          </PageTransition>
-        </PageLayout>
-      </Route>
-    </Switch>
+        {/* All other routes — wrapped in PageLayout */}
+        <Route>
+          <PageLayout>
+            <PageTransition routeKey={location}>
+              <Switch>
+                <Route path="/" component={Home} />
+                <Route path="/packages" component={Packages} />
+                <Route path="/packages/:slug" component={PackageDetail} />
+                <Route path="/hotels" component={Hotels} />
+                <Route path="/hotels/:slug" component={HotelDetail} />
+                <Route path="/transfers" component={Transfers} />
+                <Route path="/visa" component={Visa} />
+                <Route path="/tours" component={Tours} />
+                <Route path="/umrah-plus" component={UmrahPlus} />
+                <Route path="/makkah" component={Makkah} />
+                <Route path="/madinah" component={Madinah} />
+                <Route path="/ai-concierge" component={AIConcierge} />
+                <Route path="/pilgrim-wallet" component={PilgrimWallet} />
+                <Route path="/about" component={About} />
+                <Route path="/contact" component={Contact} />
+                <Route path="/login" component={Login} />
+                <Route path="/dashboard" component={Dashboard} />
+                <Route component={NotFound} />
+              </Switch>
+            </PageTransition>
+          </PageLayout>
+        </Route>
+      </Switch>
+    </>
   );
 }
 
