@@ -2,7 +2,6 @@ import { useState, useRef, useEffect, type FormEvent } from "react";
 import { motion } from "framer-motion";
 import { Send } from "lucide-react";
 
-/* ─── data ───────────────────────────────────────────────────────── */
 const QUICK_REPLIES = [
   "Best time for Umrah",
   "Visa requirements",
@@ -12,36 +11,31 @@ const QUICK_REPLIES = [
 const BOT_REPLY =
   "The best time for Umrah is outside Hajj season — Ramadan for spirituality, or Shawwal–Dhul-Qa'dah for a quieter pilgrimage. Shall I show available packages?";
 
-const PHONES_IMG = "/app-phones.png";   // two gold iPhones on black
-const ARCH_IMG   = "/arch-lantern.png"; // standalone arch + lantern
+const PHONES_IMG = "/app-phones.png";
+const ARCH_IMG   = "/arch-lantern.png";
 
-/* ─── section ────────────────────────────────────────────────────── */
+/* ─── section wrapper ─────────────────────────────────────────────── */
 export function AppAndConciergeSection() {
   return (
-    <section style={{
-      background: "#08131F",
-      padding: "80px 0 88px",
-      position: "relative",
-      overflow: "hidden",
-    }}>
+    <section style={{ background:"#08131F", padding:"80px 0 88px" }}>
       <div style={{
-        maxWidth: 1340, margin: "0 auto", padding: "0 28px",
-        display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20,
-        alignItems: "stretch",
+        maxWidth:1340, margin:"0 auto", padding:"0 28px",
+        display:"grid", gridTemplateColumns:"1fr 1fr", gap:20,
+        alignItems:"stretch",
       }}>
         <motion.div
-          initial={{ opacity:0, x:-28 }} whileInView={{ opacity:1, x:0 }}
+          initial={{ opacity:0, x:-32 }} whileInView={{ opacity:1, x:0 }}
           viewport={{ once:true, margin:"-60px" }}
-          transition={{ duration:0.75, ease:[0.22,1,0.36,1] }}
+          transition={{ duration:0.7, ease:[0.22,1,0.36,1] }}
           style={{ display:"flex" }}
         >
           <AppPromoCard />
         </motion.div>
 
         <motion.div
-          initial={{ opacity:0, x:28 }} whileInView={{ opacity:1, x:0 }}
+          initial={{ opacity:0, x:32 }} whileInView={{ opacity:1, x:0 }}
           viewport={{ once:true, margin:"-60px" }}
-          transition={{ duration:0.75, delay:0.08, ease:[0.22,1,0.36,1] }}
+          transition={{ duration:0.7, delay:0.1, ease:[0.22,1,0.36,1] }}
           style={{ display:"flex" }}
         >
           <ConciergeCard />
@@ -51,66 +45,69 @@ export function AppAndConciergeSection() {
   );
 }
 
-/* ─── LEFT card ── phones photo (left) + text (right) ──────────────
-   Matches reference: two iPhones on the left half, copy on the right   */
+/* ════════════════════════════════════════════════════════════════════
+   LEFT CARD — phones fill left half, text on right
+   ════════════════════════════════════════════════════════════════════ */
 function AppPromoCard() {
   return (
     <div style={{
-      flex: 1,
-      borderRadius: 24,
-      overflow: "hidden",
-      background: "linear-gradient(140deg,#0d1925,#08131F)",
-      border: "1px solid rgba(255,255,255,0.07)",
-      boxShadow: "0 24px 80px rgba(0,0,0,0.45)",
-      display: "grid",
-      gridTemplateColumns: "47% 53%",
-      minHeight: 440,
+      flex:1, borderRadius:20, overflow:"hidden",
+      background:"#0c1622",
+      border:"1px solid rgba(255,255,255,0.06)",
+      boxShadow:"0 20px 60px rgba(0,0,0,0.5)",
+      display:"grid",
+      gridTemplateColumns:"50% 50%",
+      minHeight:460,
     }}>
-      {/* phones photo */}
+      {/* ── phone image — cover fills the full panel height ── */}
       <div style={{ position:"relative", overflow:"hidden" }}>
         <img
           src={PHONES_IMG}
-          alt="UGOUmrah app on iPhone"
+          alt="UGOUmrah app screens"
           style={{
             position:"absolute", inset:0,
             width:"100%", height:"100%",
-            objectFit:"contain", objectPosition:"center bottom",
+            objectFit:"cover",
+            objectPosition:"center center",
           }}
         />
-        {/* right-edge fade into text panel */}
+        {/* fade right edge into the dark text panel */}
         <div style={{
           position:"absolute", inset:0,
-          background:"linear-gradient(to right, transparent 55%, #0d1925 100%)",
+          background:"linear-gradient(to right, transparent 50%, #0c1622 95%)",
         }}/>
       </div>
 
-      {/* text + badges */}
+      {/* ── text + badges ── */}
       <div style={{
         display:"flex", flexDirection:"column", justifyContent:"center",
-        padding:"44px 36px 44px 8px", gap:22,
+        padding:"44px 32px 44px 0", gap:20,
       }}>
         <div>
           <p style={{
-            fontSize:10, fontWeight:700, letterSpacing:"0.22em",
+            fontSize:10.5, fontWeight:700, letterSpacing:"0.2em",
             color:"#D4AF37", textTransform:"uppercase", margin:"0 0 14px",
           }}>UGO Umrah App</p>
+
           <h2 style={{
             fontFamily:"'Playfair Display','Georgia',serif",
-            fontSize:"clamp(26px,2.4vw,38px)", fontWeight:700,
-            color:"#fff", lineHeight:1.1, margin:"0 0 16px",
+            fontSize:"clamp(28px,2.5vw,40px)", fontWeight:700,
+            color:"#fff", lineHeight:1.08, margin:"0 0 16px",
           }}>
             Your <span style={{ color:"#D4AF37" }}>Journey,</span><br/>
             In Your <span style={{ color:"#D4AF37" }}>Hands</span>
           </h2>
+
           <p style={{
-            fontSize:13.5, color:"rgba(191,199,213,0.72)",
-            lineHeight:1.65, margin:0, maxWidth:270,
+            fontSize:13.5, color:"rgba(185,195,210,0.72)",
+            lineHeight:1.65, margin:0,
           }}>
-            The UGOUmrah app makes every step easier, from planning to returning home.
+            The UGOUmrah app makes every step easier,<br/>
+            from planning to returning home.
           </p>
         </div>
 
-        {/* store badges — stacked */}
+        {/* full-width store badges */}
         <div style={{ display:"flex", flexDirection:"column", gap:10 }}>
           <StoreBadge store="apple"/>
           <StoreBadge store="google"/>
@@ -120,8 +117,9 @@ function AppPromoCard() {
   );
 }
 
-/* ─── RIGHT card ── dark content panel (left) + arch photo (right) ─
-   Matches reference: AI Concierge chat on left, arch visible on right  */
+/* ════════════════════════════════════════════════════════════════════
+   RIGHT CARD — dark AI panel left (60%) + arch photo right (40%)
+   ════════════════════════════════════════════════════════════════════ */
 function ConciergeCard() {
   type Msg = { role:"assistant"|"user"; text:string };
   const [draft,  setDraft]  = useState("");
@@ -129,115 +127,114 @@ function ConciergeCard() {
     { role:"assistant", text:"Assalamu Alaikum,\nHow can I help you today?" },
   ]);
   const [typing, setTyping] = useState(false);
-  const bottomRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(()=>{
     if (msgs.length > 1 || typing)
-      bottomRef.current?.scrollIntoView({ behavior:"smooth", block:"nearest" });
+      scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior:"smooth" });
   }, [msgs, typing]);
 
   function send(text:string) {
     if (!text.trim()) return;
-    setMsgs(m=>[...m,{ role:"user",text }]);
+    setMsgs(m=>[...m,{ role:"user", text }]);
     setDraft("");
     setTyping(true);
     setTimeout(()=>{
       setTyping(false);
-      setMsgs(m=>[...m,{ role:"assistant",text:BOT_REPLY }]);
+      setMsgs(m=>[...m,{ role:"assistant", text:BOT_REPLY }]);
     }, 1400);
   }
 
   return (
     <div style={{
-      flex:1, borderRadius:24, overflow:"hidden",
-      display:"grid", gridTemplateColumns:"58% 42%",
-      border:"1px solid rgba(255,255,255,0.07)",
-      boxShadow:"0 24px 80px rgba(0,0,0,0.5)",
-      minHeight:440,
+      flex:1, borderRadius:20, overflow:"hidden",
+      display:"grid", gridTemplateColumns:"60% 40%",
+      border:"1px solid rgba(255,255,255,0.06)",
+      boxShadow:"0 20px 60px rgba(0,0,0,0.5)",
+      minHeight:460,
     }}>
-      {/* ── left: dark panel with heading + chat ── */}
+      {/* ── left: dark panel ── */}
       <div style={{
-        background:"linear-gradient(140deg,#0d1925,#08131F)",
+        background:"#0c1622",
         padding:"36px 28px 32px",
-        display:"flex", flexDirection:"column", gap:20,
+        display:"flex", flexDirection:"column", gap:18,
       }}>
-        {/* heading */}
         <div>
           <h2 style={{
             fontFamily:"'Playfair Display','Georgia',serif",
-            fontSize:"clamp(24px,2.2vw,34px)", fontWeight:700,
-            color:"#fff", lineHeight:1.1, margin:"0 0 6px",
+            fontSize:"clamp(26px,2.4vw,38px)", fontWeight:700,
+            color:"#fff", lineHeight:1.08, margin:"0 0 6px",
           }}>AI Concierge</h2>
           <p style={{ fontSize:13.5, color:"#D4AF37", fontWeight:500, margin:0 }}>
             Your personal guide, 24/7
           </p>
         </div>
 
-        {/* chat card */}
+        {/* chat container */}
         <div style={{
-          background:"rgba(255,255,255,0.04)",
-          border:"1px solid rgba(255,255,255,0.09)",
-          borderRadius:16,
-          padding:"18px 16px 16px",
-          display:"flex", flexDirection:"column", gap:12,
-          flex:1,
+          flex:1, background:"rgba(255,255,255,0.035)",
+          border:"1px solid rgba(255,255,255,0.08)",
+          borderRadius:14,
+          padding:"16px 14px 14px",
+          display:"flex", flexDirection:"column", gap:10,
         }}>
-          {/* messages */}
-          <div style={{
-            display:"flex", flexDirection:"column", gap:8,
-            overflowY:"auto", scrollbarWidth:"none",
-            maxHeight:100, flex:1,
-          }}>
-            {msgs.map((msg,i) => (
+          {/* message scroll area */}
+          <div
+            ref={scrollRef}
+            style={{
+              flex:1, display:"flex", flexDirection:"column", gap:8,
+              overflowY:"auto", scrollbarWidth:"none", maxHeight:108,
+            }}
+          >
+            {msgs.map((msg,i)=>(
               <div key={i} style={{
                 maxWidth:"90%",
                 alignSelf: msg.role==="user" ? "flex-end" : "flex-start",
                 background: msg.role==="user"
-                  ? "rgba(212,175,55,0.14)" : "rgba(255,255,255,0.06)",
-                border: msg.role==="user"
-                  ? "1px solid rgba(212,175,55,0.20)" : "1px solid rgba(255,255,255,0.07)",
+                  ? "rgba(212,175,55,0.13)" : "rgba(255,255,255,0.07)",
+                border: `1px solid ${msg.role==="user"
+                  ? "rgba(212,175,55,0.18)" : "rgba(255,255,255,0.07)"}`,
                 borderRadius: msg.role==="user"
-                  ? "14px 14px 4px 14px" : "14px 14px 14px 4px",
-                padding:"9px 12px", fontSize:12, lineHeight:1.55,
-                color:"#e8edf3", whiteSpace:"pre-line",
+                  ? "14px 14px 3px 14px" : "14px 14px 14px 3px",
+                padding:"9px 13px", fontSize:12.5, lineHeight:1.55,
+                color:"#dde4ef", whiteSpace:"pre-line",
               }}>{msg.text}</div>
             ))}
             {typing && (
               <div style={{
                 alignSelf:"flex-start",
-                background:"rgba(255,255,255,0.06)",
+                background:"rgba(255,255,255,0.07)",
                 border:"1px solid rgba(255,255,255,0.07)",
-                borderRadius:"14px 14px 14px 4px",
+                borderRadius:"14px 14px 14px 3px",
                 padding:"9px 14px",
-                display:"flex", gap:4, alignItems:"center",
+                display:"flex", gap:5, alignItems:"center",
               }}>
                 {[0,1,2].map(i=>(
                   <motion.div key={i}
                     style={{ width:5,height:5,borderRadius:"50%",background:"#D4AF37" }}
-                    animate={{ opacity:[0.3,1,0.3], y:[0,-3,0] }}
-                    transition={{ repeat:Infinity, duration:1, delay:i*0.18 }}
+                    animate={{ opacity:[0.3,1,0.3],y:[0,-3,0] }}
+                    transition={{ repeat:Infinity,duration:1,delay:i*0.18 }}
                   />
                 ))}
               </div>
             )}
-            <div ref={bottomRef}/>
           </div>
 
-          {/* 2×2 chips */}
+          {/* 2×2 quick chips */}
           <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:7 }}>
             {QUICK_REPLIES.map(label=>(
               <QuickChip key={label} label={label} onClick={()=>send(label)}/>
             ))}
           </div>
 
-          {/* input */}
+          {/* input row */}
           <form
             onSubmit={(e:FormEvent)=>{ e.preventDefault(); send(draft); }}
             style={{
               display:"flex", alignItems:"center", gap:8,
               background:"rgba(255,255,255,0.05)",
               border:"1px solid rgba(255,255,255,0.09)",
-              borderRadius:100, padding:"7px 7px 7px 14px",
+              borderRadius:100, padding:"8px 8px 8px 16px",
             }}
           >
             <input
@@ -245,71 +242,73 @@ function ConciergeCard() {
               placeholder="Ask me anything..."
               style={{
                 flex:1, background:"none", border:"none", outline:"none",
-                fontSize:12, color:"#e8edf3",
+                fontSize:12.5, color:"#e0e8f4",
               }}
             />
             <button type="submit" style={{
-              width:30,height:30,borderRadius:"50%",border:"none",cursor:"pointer",
+              width:32,height:32,borderRadius:"50%",border:"none",cursor:"pointer",
               background:"linear-gradient(135deg,#F3C969,#D4AF37)",
               display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,
             }}>
-              <Send size={12} color="#08101a"/>
+              <Send size={13} color="#06100c"/>
             </button>
           </form>
         </div>
       </div>
 
-      {/* ── right: arch photo panel ── */}
+      {/* ── right: arch/lantern photo ── */}
       <div style={{ position:"relative", overflow:"hidden" }}>
         <img
           src={ARCH_IMG}
-          alt="Moroccan arch with lantern"
+          alt="Arch with lantern"
           style={{
             position:"absolute", inset:0,
             width:"100%", height:"100%",
-            objectFit:"cover", objectPosition:"right center",
+            objectFit:"cover",
+            /* shift toward the arch: ~65% from left shows the lantern+arch center */
+            objectPosition:"65% center",
           }}
         />
-        {/* left-edge fade into the dark panel */}
+        {/* left-edge blend */}
         <div style={{
           position:"absolute", inset:0,
-          background:"linear-gradient(to right, #0d1925 0%, transparent 35%)",
+          background:"linear-gradient(to right, #0c1622 0%, rgba(12,22,34,0.3) 40%, transparent 100%)",
         }}/>
       </div>
     </div>
   );
 }
 
-/* ─── Store badge ────────────────────────────────────────────────── */
+/* ─── Store badge (full-width) ────────────────────────────────────── */
 function StoreBadge({ store }:{ store:"apple"|"google" }) {
   const [hov,setHov] = useState(false);
   return (
     <button
       onMouseEnter={()=>setHov(true)} onMouseLeave={()=>setHov(false)}
       style={{
-        display:"flex", alignItems:"center", gap:10,
-        background: hov ? "#1c1c1c" : "#111",
-        border:`1px solid ${hov ? "rgba(212,175,55,0.45)" : "rgba(255,255,255,0.13)"}`,
-        borderRadius:12, padding:"9px 18px",
+        display:"flex", alignItems:"center", gap:11,
+        width:"100%",
+        background: hov ? "#1a1a1a" : "#0e0e0e",
+        border:`1px solid ${hov ? "rgba(212,175,55,0.4)" : "rgba(255,255,255,0.12)"}`,
+        borderRadius:12, padding:"11px 18px",
         cursor:"pointer", transition:"all 0.2s ease",
-        color:"#fff", width:"fit-content",
-        boxShadow: hov ? "0 4px 20px rgba(212,175,55,0.15)" : "none",
+        boxShadow: hov ? "0 4px 18px rgba(212,175,55,0.14)" : "none",
       }}
     >
       {store==="apple" ? (
-        <svg width="17" height="21" viewBox="0 0 814 1000" fill="white">
+        <svg width="18" height="22" viewBox="0 0 814 1000" fill="white" style={{ flexShrink:0 }}>
           <path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-42.4-150.3-109.7C54.7 759.5 0 656.7 0 555.6c0-178.3 116.4-272.5 230.8-272.5 59.2 0 108.7 39.2 146.1 39.2 35.7 0 91.7-41.5 159.6-41.5 25.4 0 108.2 2.6 168.7 98.6zm-234-181.5c31.1-36.9 53.1-88.1 53.1-139.3 0-7.1-.6-14.3-1.9-20.1-50.6 1.9-110.8 33.7-147.1 75.8-28.5 32.4-55.1 83.6-55.1 135.5 0 7.8 1.3 15.6 1.9 18.1 3.2.6 8.4 1.3 13.6 1.3 45.4 0 102.5-30.4 135.5-71.3z"/>
         </svg>
       ) : (
-        <svg width="17" height="19" viewBox="0 0 512 512" fill="none">
+        <svg width="18" height="20" viewBox="0 0 512 512" fill="none" style={{ flexShrink:0 }}>
           <path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l232.6-232.6L47 0zm425.6 225.6l-58.9-33.9-65.7 64.5 65.7 64.5 60.1-34.5c17.4-9.8 17.4-26.8-.2-60.6zm-220.1 23.3L47 491.5l279.9-160.8-74.4-81.8z" fill="white"/>
         </svg>
       )}
-      <div style={{ textAlign:"left", lineHeight:1.2 }}>
-        <div style={{ fontSize:9,color:"rgba(255,255,255,0.5)",letterSpacing:"0.04em" }}>
+      <div style={{ textAlign:"left", lineHeight:1.25 }}>
+        <div style={{ fontSize:9.5, color:"rgba(255,255,255,0.45)", letterSpacing:"0.03em" }}>
           {store==="apple" ? "Download on the" : "Get it on"}
         </div>
-        <div style={{ fontSize:13.5, fontWeight:600, color:"#fff" }}>
+        <div style={{ fontSize:15, fontWeight:600, color:"#fff" }}>
           {store==="apple" ? "App Store" : "Google Play"}
         </div>
       </div>
@@ -317,7 +316,7 @@ function StoreBadge({ store }:{ store:"apple"|"google" }) {
   );
 }
 
-/* ─── Quick chip ─────────────────────────────────────────────────── */
+/* ─── Quick chip ──────────────────────────────────────────────────── */
 function QuickChip({ label, onClick }:{ label:string; onClick:()=>void }) {
   const [hov,setHov] = useState(false);
   return (
@@ -325,12 +324,13 @@ function QuickChip({ label, onClick }:{ label:string; onClick:()=>void }) {
       onClick={onClick}
       onMouseEnter={()=>setHov(true)} onMouseLeave={()=>setHov(false)}
       style={{
-        background: hov ? "rgba(212,175,55,0.10)" : "rgba(255,255,255,0.05)",
-        border:`1px solid ${hov ? "rgba(212,175,55,0.35)" : "rgba(255,255,255,0.09)"}`,
-        borderRadius:100, padding:"6px 11px", fontSize:11,
-        color: hov ? "#F3C969" : "rgba(191,199,213,0.80)",
+        background: hov ? "rgba(212,175,55,0.10)" : "rgba(255,255,255,0.055)",
+        border:`1px solid ${hov ? "rgba(212,175,55,0.32)" : "rgba(255,255,255,0.10)"}`,
+        borderRadius:100, padding:"7px 12px", fontSize:11.5,
+        color: hov ? "#F3C969" : "rgba(185,197,215,0.85)",
         cursor:"pointer", transition:"all 0.2s ease",
         whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis",
+        textAlign:"center",
       }}
     >{label}</button>
   );
