@@ -18,16 +18,17 @@ const chips = [
 export function Navbar() {
   const [location] = useLocation();
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [scrolled, setScrolled] = useState(location !== "/");
 
   useEffect(() => { setDrawerOpen(false); }, [location]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 28);
+    const isHome = location === "/";
+    const onScroll = () => setScrolled(!isHome || window.scrollY > 28);
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [location]);
 
   const nextPrayer = pilgrimInfo.prayerTimes.find(
     (p) => p.name === pilgrimInfo.nextPrayer,
