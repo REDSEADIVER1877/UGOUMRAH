@@ -1,0 +1,168 @@
+Excellent.
+
+This homepage is now Version 1.
+
+DO NOT redesign it.
+
+DO NOT change the structure.
+
+We are now entering refinement mode.
+
+The goal is to transform this into an Apple-quality luxury pilgrimage experience.
+
+==================================================
+
+1. HEADER
+
+Reduce header height by around 20%.
+
+Move the utility icons slightly closer together.
+
+Reduce the logo size by approximately 15%.
+
+The logo should feel elegant, not dominant.
+
+Increase transparency of the header.
+
+The header should almost disappear into the hero image.
+
+The gold three-dot button should become the brightest element in the header.
+
+Add a soft gold glow around it.
+
+==================================================
+
+2. HERO IMAGE
+
+Keep the current photograph.
+
+Do NOT replace it.
+
+Improve the color grading.
+
+Increase blue-hour atmosphere.
+
+Slightly reduce orange tones.
+
+Increase contrast around the Kaaba.
+
+Apply a luxury cinematic LUT.
+
+Add a subtle vignette.
+
+Darken only the edges.
+
+Keep the center brighter.
+
+==================================================
+
+3. HERO TYPOGRAPHY
+
+Keep Playfair Display.
+
+Increase headline size by about 10%.
+
+Increase line spacing slightly.
+
+Move the entire text block 40px higher.
+
+Reduce paragraph width to around 520px.
+
+Increase paragraph line-height.
+
+Make the typography feel more editorial.
+
+==================================================
+
+4. PRAYER CARD
+
+This card is already strong.
+
+Keep the layout.
+
+Increase glass blur.
+
+Increase border radius.
+
+Reduce border opacity.
+
+Add a soft inner glow.
+
+Make the card float using a subtle shadow.
+
+==================================================
+
+5. BUTTONS
+
+Increase primary button height.
+
+Increase horizontal padding.
+
+Round corners slightly more.
+
+Hover:
+
+Button gently lifts.
+
+Gold becomes brighter.
+
+Soft glow appears.
+
+==================================================
+
+6. SEARCH BAR
+
+Increase width.
+
+Increase height.
+
+Glass blur should match the prayer card.
+
+Icons should all have identical stroke weight.
+
+Inputs should feel more spacious.
+
+==================================================
+
+7. OVERALL SPACING
+
+Increase whitespace by around 15%.
+
+Everything should breathe more.
+
+Never let components touch each other visually.
+
+==================================================
+
+8. MICRO ANIMATIONS
+
+Hero image slowly zooms (extremely subtle).
+
+Headline fades upward.
+
+Prayer card appears with slight delay.
+
+Search bar floats upward.
+
+Buttons animate independently.
+
+Duration:
+500–700ms
+
+Luxury easing.
+
+==================================================
+
+9. QUALITY
+
+Do NOT redesign.
+
+Do NOT move sections.
+
+Do NOT introduce new colors.
+
+Only polish.
+
+The objective is to make this homepage look like a premium Aman Resort website combined with Apple.com.
+
+Every refinement should increase elegance without changing the design language.
