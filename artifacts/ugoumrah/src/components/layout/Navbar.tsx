@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Globe, ChevronDown, Moon, Sun, X, User } from "lucide-react";
+import { Globe, ChevronDown, Moon, Sun } from "lucide-react";
 import pilgrimInfoData from "@/data/pilgrim-info.json";
 import type { PilgrimInfoSnapshot } from "@/types/content";
-import { cn } from "@/lib/utils";
+import { CinematicMenuDrawer } from "./CinematicMenuDrawer";
 
 const pilgrimInfo = pilgrimInfoData as PilgrimInfoSnapshot;
 
@@ -24,9 +24,9 @@ const menuLinks = [
 
 export function Navbar() {
   const [location] = useLocation();
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
-  useEffect(() => { setMenuOpen(false); }, [location]);
+  useEffect(() => { setDrawerOpen(false); }, [location]);
 
   const nextPrayer = pilgrimInfo.prayerTimes.find(
     (p) => p.name === pilgrimInfo.nextPrayer,
@@ -114,51 +114,28 @@ export function Navbar() {
             </div>
           </div>
 
-          {/* Account / nav */}
-          <div className="relative ml-1">
-            <button
-              type="button"
-              aria-label="Account"
-              aria-expanded={menuOpen}
-              onClick={() => setMenuOpen((v) => !v)}
-              className="flex h-[40px] w-[40px] items-center justify-center rounded-full text-[13px] font-bold transition-transform hover:scale-105"
-              style={{
-                background: "linear-gradient(135deg,#f3c969,#d4af37)",
-                color: "#08101a",
-                boxShadow: "0 4px 16px rgba(212,175,55,0.38)",
-              }}
-            >
-              {menuOpen ? <X className="h-4 w-4" /> : <User className="h-4 w-4" />}
-            </button>
-
-            {menuOpen && (
-              <div
-                className="absolute right-0 top-[52px] w-52 rounded-[18px] border p-2 backdrop-blur-[20px]"
-                style={{
-                  background: "rgba(8,16,26,0.95)",
-                  borderColor: "rgba(255,255,255,0.09)",
-                  boxShadow: "0 24px 64px rgba(0,0,0,0.55)",
-                }}
-              >
-                <nav className="flex flex-col">
-                  {menuLinks.map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      className={cn(
-                        "rounded-[10px] px-4 py-2.5 text-sm font-medium transition-colors hover:bg-white/10",
-                        location === link.href ? "text-[#D4AF37]" : "text-white/70",
-                      )}
-                    >
-                      {link.label}
-                    </Link>
-                  ))}
-                </nav>
-              </div>
-            )}
-          </div>
+          {/* Cinematic menu trigger — gold "···" pill */}
+          <button
+            type="button"
+            aria-label="Open menu"
+            onClick={() => setDrawerOpen(true)}
+            className="ml-2 flex h-[44px] w-[44px] items-center justify-center rounded-full transition-all hover:scale-105 active:scale-95"
+            style={{
+              background: "linear-gradient(135deg,#f3c969,#d4af37)",
+              color: "#08101a",
+              boxShadow: "0 4px 20px rgba(212,175,55,0.45)",
+              fontSize: "20px",
+              letterSpacing: "1px",
+              lineHeight: 1,
+            }}
+          >
+            <span style={{ fontWeight: 900, letterSpacing: "2px", fontSize: "15px" }}>···</span>
+          </button>
         </div>
       </div>
+
+      {/* Cinematic drawer */}
+      <CinematicMenuDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
     </header>
   );
 }
