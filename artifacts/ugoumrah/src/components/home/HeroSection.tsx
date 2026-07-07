@@ -73,14 +73,15 @@ export function HeroSection({ info }: HeroSectionProps) {
       </div>
 
       {/* ── Main content ── */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] items-center justify-between gap-12 px-6 sm:px-10 pt-[72px]">
+      {/* Navbar is position:fixed — it takes no layout height. No pt offset needed. */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] items-center justify-between gap-12 px-6 sm:px-10">
 
         {/* Left — text block */}
-        <div className="max-w-[600px] -mt-[50px]">
+        <div className="max-w-[600px]">
 
           {/* Eyebrow */}
           <motion.p
-            className="mb-5 text-[11px] font-semibold uppercase tracking-[0.28em]"
+            className="mb-3 text-[11px] font-semibold uppercase tracking-[0.28em]"
             style={{ color: "#D4AF37" }}
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -106,7 +107,7 @@ export function HeroSection({ info }: HeroSectionProps) {
 
           {/* Subtitle */}
           <motion.p
-            className="mt-8 text-[15.5px]"
+            className="mt-4 text-[15.5px]"
             style={{ color: "rgba(255,255,255,0.62)", maxWidth: "520px", lineHeight: 1.84 }}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -121,7 +122,7 @@ export function HeroSection({ info }: HeroSectionProps) {
 
           {/* CTAs */}
           <motion.div
-            className="mt-10 flex flex-wrap items-center gap-4"
+            className="mt-6 flex flex-wrap items-center gap-4"
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.58, delay: 0.40, ease: [0.22, 1, 0.36, 1] }}
@@ -189,9 +190,9 @@ export function HeroSection({ info }: HeroSectionProps) {
         </div>
       </div>
 
-      {/* ── Scroll indicator — glowing gold circle with chevron ── */}
+      {/* ── Scroll indicator — below CTAs, above search bar ── */}
       <motion.div
-        className="absolute bottom-[68px] left-1/2 -translate-x-1/2 z-40 flex items-center justify-center cursor-pointer"
+        className="absolute bottom-[108px] left-1/2 -translate-x-1/2 z-40 flex items-center justify-center cursor-pointer"
         initial={{ opacity: 0, scale: 0.80 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.20, duration: 0.90, ease: [0.22, 1, 0.36, 1] }}
@@ -248,8 +249,8 @@ export function HeroSection({ info }: HeroSectionProps) {
         </motion.div>
       </motion.div>
 
-      {/* ── Floating search bar — straddles hero bottom edge ── */}
-      <div className="absolute bottom-0 left-0 right-0 z-30 translate-y-[46%] px-6 sm:px-10">
+      {/* ── Floating search bar — 30% overlaps into next section ── */}
+      <div className="absolute bottom-0 left-0 right-0 z-30 translate-y-[30%] px-6 sm:px-10">
         <SmartSearchBar />
       </div>
     </section>
