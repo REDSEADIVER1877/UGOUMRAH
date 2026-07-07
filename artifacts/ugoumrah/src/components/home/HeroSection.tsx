@@ -26,10 +26,10 @@ export function HeroSection({ info }: HeroSectionProps) {
           <img
             src="/hero-makkah.png"
             alt="Makkah Grand Mosque"
-            className="h-full w-full object-cover object-center"
+            className="h-full w-full object-cover"
             draggable={false}
             style={{
-              /* Keep the warm amber/golden sunset colours — no hue shift */
+              objectPosition: "center 72%",
               filter: "saturate(1.05) brightness(0.88) contrast(1.06)",
             }}
           />
