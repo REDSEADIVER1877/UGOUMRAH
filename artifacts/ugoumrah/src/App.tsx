@@ -29,6 +29,11 @@ import Dashboard from "@/pages/Dashboard";
 
 const queryClient = new QueryClient();
 
+// Prevent the browser from restoring previous scroll positions on navigation
+if (typeof window !== "undefined") {
+  window.history.scrollRestoration = "manual";
+}
+
 function ThemeProvider({ children }: { children: React.ReactNode }) {
   const theme = useUIStore((state) => state.theme);
   useEffect(() => {
@@ -42,7 +47,11 @@ function ThemeProvider({ children }: { children: React.ReactNode }) {
 
 function ScrollToTop() {
   const [location] = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [location]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    const raf = requestAnimationFrame(() => window.scrollTo(0, 0));
+    return () => cancelAnimationFrame(raf);
+  }, [location]);
   return null;
 }
 
