@@ -1,620 +1,447 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, MapPin, Star, Globe, CreditCard, Clock, Thermometer, Plane } from "lucide-react";
-import citiesData from "@/data/cities.json";
-import type { CityHighlightItem } from "@/types/content";
+import { ArrowLeft, ArrowRight, MapPin, Clock, Star, Plane } from "lucide-react";
 
-const cities = citiesData as CityHighlightItem[];
-
-const cityDetails: Record<string, { desc: string; tags: string[]; highlights: string[] }> = {
-  makkah:   { desc: "The holiest city in Islam — home to Masjid al-Haram and the sacred Kaaba, the focal point of Muslim prayer across the world.", tags: ["Spiritual","Holy","Pilgrimage"],  highlights: ["Masjid al-Haram","The Kaaba","Zamzam Well","Mount Arafat","Mina"] },
-  madinah:  { desc: "The City of the Prophet — serene and steeped in prophetic history. Home to Al-Masjid an-Nabawi, the second holiest site in Islam.", tags: ["Peaceful","Historic","Spiritual"], highlights: ["Al-Masjid an-Nabawi","Masjid Quba","Uhud Mountain","Al-Baqi Cemetery"] },
-  alula:    { desc: "An open-air museum of ancient civilisations — Nabataean tombs, sandstone canyons, and the UNESCO-listed Hegra.", tags: ["Heritage","UNESCO","Adventure"],  highlights: ["Hegra (Mada'in Salih)","Elephant Rock","AlUla Old Town","Dadan Kingdom"] },
-  "red-sea":{ desc: "One of the world's most biodiverse marine environments — crystal-clear waters, pristine coral reefs, and untouched islands.", tags: ["Nature","Diving","Luxury"],     highlights: ["Farasan Islands","Umluj","NEOM Coastline","Yanbu Waterfront"] },
-  riyadh:   { desc: "Saudi Arabia's dynamic capital — striking contrasts where ancient mud-brick forts stand beside gleaming mega-towers.", tags: ["Capital","Culture","Modern"],    highlights: ["Diriyah","Kingdom Centre","National Museum","Edge of the World"] },
-  jeddah:   { desc: "The cosmopolitan gateway to the Hijaz — a vibrant port city with a UNESCO-listed historic district and world-class waterfront.", tags: ["Gateway","Coastal","UNESCO"],   highlights: ["Al-Balad Old Town","King Fahd Fountain","The Corniche","Floating Mosque"] },
-};
-
-const experiences = [
-  { icon: "🕌", label: "Umrah & Hajj",       desc: "Guided pilgrimage packages for every budget and season",      tag: "SPIRITUAL"  },
-  { icon: "🏛",  label: "Ziyarah",            desc: "Visit the most sacred sites in Islamic history",               tag: "HERITAGE"   },
-  { icon: "🏜",  label: "Heritage & History", desc: "From Nabataean tombs to the ancient Diriyah fortress",         tag: "CULTURE"    },
-  { icon: "🤿",  label: "Red Sea Diving",     desc: "World-class reefs and crystal-clear warm waters",              tag: "ADVENTURE"  },
-  { icon: "🍽",  label: "Saudi Cuisine",      desc: "Kabsa, mandi and the richest hospitality in the world",        tag: "FOOD"       },
-  { icon: "⛺",  label: "Desert Camping",     desc: "Glamping under stars in Rub' al Khali — the Empty Quarter",    tag: "ADVENTURE"  },
-  { icon: "🛍",  label: "Luxury Shopping",    desc: "Designer malls, gold souqs and artisan craft markets",         tag: "LEISURE"    },
-  { icon: "🌙",  label: "Ramadan",            desc: "Experience the holiest month in the heart of Makkah",          tag: "SPIRITUAL"  },
+/* ── city data ─────────────────────────────────────────────────────── */
+const CITIES = [
+  {
+    id: "makkah",
+    name: "Makkah",
+    subtitle: "The Holy City",
+    image: "https://images.pexels.com/photos/11895059/pexels-photo-11895059.jpeg?cs=tinysrgb&w=1920",
+    tags: ["SPIRITUAL", "HOLY", "PILGRIMAGE"],
+    about: "The holiest city in Islam — home to Masjid al-Haram and the sacred Kaaba, the focal point of Muslim prayer worldwide. Every Muslim who is able is called to make the pilgrimage here at least once in their lifetime.",
+    highlights: ["Masjid al-Haram", "The Kaaba", "Zamzam Well", "Mount Arafat", "Mina Valley"],
+    facts: [
+      { icon: MapPin,  label: "Location",   value: "Hijaz Region, Western Saudi Arabia" },
+      { icon: Clock,   label: "Best Time",  value: "Oct – Feb (Cooler, ideal for Umrah)"  },
+      { icon: Plane,   label: "Nearest Airport", value: "King Abdulaziz Int'l, Jeddah (80km)" },
+      { icon: Star,    label: "Holiness",   value: "1st Holiest Site in Islam" },
+    ],
+    ctaPrimary:   { label: "BOOK UMRAH PACKAGE", href: "/packages"   },
+    ctaSecondary: { label: "EXPLORE HOTELS",     href: "/hotels"      },
+  },
+  {
+    id: "madinah",
+    name: "Madinah",
+    subtitle: "The City of the Prophet",
+    image: "https://images.pexels.com/photos/31297474/pexels-photo-31297474/free-photo-of-madinah.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    tags: ["PEACEFUL", "PROPHETIC", "SPIRITUAL"],
+    about: "Al-Madinah Al-Munawwarah — the Radiant City — where the Prophet Muhammad ﷺ lived and is buried. A city of immense serenity and spiritual depth, anchored by the magnificent Al-Masjid an-Nabawi.",
+    highlights: ["Al-Masjid an-Nabawi", "Masjid Quba", "Uhud Mountain", "Al-Baqi Cemetery", "Qiblatain Mosque"],
+    facts: [
+      { icon: MapPin,  label: "Location",   value: "Hejaz Region, Northwestern Saudi Arabia" },
+      { icon: Clock,   label: "Best Time",  value: "Year-round (milder than Makkah)"         },
+      { icon: Plane,   label: "Airport",    value: "Prince Mohammad Bin Abdulaziz (PMU)"      },
+      { icon: Star,    label: "Holiness",   value: "2nd Holiest Site in Islam" },
+    ],
+    ctaPrimary:   { label: "BOOK MADINAH STAY",  href: "/packages" },
+    ctaSecondary: { label: "EXPLORE HOTELS",     href: "/hotels"   },
+  },
+  {
+    id: "alula",
+    name: "AlUla",
+    subtitle: "Timeless Heritage",
+    image: "https://images.unsplash.com/photo-1704645622368-6a56a5c98c30?fm=jpg&q=90&w=1920&auto=format&fit=crop",
+    tags: ["UNESCO", "HERITAGE", "ADVENTURE"],
+    about: "An extraordinary open-air museum of civilisations — ancient Nabataean tombs carved into rose-red sandstone, dramatic canyons, lush oases, and the UNESCO World Heritage Site of Hegra (Mada'in Salih).",
+    highlights: ["Hegra (Mada'in Salih)", "Elephant Rock", "AlUla Old Town", "Dadan Kingdom", "Harrat Uwayrid"],
+    facts: [
+      { icon: MapPin,  label: "Location",   value: "Al Madinah Province, Northwest KSA"   },
+      { icon: Clock,   label: "Best Time",  value: "Nov – Mar (cooler desert climate)"    },
+      { icon: Plane,   label: "Airport",    value: "Prince Abdul Majeed Airport (ULH)"    },
+      { icon: Star,    label: "Heritage",   value: "UNESCO World Heritage (Hegra, 2008)"  },
+    ],
+    ctaPrimary:   { label: "EXPLORE TOURS",      href: "/tours"    },
+    ctaSecondary: { label: "VIEW PACKAGES",      href: "/packages" },
+  },
+  {
+    id: "red-sea",
+    name: "Red Sea",
+    subtitle: "Natural Paradise",
+    image: "https://images.unsplash.com/photo-1546456073-6712f79251bb?fm=jpg&q=90&w=1920&auto=format&fit=crop",
+    tags: ["NATURE", "DIVING", "LUXURY"],
+    about: "One of the world's most biodiverse and pristine marine environments — crystal-clear turquoise waters, untouched coral gardens, white-sand islands, and Saudi Arabia's emerging luxury coastal resorts.",
+    highlights: ["Farasan Islands", "Umluj (Saudi Maldives)", "NEOM Coastline", "Yanbu Waterfront", "Jizan Archipelago"],
+    facts: [
+      { icon: MapPin,  label: "Coastline",  value: "1,800 km along western Saudi Arabia"       },
+      { icon: Clock,   label: "Best Time",  value: "Oct – Apr (warm but not scorching)"         },
+      { icon: Plane,   label: "Gateway",    value: "Jeddah or Yanbu International Airports"     },
+      { icon: Star,    label: "Marine Life","value": "1,200+ fish species & 300+ coral types"   },
+    ],
+    ctaPrimary:   { label: "BOOK COASTAL PACKAGE", href: "/packages" },
+    ctaSecondary: { label: "EXPLORE TOURS",        href: "/tours"    },
+  },
+  {
+    id: "riyadh",
+    name: "Riyadh",
+    subtitle: "The Capital",
+    image: "https://images.unsplash.com/photo-1653395356764-1b03e2557f52?fm=jpg&q=90&w=1920&auto=format&fit=crop",
+    tags: ["CAPITAL", "CULTURE", "MODERN"],
+    about: "Saudi Arabia's dynamic capital — a city of striking contrasts where ancient mud-brick forts stand beside gleaming supertowers. The historic Diriyah district and thriving arts scene make it an unmissable cultural destination.",
+    highlights: ["Diriyah Heritage District", "Kingdom Centre Tower", "National Museum of Saudi Arabia", "Edge of the World", "Masmak Fortress"],
+    facts: [
+      { icon: MapPin,  label: "Location",   value: "Nejd Plateau, Central Saudi Arabia"        },
+      { icon: Clock,   label: "Best Time",  value: "Oct – Mar (mild, cultural festivals)"       },
+      { icon: Plane,   label: "Airport",    value: "King Khalid International Airport (RUH)"   },
+      { icon: Star,    label: "Vision 2030","value": "Global arts & culture hub"               },
+    ],
+    ctaPrimary:   { label: "EXPLORE RIYADH TOURS",  href: "/tours"    },
+    ctaSecondary: { label: "VIEW PACKAGES",         href: "/packages" },
+  },
+  {
+    id: "jeddah",
+    name: "Jeddah",
+    subtitle: "The Gateway",
+    image: "https://images.unsplash.com/photo-1596895111956-bf1cf0599ce5?fm=jpg&q=90&w=1920&auto=format&fit=crop",
+    tags: ["GATEWAY", "COASTAL", "UNESCO"],
+    about: "The cosmopolitan gateway to the Hijaz — a vibrant Red Sea port city with a UNESCO-listed historic Al-Balad district, world-class waterfront promenade, and the world's tallest unsupported flagpole.",
+    highlights: ["Al-Balad (UNESCO Old Town)", "King Fahd Fountain", "The Corniche", "Floating Mosque", "Jeddah Waterfront"],
+    facts: [
+      { icon: MapPin,  label: "Location",   value: "Red Sea Coast, Makkah Province"           },
+      { icon: Clock,   label: "Best Time",  value: "Oct – Apr (comfortable sea breeze)"        },
+      { icon: Plane,   label: "Airport",    value: "King Abdulaziz Int'l Airport (JED)"       },
+      { icon: Star,    label: "UNESCO",     value: "Al-Balad Historic District (2014)"        },
+    ],
+    ctaPrimary:   { label: "EXPLORE JEDDAH",    href: "/tours"    },
+    ctaSecondary: { label: "VIEW PACKAGES",     href: "/packages" },
+  },
 ];
 
-const practicalInfo = [
-  { Icon: Globe,       label: "Visa",        value: "Saudi e-Visa",    sub: "Apply online in minutes"    },
-  { Icon: CreditCard,  label: "Currency",    value: "SAR (﷼)",         sub: "1 USD ≈ 3.75 SAR"           },
-  { Icon: Globe,       label: "Language",    value: "Arabic",          sub: "English widely spoken"      },
-  { Icon: Clock,       label: "Best Time",   value: "Oct – Apr",       sub: "Cooler, ideal for Umrah"    },
-  { Icon: Thermometer, label: "Climate",     value: "Hot & Arid",      sub: "Mild winters in Hijaz"      },
-  { Icon: Plane,       label: "Entry Ports", value: "Jeddah & Madinah",sub: "Direct flights globally"    },
-];
-
-const featuredHotels = [
-  { name: "Swissôtel Makkah",     city: "Makkah",  stars: 5, dist: "50m from Haram",  img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?fm=jpg&q=80&w=600&auto=format&fit=crop" },
-  { name: "Raffles Makkah Palace",city: "Makkah",  stars: 5, dist: "100m from Haram", img: "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?fm=jpg&q=80&w=600&auto=format&fit=crop" },
-  { name: "Anwar Al Madinah",     city: "Madinah", stars: 5, dist: "300m from Haram", img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?fm=jpg&q=80&w=600&auto=format&fit=crop" },
-];
-
-/* ── helpers ──────────────────────────────────────────────────────── */
-const DARK = "#08131f";
-const GOLD = "#D4AF37";
-const GOLD_LT = "#F3C969";
-const TEXT = "#ffffff";
-const MUTED = "rgba(191,199,213,0.70)";
-const BORDER = "rgba(255,255,255,0.10)";
+/* ── design tokens ─────────────────────────────────────────────────── */
+const DARK     = "#04080f";
+const GOLD     = "#D4AF37";
+const GOLD_LT  = "#F3C969";
+const MUTED    = "rgba(191,199,213,0.68)";
+const BORDER   = "rgba(255,255,255,0.09)";
+const TOP_H    = 52;
+const PANEL_W  = 156;
 
 /* ══════════════════════════════════════════════════════════════════ */
 export default function Destinations() {
-  return (
-    <div style={{ background: DARK, color: TEXT, minHeight: "100vh" }}>
-      <HeroSection />
-      <StatsBar />
-      <CitiesSection />
-      <ExperiencesSection />
-      <PracticalSection />
-      <HotelsSection />
-      <CTASection />
-    </div>
-  );
-}
-
-/* ── HERO ─────────────────────────────────────────────────────────── */
-function HeroSection() {
-  const [activeThumb, setActiveThumb] = useState<string | null>(null);
+  const [activeId, setActiveId] = useState("makkah");
+  const city = CITIES.find((c) => c.id === activeId)!;
 
   return (
-    <div style={{ position: "relative", height: "100vh", minHeight: 700, overflow: "hidden" }}>
+    <div style={{
+      width: "100vw", height: "100vh", overflow: "hidden",
+      background: DARK, display: "flex", flexDirection: "column",
+      fontFamily: "'Inter','Helvetica Neue',sans-serif",
+      color: "#fff",
+    }}>
+      {/* ── Top bar ───────────────────────────────────────────────── */}
+      <div style={{
+        height: TOP_H, flexShrink: 0,
+        display: "flex", alignItems: "center", justifyContent: "space-between",
+        padding: "0 28px",
+        background: "rgba(4,8,15,0.92)",
+        borderBottom: `1px solid ${BORDER}`,
+        backdropFilter: "blur(12px)",
+        zIndex: 50,
+      }}>
+        <Link href="/" style={{
+          display: "inline-flex", alignItems: "center", gap: 8,
+          fontSize: 11, fontWeight: 700, letterSpacing: "0.16em",
+          color: "rgba(255,255,255,0.55)", textDecoration: "none",
+          textTransform: "uppercase",
+        }}>
+          <ArrowLeft style={{ width: 13, height: 13 }} />
+          HOME
+        </Link>
 
-      {/* Background image */}
-      <img
-        src="/hero-makkah.png"
-        alt="Saudi Arabia"
-        style={{ position: "absolute", inset: 0, width: "100%", height: "100%",
-          objectFit: "cover", objectPosition: "center" }}
-      />
-      {/* Dark overlay — left heavy so content reads clearly */}
-      <div style={{ position: "absolute", inset: 0,
-        background: "linear-gradient(to right, rgba(4,10,18,0.88) 0%, rgba(4,10,18,0.55) 55%, rgba(4,10,18,0.25) 100%)" }} />
-      {/* Bottom fade */}
-      <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: "35%",
-        background: "linear-gradient(to top, rgba(8,19,31,1) 0%, transparent 100%)" }} />
+        <span style={{
+          fontSize: 12, fontWeight: 700, letterSpacing: "0.30em",
+          color: GOLD, textTransform: "uppercase",
+        }}>
+          UGO UMRAH
+        </span>
 
-      {/* ── Main content — positioned centre-left like the reference ── */}
-      <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center",
-        padding: "120px 72px 80px" }}>
-        <motion.div style={{ maxWidth: 520 }}
-          initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}>
-
-          {/* Brand eyebrow — "GALACTICA TRAVEL" equivalent */}
-          <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.12, duration: 0.55 }}
-            style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.28em",
-              color: GOLD, textTransform: "uppercase", margin: "0 0 18px" }}>
-            UGO UMRAH
-          </motion.p>
-
-          {/* Country name — very large, dominant */}
-          <motion.h1 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.22, duration: 0.70, ease: [0.16, 1, 0.3, 1] }}
-            style={{ fontFamily: "'Cormorant Garamond','Playfair Display',Georgia,serif",
-              fontSize: "clamp(68px,9vw,108px)", fontWeight: 400, color: TEXT,
-              lineHeight: 0.90, letterSpacing: "-0.02em", margin: "0 0 22px" }}>
-            Saudi<br />
-            <span style={{ color: GOLD }}>Arabia</span>
-          </motion.h1>
-
-          {/* Tags — exactly like the reference */}
-          <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.32, duration: 0.50 }}
-            style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "0 0 28px" }}>
-            {["SPIRITUAL", "HERITAGE", "LUXURY", "PILGRIMAGE"].map(tag => (
-              <span key={tag} style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.18em",
-                border: `1px solid rgba(212,175,55,0.50)`, borderRadius: 3,
-                padding: "4px 11px", color: "rgba(212,175,55,0.90)" }}>
-                {tag}
-              </span>
-            ))}
-          </motion.div>
-
-          {/* About */}
-          <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.42, duration: 0.55 }}>
-            <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.22em",
-              color: "rgba(191,199,213,0.50)", textTransform: "uppercase", margin: "0 0 10px" }}>
-              ABOUT
-            </p>
-            <p style={{ fontSize: 14, color: MUTED, lineHeight: 1.72,
-              margin: "0 0 36px", maxWidth: 460 }}>
-              Saudi Arabia — the cradle of Islam and birthplace of the Prophet Muhammad ﷺ. Home to Makkah and Madinah, two of the holiest cities on earth, alongside ancient desert kingdoms, UNESCO heritage sites, and an emerging world of luxury experiences.
-            </p>
-          </motion.div>
-
-          {/* CTA Buttons — matching reference style exactly */}
-          <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.52, duration: 0.50 }}
-            style={{ display: "flex", flexDirection: "column", gap: 10, width: "fit-content" }}>
-            <a href="#cities" style={{ display: "inline-flex", alignItems: "center", gap: 10,
-              background: "rgba(212,175,55,0.15)", border: `1px solid ${GOLD}`,
-              padding: "13px 26px", fontSize: 12, fontWeight: 700, letterSpacing: "0.14em",
-              color: GOLD_LT, textDecoration: "none", textTransform: "uppercase",
-              transition: "all 0.2s ease" }}>
-              EXPLORE CITIES
-              <ArrowRight style={{ width: 14, height: 14 }} />
-            </a>
-            <Link href="/packages" style={{ display: "inline-flex", alignItems: "center", gap: 10,
-              background: "rgba(255,255,255,0.06)", border: `1px solid ${BORDER}`,
-              padding: "13px 26px", fontSize: 12, fontWeight: 700, letterSpacing: "0.14em",
-              color: "rgba(255,255,255,0.80)", textDecoration: "none", textTransform: "uppercase",
-              transition: "all 0.2s ease" }}>
-              EXPLORE PACKAGES
-              <ArrowRight style={{ width: 14, height: 14 }} />
-            </Link>
-          </motion.div>
-        </motion.div>
+        <Link href="/packages" style={{
+          display: "inline-flex", alignItems: "center", gap: 8,
+          fontSize: 11, fontWeight: 700, letterSpacing: "0.14em",
+          background: GOLD, color: "#08101a",
+          padding: "7px 20px",
+          textDecoration: "none", textTransform: "uppercase",
+        }}>
+          BOOK NOW
+        </Link>
       </div>
 
-      {/* ── Right side destination thumbnails ── */}
-      <motion.div
-        initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 0.50, duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-        style={{ position: "absolute", right: 0, top: 0, bottom: 0,
-          width: 148, display: "flex", flexDirection: "column",
-          background: "rgba(4,10,18,0.70)", backdropFilter: "blur(16px)",
-          borderLeft: "1px solid rgba(255,255,255,0.07)" }}>
-        {cities.map((city) => (
-          <Link key={city.id} href="/destinations"
-            onMouseEnter={() => setActiveThumb(city.id)}
-            onMouseLeave={() => setActiveThumb(null)}
-            style={{ flex: 1, position: "relative", overflow: "hidden", display: "block",
-              borderBottom: "1px solid rgba(255,255,255,0.06)", textDecoration: "none",
-              minHeight: 80 }}>
-            <img src={city.image} alt={city.title}
-              style={{ position: "absolute", inset: 0, width: "100%", height: "100%",
-                objectFit: "cover",
-                filter: activeThumb === city.id ? "brightness(0.85)" : "brightness(0.50)",
-                transition: "filter 0.3s ease",
-                transform: activeThumb === city.id ? "scale(1.08)" : "scale(1)",
-              }} />
-            <div style={{ position: "absolute", inset: 0,
-              background: activeThumb === city.id
-                ? "linear-gradient(to top, rgba(4,10,18,0.80) 0%, transparent 60%)"
-                : "linear-gradient(to top, rgba(4,10,18,0.90) 0%, transparent 50%)" }} />
-            <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "8px 10px" }}>
-              {activeThumb === city.id && (
-                <motion.div initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }}
-                  style={{ fontSize: 8, fontWeight: 700, letterSpacing: "0.16em",
-                    color: GOLD, textTransform: "uppercase", marginBottom: 2 }}>
-                  {city.subtitle}
-                </motion.div>
-              )}
-              <p style={{ fontSize: 11.5, fontWeight: 700, color: TEXT, margin: 0,
-                fontFamily: "'Cormorant Garamond',Georgia,serif" }}>
-                {city.title}
+      {/* ── Main area ─────────────────────────────────────────────── */}
+      <div style={{
+        flex: 1, display: "flex", overflow: "hidden",
+        height: `calc(100vh - ${TOP_H}px)`,
+      }}>
+        {/* ── Left: fullscreen city image + content ─────────────── */}
+        <div style={{
+          flex: 1, position: "relative", overflow: "hidden",
+        }}>
+          {/* Background images — AnimatePresence for crossfade */}
+          <AnimatePresence mode="sync">
+            <motion.img
+              key={city.id + "-bg"}
+              src={city.image}
+              alt={city.name}
+              initial={{ opacity: 0, scale: 1.04 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              style={{
+                position: "absolute", inset: 0,
+                width: "100%", height: "100%",
+                objectFit: "cover", objectPosition: "center",
+              }}
+            />
+          </AnimatePresence>
+
+          {/* Overlay — heavy left & bottom gradient */}
+          <div style={{
+            position: "absolute", inset: 0,
+            background: [
+              "linear-gradient(to right, rgba(4,8,15,0.90) 0%, rgba(4,8,15,0.50) 50%, rgba(4,8,15,0.15) 100%)",
+              "linear-gradient(to top, rgba(4,8,15,0.97) 0%, rgba(4,8,15,0.50) 40%, transparent 70%)",
+            ].join(", "),
+          }} />
+
+          {/* City content — positioned bottom-left */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={city.id + "-content"}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              style={{
+                position: "absolute",
+                left: 60, bottom: 52,
+                maxWidth: 520,
+                zIndex: 10,
+              }}
+            >
+              {/* Eyebrow */}
+              <p style={{
+                fontSize: 10, fontWeight: 700, letterSpacing: "0.28em",
+                color: GOLD, textTransform: "uppercase", margin: "0 0 14px",
+              }}>
+                UGO UMRAH
               </p>
-            </div>
-            {/* Active indicator */}
-            {activeThumb === city.id && (
-              <div style={{ position: "absolute", left: 0, top: 0, bottom: 0,
-                width: 3, background: GOLD }} />
-            )}
-          </Link>
-        ))}
-      </motion.div>
 
-      {/* Scroll indicator */}
-      <div style={{ position: "absolute", bottom: 28, left: "50%", transform: "translateX(-50%)", zIndex: 10 }}>
-        <motion.div animate={{ y: [0, 8, 0] }} transition={{ repeat: Infinity, duration: 1.8 }}
-          style={{ width: 1, height: 40,
-            background: "linear-gradient(to bottom, rgba(212,175,55,0.70), transparent)",
-            margin: "0 auto" }} />
-      </div>
-    </div>
-  );
-}
+              {/* City name */}
+              <h1 style={{
+                fontFamily: "'Cormorant Garamond','Playfair Display',Georgia,serif",
+                fontSize: "clamp(58px,7.5vw,92px)",
+                fontWeight: 400, color: "#fff",
+                lineHeight: 0.90, letterSpacing: "-0.02em",
+                margin: "0 0 18px",
+              }}>
+                {city.name}
+              </h1>
 
-/* ── STATS ────────────────────────────────────────────────────────── */
-function StatsBar() {
-  const stats = [
-    { value: "6",    label: "Destinations"  },
-    { value: "2",    label: "Holy Cities"   },
-    { value: "12M+", label: "Pilgrims/year" },
-    { value: "4",    label: "UNESCO Sites"  },
-  ];
-  return (
-    <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }}
-      viewport={{ once: true }} transition={{ duration: 0.6 }}
-      style={{ display: "flex", borderTop: `1px solid ${BORDER}`,
-        borderBottom: `1px solid ${BORDER}`, background: "rgba(255,255,255,0.015)" }}>
-      {stats.map(({ value, label }, i) => (
-        <div key={label} style={{ flex: 1, textAlign: "center", padding: "28px 16px",
-          borderRight: i < stats.length - 1 ? `1px solid ${BORDER}` : "none" }}>
-          <div style={{ fontFamily: "'Cormorant Garamond',Georgia,serif",
-            fontSize: 42, fontWeight: 500, color: GOLD, lineHeight: 1 }}>
-            {value}
-          </div>
-          <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.16em",
-            color: "rgba(191,199,213,0.45)", textTransform: "uppercase", marginTop: 6 }}>
-            {label}
+              {/* Tags */}
+              <div style={{ display: "flex", gap: 7, flexWrap: "wrap", margin: "0 0 22px" }}>
+                {city.tags.map((tag) => (
+                  <span key={tag} style={{
+                    fontSize: 9, fontWeight: 700, letterSpacing: "0.18em",
+                    border: `1px solid rgba(212,175,55,0.55)`,
+                    padding: "3px 11px", color: "rgba(212,175,55,0.88)",
+                    textTransform: "uppercase",
+                  }}>
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              {/* About */}
+              <p style={{
+                fontSize: 9.5, fontWeight: 700, letterSpacing: "0.22em",
+                color: "rgba(191,199,213,0.42)", textTransform: "uppercase",
+                margin: "0 0 8px",
+              }}>
+                ABOUT
+              </p>
+              <p style={{
+                fontSize: 13, color: MUTED, lineHeight: 1.70,
+                margin: "0 0 18px", maxWidth: 440,
+              }}>
+                {city.about}
+              </p>
+
+              {/* Highlights */}
+              <div style={{
+                display: "flex", flexWrap: "wrap", gap: 6,
+                margin: "0 0 20px",
+              }}>
+                {city.highlights.map((h) => (
+                  <span key={h} style={{
+                    fontSize: 10.5, padding: "3px 10px",
+                    border: `1px solid rgba(255,255,255,0.14)`,
+                    color: "rgba(255,255,255,0.68)",
+                  }}>
+                    {h}
+                  </span>
+                ))}
+              </div>
+
+              {/* Facts row */}
+              <div style={{
+                display: "grid", gridTemplateColumns: "1fr 1fr",
+                gap: "8px 20px", margin: "0 0 26px",
+              }}>
+                {city.facts.slice(0, 4).map(({ icon: Icon, label, value }) => (
+                  <div key={label} style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
+                    <Icon style={{ width: 12, height: 12, color: GOLD, marginTop: 2, flexShrink: 0 }} />
+                    <div>
+                      <div style={{
+                        fontSize: 9, fontWeight: 700, letterSpacing: "0.14em",
+                        color: "rgba(191,199,213,0.40)", textTransform: "uppercase",
+                        marginBottom: 1,
+                      }}>
+                        {label}
+                      </div>
+                      <div style={{ fontSize: 11, color: "rgba(255,255,255,0.78)", lineHeight: 1.4 }}>
+                        {value}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* CTA buttons — stacked vertically like the reference */}
+              <div style={{ display: "flex", flexDirection: "column", gap: 9, width: "fit-content" }}>
+                <Link href={city.ctaPrimary.href} style={{
+                  display: "inline-flex", alignItems: "center", gap: 10,
+                  background: "rgba(212,175,55,0.14)",
+                  border: `1px solid ${GOLD}`,
+                  padding: "12px 28px",
+                  fontSize: 11, fontWeight: 700, letterSpacing: "0.14em",
+                  color: GOLD_LT, textDecoration: "none", textTransform: "uppercase",
+                }}>
+                  {city.ctaPrimary.label}
+                  <ArrowRight style={{ width: 13, height: 13 }} />
+                </Link>
+                <Link href={city.ctaSecondary.href} style={{
+                  display: "inline-flex", alignItems: "center", gap: 10,
+                  border: `1px solid ${BORDER}`,
+                  padding: "12px 28px",
+                  fontSize: 11, fontWeight: 700, letterSpacing: "0.14em",
+                  color: "rgba(255,255,255,0.70)", textDecoration: "none", textTransform: "uppercase",
+                }}>
+                  {city.ctaSecondary.label}
+                  <ArrowRight style={{ width: 13, height: 13 }} />
+                </Link>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+
+          {/* City subtitle & counter — top-left corner */}
+          <div style={{
+            position: "absolute", top: 24, left: 60,
+            display: "flex", alignItems: "center", gap: 14, zIndex: 10,
+          }}>
+            <span style={{
+              fontSize: 11, color: "rgba(191,199,213,0.55)",
+              letterSpacing: "0.06em",
+            }}>
+              {city.subtitle}
+            </span>
+            <span style={{
+              fontSize: 10, fontWeight: 700, letterSpacing: "0.16em",
+              color: "rgba(212,175,55,0.50)", textTransform: "uppercase",
+            }}>
+              {String(CITIES.findIndex((c) => c.id === activeId) + 1).padStart(2, "0")} / {String(CITIES.length).padStart(2, "0")}
+            </span>
           </div>
         </div>
-      ))}
-    </motion.div>
-  );
-}
 
-/* ── CITIES ───────────────────────────────────────────────────────── */
-function CitiesSection() {
-  const [hovered, setHovered] = useState<string | null>(null);
-
-  return (
-    <section id="cities" style={{ padding: "88px 0 80px" }}>
-      <div style={{ maxWidth: 1400, margin: "0 auto", padding: "0 72px" }}>
-
-        {/* Section header */}
-        <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }} transition={{ duration: 0.6 }}
-          style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between",
-            marginBottom: 52, borderBottom: `1px solid ${BORDER}`, paddingBottom: 24 }}>
-          <div>
-            <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.26em",
-              color: GOLD, textTransform: "uppercase", margin: "0 0 10px" }}>
-              Explore
-            </p>
-            <h2 style={{ fontFamily: "'Cormorant Garamond',Georgia,serif",
-              fontSize: "clamp(36px,4.2vw,58px)", fontWeight: 400, color: TEXT,
-              lineHeight: 0.95, margin: 0 }}>
-              Destinations
-            </h2>
-          </div>
-          <p style={{ fontSize: 14, color: MUTED, maxWidth: 380, lineHeight: 1.65,
-            textAlign: "right", margin: 0 }}>
-            From the holiest cities in Islam to ancient Nabataean kingdoms and crystal-clear Red Sea.
-          </p>
-        </motion.div>
-
-        {/* Cities grid — editorial, no card backgrounds */}
-        <div style={{ display: "grid",
-          gridTemplateColumns: "repeat(3, 1fr)",
-          gridTemplateRows: "480px 360px",
-          gap: 2 }}>
-          {cities.map((city, i) => {
-            const detail = cityDetails[city.id];
-            const isHoly = city.id === "makkah" || city.id === "madinah";
-            const isHov  = hovered === city.id;
+        {/* ── Right: city thumbnail panel ───────────────────────── */}
+        <div style={{
+          width: PANEL_W, flexShrink: 0,
+          display: "flex", flexDirection: "column",
+          background: "rgba(4,8,15,0.80)",
+          backdropFilter: "blur(18px)",
+          borderLeft: `1px solid ${BORDER}`,
+          overflow: "hidden",
+        }}>
+          {CITIES.map((c, i) => {
+            const isActive = c.id === activeId;
             return (
-              <motion.div key={city.id}
-                initial={{ opacity: 0 }} whileInView={{ opacity: 1 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.60, delay: i * 0.07 }}
-                onMouseEnter={() => setHovered(city.id)}
-                onMouseLeave={() => setHovered(null)}
-                style={{ position: "relative", overflow: "hidden", cursor: "pointer",
-                  outline: isHov ? `1px solid ${GOLD}` : "1px solid transparent",
-                  outlineOffset: -1, transition: "outline-color 0.3s ease" }}>
+              <button
+                key={c.id}
+                onClick={() => setActiveId(c.id)}
+                style={{
+                  flex: 1, position: "relative", overflow: "hidden",
+                  border: "none", padding: 0, cursor: "pointer",
+                  borderBottom: i < CITIES.length - 1 ? `1px solid ${BORDER}` : "none",
+                  outline: "none",
+                }}
+              >
+                {/* Thumbnail image */}
+                <img
+                  src={c.image}
+                  alt={c.name}
+                  style={{
+                    position: "absolute", inset: 0,
+                    width: "100%", height: "100%",
+                    objectFit: "cover",
+                    filter: isActive ? "brightness(0.70)" : "brightness(0.40)",
+                    transform: isActive ? "scale(1.06)" : "scale(1)",
+                    transition: "all 0.40s ease",
+                  }}
+                />
 
-                {/* Image */}
-                <img src={city.image} alt={city.title}
-                  style={{ position: "absolute", inset: 0, width: "100%", height: "100%",
-                    objectFit: "cover", objectPosition: "center",
-                    transform: isHov ? "scale(1.06)" : "scale(1)",
-                    transition: "transform 0.65s ease",
-                    filter: isHov ? "brightness(0.75)" : "brightness(0.60)" }} />
+                {/* Overlay */}
+                <div style={{
+                  position: "absolute", inset: 0,
+                  background: "linear-gradient(to top, rgba(4,8,15,0.88) 0%, transparent 55%)",
+                }} />
 
-                {/* Gradient */}
-                <div style={{ position: "absolute", inset: 0,
-                  background: "linear-gradient(to top, rgba(4,10,18,0.94) 0%, rgba(4,10,18,0.20) 55%, transparent 100%)" }} />
-
-                {/* Holy city badge */}
-                {isHoly && (
-                  <div style={{ position: "absolute", top: 16, left: 16,
-                    fontSize: 9, fontWeight: 700, letterSpacing: "0.18em",
-                    border: `1px solid rgba(212,175,55,0.60)`,
-                    padding: "3px 10px", color: GOLD, textTransform: "uppercase" }}>
-                    HOLY CITY
-                  </div>
+                {/* Active left border */}
+                {isActive && (
+                  <motion.div
+                    layoutId="activeBorder"
+                    style={{
+                      position: "absolute", left: 0, top: 0, bottom: 0,
+                      width: 3, background: GOLD,
+                    }}
+                    transition={{ type: "spring", stiffness: 400, damping: 35 }}
+                  />
                 )}
 
-                {/* Content */}
-                <div style={{ position: "absolute", inset: 0,
-                  display: "flex", flexDirection: "column", justifyContent: "flex-end",
-                  padding: "0 24px 24px" }}>
-
-                  {/* Tags */}
-                  <motion.div animate={{ opacity: isHov ? 1 : 0, y: isHov ? 0 : 8 }}
-                    transition={{ duration: 0.28 }}
-                    style={{ display: "flex", gap: 6, marginBottom: 10, flexWrap: "wrap" }}>
-                    {detail?.tags.map(t => (
-                      <span key={t} style={{ fontSize: 9, fontWeight: 700, letterSpacing: "0.14em",
-                        border: `1px solid rgba(212,175,55,0.40)`,
-                        padding: "2px 9px", color: "rgba(212,175,55,0.80)",
-                        textTransform: "uppercase" }}>
-                        {t}
-                      </span>
-                    ))}
-                  </motion.div>
-
-                  {/* City name */}
-                  <h3 style={{ fontFamily: "'Cormorant Garamond',Georgia,serif",
-                    fontSize: "clamp(24px,2.8vw,38px)", fontWeight: 400, color: TEXT,
-                    lineHeight: 1.0, margin: "0 0 4px", letterSpacing: "-0.01em" }}>
-                    {city.title}
-                  </h3>
-                  <p style={{ fontSize: 12, color: isHov ? GOLD : "rgba(191,199,213,0.55)",
-                    fontWeight: 500, letterSpacing: "0.07em", margin: "0 0 12px",
-                    transition: "color 0.25s ease" }}>
-                    {city.subtitle}
+                {/* City name */}
+                <div style={{
+                  position: "absolute", bottom: 0, left: 0, right: 0,
+                  padding: "6px 12px 8px",
+                }}>
+                  {isActive && (
+                    <motion.p
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      style={{
+                        fontSize: 8, fontWeight: 700, letterSpacing: "0.18em",
+                        color: GOLD, textTransform: "uppercase",
+                        margin: "0 0 2px",
+                      }}
+                    >
+                      {c.subtitle}
+                    </motion.p>
+                  )}
+                  <p style={{
+                    fontSize: isActive ? 13 : 12,
+                    fontWeight: 700,
+                    fontFamily: "'Cormorant Garamond',Georgia,serif",
+                    color: isActive ? "#fff" : "rgba(255,255,255,0.65)",
+                    margin: 0,
+                    transition: "all 0.25s ease",
+                  }}>
+                    {c.name}
                   </p>
-
-                  {/* Description on hover */}
-                  <motion.p animate={{ opacity: isHov ? 1 : 0, height: isHov ? "auto" : 0 }}
-                    transition={{ duration: 0.28 }}
-                    style={{ fontSize: 12.5, color: MUTED, lineHeight: 1.60,
-                      margin: isHov ? "0 0 14px" : "0", overflow: "hidden" }}>
-                    {detail?.desc}
-                  </motion.p>
-
-                  {/* Highlights on hover */}
-                  <motion.div animate={{ opacity: isHov ? 1 : 0, height: isHov ? "auto" : 0 }}
-                    transition={{ duration: 0.28, delay: 0.05 }}
-                    style={{ display: "flex", flexWrap: "wrap", gap: 5,
-                      marginBottom: isHov ? 14 : 0, overflow: "hidden" }}>
-                    {detail?.highlights.slice(0,3).map(h => (
-                      <span key={h} style={{ fontSize: 10, padding: "2px 8px",
-                        border: `1px solid rgba(255,255,255,0.15)`,
-                        color: "rgba(255,255,255,0.65)" }}>
-                        {h}
-                      </span>
-                    ))}
-                  </motion.div>
-
-                  <Link href={city.href}
-                    style={{ display: "inline-flex", alignItems: "center", gap: 7,
-                      fontSize: 11, fontWeight: 700, letterSpacing: "0.14em",
-                      color: isHov ? GOLD_LT : "rgba(255,255,255,0.60)",
-                      textDecoration: "none", textTransform: "uppercase",
-                      transition: "color 0.25s ease" }}>
-                    EXPLORE <ArrowRight style={{ width: 12, height: 12 }} />
-                  </Link>
                 </div>
-              </motion.div>
+              </button>
             );
           })}
         </div>
       </div>
-    </section>
-  );
-}
-
-/* ── EXPERIENCES ──────────────────────────────────────────────────── */
-function ExperiencesSection() {
-  return (
-    <section style={{ padding: "80px 0", borderTop: `1px solid ${BORDER}` }}>
-      <div style={{ maxWidth: 1400, margin: "0 auto", padding: "0 72px" }}>
-
-        <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }} transition={{ duration: 0.6 }}
-          style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between",
-            marginBottom: 52, borderBottom: `1px solid ${BORDER}`, paddingBottom: 24 }}>
-          <div>
-            <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.26em",
-              color: GOLD, textTransform: "uppercase", margin: "0 0 10px" }}>What Awaits You</p>
-            <h2 style={{ fontFamily: "'Cormorant Garamond',Georgia,serif",
-              fontSize: "clamp(36px,4.2vw,58px)", fontWeight: 400, color: TEXT,
-              lineHeight: 0.95, margin: 0 }}>
-              Experiences & Highlights
-            </h2>
-          </div>
-          <Link href="/tours" style={{ display: "inline-flex", alignItems: "center", gap: 8,
-            fontSize: 11, fontWeight: 700, letterSpacing: "0.16em", color: GOLD,
-            textDecoration: "none", textTransform: "uppercase" }}>
-            ALL EXPERIENCES <ArrowRight style={{ width: 12, height: 12 }} />
-          </Link>
-        </motion.div>
-
-        {/* Grid — editorial two columns of items */}
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 0 }}>
-          {experiences.map(({ icon, label, desc, tag }, i) => (
-            <motion.div key={label}
-              initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-20px" }}
-              transition={{ duration: 0.5, delay: (i % 4) * 0.06 }}
-              style={{ display: "flex", gap: 20, padding: "28px 0",
-                borderBottom: `1px solid ${BORDER}`,
-                borderRight: i % 2 === 0 ? `1px solid ${BORDER}` : "none",
-                paddingRight: i % 2 === 0 ? 40 : 0,
-                paddingLeft: i % 2 === 1 ? 40 : 0 }}>
-              <div style={{ fontSize: 32, lineHeight: 1, flexShrink: 0, paddingTop: 2 }}>
-                {icon}
-              </div>
-              <div>
-                <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
-                  <h3 style={{ fontFamily: "'Cormorant Garamond',Georgia,serif",
-                    fontSize: 22, fontWeight: 600, color: TEXT, margin: 0 }}>
-                    {label}
-                  </h3>
-                  <span style={{ fontSize: 9, fontWeight: 700, letterSpacing: "0.16em",
-                    border: `1px solid rgba(212,175,55,0.35)`,
-                    padding: "2px 8px", color: "rgba(212,175,55,0.70)",
-                    textTransform: "uppercase" }}>
-                    {tag}
-                  </span>
-                </div>
-                <p style={{ fontSize: 13, color: MUTED, lineHeight: 1.65, margin: 0 }}>{desc}</p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ── PRACTICAL INFO ───────────────────────────────────────────────── */
-function PracticalSection() {
-  return (
-    <section style={{ padding: "80px 0", borderTop: `1px solid ${BORDER}` }}>
-      <div style={{ maxWidth: 1400, margin: "0 auto", padding: "0 72px" }}>
-
-        <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }} transition={{ duration: 0.6 }}
-          style={{ marginBottom: 52, borderBottom: `1px solid ${BORDER}`, paddingBottom: 24 }}>
-          <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.26em",
-            color: GOLD, textTransform: "uppercase", margin: "0 0 10px" }}>Before You Go</p>
-          <h2 style={{ fontFamily: "'Cormorant Garamond',Georgia,serif",
-            fontSize: "clamp(36px,4.2vw,58px)", fontWeight: 400, color: TEXT,
-            lineHeight: 0.95, margin: 0 }}>
-            Practical Information
-          </h2>
-        </motion.div>
-
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 0 }}>
-          {practicalInfo.map(({ Icon, label, value, sub }, i) => (
-            <motion.div key={label}
-              initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.07 }}
-              style={{ padding: "32px 32px 32px 0",
-                borderBottom: i < 3 ? `1px solid ${BORDER}` : "none",
-                borderRight: (i + 1) % 3 !== 0 ? `1px solid ${BORDER}` : "none",
-                paddingLeft: i % 3 !== 0 ? 32 : 0 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 14 }}>
-                <div style={{ width: 36, height: 36, display: "flex", alignItems: "center",
-                  justifyContent: "center", border: `1px solid rgba(212,175,55,0.30)` }}>
-                  <Icon style={{ width: 15, height: 15, color: GOLD }} />
-                </div>
-                <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.20em",
-                  color: "rgba(191,199,213,0.45)", textTransform: "uppercase" }}>
-                  {label}
-                </span>
-              </div>
-              <p style={{ fontFamily: "'Cormorant Garamond',Georgia,serif",
-                fontSize: 28, fontWeight: 500, color: TEXT, margin: "0 0 4px", lineHeight: 1 }}>
-                {value}
-              </p>
-              <p style={{ fontSize: 13, color: MUTED, margin: 0 }}>{sub}</p>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ── HOTELS ───────────────────────────────────────────────────────── */
-function HotelsSection() {
-  return (
-    <section style={{ padding: "80px 0", borderTop: `1px solid ${BORDER}` }}>
-      <div style={{ maxWidth: 1400, margin: "0 auto", padding: "0 72px" }}>
-
-        <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }} transition={{ duration: 0.6 }}
-          style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between",
-            marginBottom: 52, borderBottom: `1px solid ${BORDER}`, paddingBottom: 24 }}>
-          <div>
-            <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.26em",
-              color: GOLD, textTransform: "uppercase", margin: "0 0 10px" }}>Where to Stay</p>
-            <h2 style={{ fontFamily: "'Cormorant Garamond',Georgia,serif",
-              fontSize: "clamp(36px,4.2vw,58px)", fontWeight: 400, color: TEXT,
-              lineHeight: 0.95, margin: 0 }}>
-              Featured Hotels
-            </h2>
-          </div>
-          <Link href="/hotels" style={{ display: "inline-flex", alignItems: "center", gap: 8,
-            fontSize: 11, fontWeight: 700, letterSpacing: "0.16em", color: GOLD,
-            textDecoration: "none", textTransform: "uppercase" }}>
-            ALL HOTELS <ArrowRight style={{ width: 12, height: 12 }} />
-          </Link>
-        </motion.div>
-
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 2 }}>
-          {featuredHotels.map(({ name, city, stars, dist, img }, i) => (
-            <motion.div key={name}
-              initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }} transition={{ duration: 0.6, delay: i * 0.10 }}
-              style={{ cursor: "pointer", overflow: "hidden" }}>
-              <div style={{ height: 220, overflow: "hidden", position: "relative" }}>
-                <img src={img} alt={name}
-                  style={{ width: "100%", height: "100%", objectFit: "cover",
-                    transition: "transform 0.55s ease" }}
-                  onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.06)")}
-                  onMouseLeave={e => (e.currentTarget.style.transform = "scale(1)")} />
-                <div style={{ position: "absolute", top: 12, left: 12, display: "flex", gap: 3 }}>
-                  {Array.from({ length: stars }).map((_, si) => (
-                    <Star key={si} style={{ width: 10, height: 10, color: GOLD, fill: GOLD }} />
-                  ))}
-                </div>
-              </div>
-              <div style={{ padding: "18px 0 24px",
-                borderBottom: `1px solid ${BORDER}` }}>
-                <h3 style={{ fontFamily: "'Cormorant Garamond',Georgia,serif",
-                  fontSize: 24, fontWeight: 500, color: TEXT, margin: "0 0 6px" }}>
-                  {name}
-                </h3>
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                  <span style={{ fontSize: 12, color: MUTED }}>
-                    <MapPin style={{ width: 11, height: 11, display: "inline", marginRight: 4 }} />
-                    {city}
-                  </span>
-                  <span style={{ fontSize: 10.5, fontWeight: 700, color: GOLD,
-                    border: `1px solid rgba(212,175,55,0.35)`, padding: "2px 10px",
-                    letterSpacing: "0.06em" }}>
-                    {dist}
-                  </span>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ── CTA ──────────────────────────────────────────────────────────── */
-function CTASection() {
-  return (
-    <section style={{ padding: "100px 72px",
-      borderTop: `1px solid ${BORDER}`,
-      background: "linear-gradient(180deg, transparent 0%, rgba(212,175,55,0.04) 100%)" }}>
-      <div style={{ maxWidth: 760, margin: "0 auto", textAlign: "center" }}>
-        <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }} transition={{ duration: 0.70 }}>
-          <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.28em",
-            color: GOLD, textTransform: "uppercase", marginBottom: 18 }}>
-            YOUR JOURNEY AWAITS
-          </p>
-          <h2 style={{ fontFamily: "'Cormorant Garamond',Georgia,serif",
-            fontSize: "clamp(42px,5vw,72px)", fontWeight: 400, color: TEXT,
-            lineHeight: 0.95, margin: "0 0 20px", letterSpacing: "-0.02em" }}>
-            Start Planning Your<br />Sacred Journey
-          </h2>
-          <p style={{ fontSize: 15, color: MUTED, lineHeight: 1.72,
-            maxWidth: 480, margin: "0 auto 44px" }}>
-            Let UGOUmrah guide every step — from visa to Haram, from arrival to return.
-          </p>
-          <div style={{ display: "flex", justifyContent: "center", gap: 12 }}>
-            <Link href="/packages" style={{ display: "inline-flex", alignItems: "center", gap: 10,
-              background: GOLD, padding: "15px 34px", fontSize: 12, fontWeight: 700,
-              letterSpacing: "0.14em", color: "#08101a", textDecoration: "none",
-              textTransform: "uppercase" }}>
-              BROWSE PACKAGES <ArrowRight style={{ width: 14, height: 14 }} />
-            </Link>
-            <Link href="/ai-concierge" style={{ display: "inline-flex", alignItems: "center", gap: 10,
-              border: `1px solid ${BORDER}`, padding: "15px 34px", fontSize: 12, fontWeight: 700,
-              letterSpacing: "0.14em", color: "rgba(255,255,255,0.75)",
-              textDecoration: "none", textTransform: "uppercase" }}>
-              ASK AI CONCIERGE
-            </Link>
-          </div>
-        </motion.div>
-      </div>
-    </section>
+    </div>
   );
 }

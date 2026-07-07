@@ -16,8 +16,8 @@ import HotelDetail from "@/pages/HotelDetail";
 import Transfers from "@/pages/Transfers";
 import Visa from "@/pages/Visa";
 import Tours from "@/pages/Tours";
-import UmrahPlus from "@/pages/UmrahPlus";
 import Destinations from "@/pages/Destinations";
+import UmrahPlus from "@/pages/UmrahPlus";
 import Makkah from "@/pages/Makkah";
 import Madinah from "@/pages/Madinah";
 import AIConcierge from "@/pages/AIConcierge";
@@ -29,17 +29,14 @@ import Dashboard from "@/pages/Dashboard";
 
 const queryClient = new QueryClient();
 
-/** Applies the persisted theme (light/dark/brand) as a class on <html>. */
 function ThemeProvider({ children }: { children: React.ReactNode }) {
   const theme = useUIStore((state) => state.theme);
-
   useEffect(() => {
     const root = document.documentElement;
     root.classList.remove("dark", "theme-brand");
     if (theme === "dark") root.classList.add("dark");
     if (theme === "brand") root.classList.add("theme-brand");
   }, [theme]);
-
   return <>{children}</>;
 }
 
@@ -47,31 +44,38 @@ function Router() {
   const [location] = useLocation();
 
   return (
-    <PageLayout>
-      <PageTransition routeKey={location}>
-        <Switch>
-          <Route path="/" component={Home} />
-          <Route path="/packages" component={Packages} />
-          <Route path="/packages/:slug" component={PackageDetail} />
-          <Route path="/hotels" component={Hotels} />
-          <Route path="/hotels/:slug" component={HotelDetail} />
-          <Route path="/transfers" component={Transfers} />
-          <Route path="/visa" component={Visa} />
-          <Route path="/tours" component={Tours} />
-          <Route path="/destinations" component={Destinations} />
-          <Route path="/umrah-plus" component={UmrahPlus} />
-          <Route path="/makkah" component={Makkah} />
-          <Route path="/madinah" component={Madinah} />
-          <Route path="/ai-concierge" component={AIConcierge} />
-          <Route path="/pilgrim-wallet" component={PilgrimWallet} />
-          <Route path="/about" component={About} />
-          <Route path="/contact" component={Contact} />
-          <Route path="/login" component={Login} />
-          <Route path="/dashboard" component={Dashboard} />
-          <Route component={NotFound} />
-        </Switch>
-      </PageTransition>
-    </PageLayout>
+    <Switch>
+      {/* Full-chrome-free routes — own layout, no Navbar/Footer */}
+      <Route path="/destinations" component={Destinations} />
+
+      {/* All other routes — wrapped in PageLayout */}
+      <Route>
+        <PageLayout>
+          <PageTransition routeKey={location}>
+            <Switch>
+              <Route path="/" component={Home} />
+              <Route path="/packages" component={Packages} />
+              <Route path="/packages/:slug" component={PackageDetail} />
+              <Route path="/hotels" component={Hotels} />
+              <Route path="/hotels/:slug" component={HotelDetail} />
+              <Route path="/transfers" component={Transfers} />
+              <Route path="/visa" component={Visa} />
+              <Route path="/tours" component={Tours} />
+              <Route path="/umrah-plus" component={UmrahPlus} />
+              <Route path="/makkah" component={Makkah} />
+              <Route path="/madinah" component={Madinah} />
+              <Route path="/ai-concierge" component={AIConcierge} />
+              <Route path="/pilgrim-wallet" component={PilgrimWallet} />
+              <Route path="/about" component={About} />
+              <Route path="/contact" component={Contact} />
+              <Route path="/login" component={Login} />
+              <Route path="/dashboard" component={Dashboard} />
+              <Route component={NotFound} />
+            </Switch>
+          </PageTransition>
+        </PageLayout>
+      </Route>
+    </Switch>
   );
 }
 
