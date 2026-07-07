@@ -29,8 +29,8 @@ export function HeroSection({ info }: HeroSectionProps) {
             className="h-full w-full object-cover"
             draggable={false}
             style={{
-              objectPosition: "center 72%",
-              filter: "saturate(1.05) brightness(0.88) contrast(1.06)",
+              objectPosition: "center center",
+              filter: "saturate(1.05) brightness(0.86) contrast(1.08)",
             }}
           />
         </motion.div>
