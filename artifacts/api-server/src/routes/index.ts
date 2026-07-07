@@ -5,6 +5,6 @@ import cmsRouter from "./cms/index.js";
 const router: IRouter = Router();
 
 router.use(healthRouter);
-router.use("/api/cms", cmsRouter);
+router.use("/cms", cmsRouter);
 
 export default router;
