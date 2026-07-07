@@ -30,7 +30,7 @@ export function HeroSection({ info }: HeroSectionProps) {
             draggable={false}
             style={{
               /* Keep the warm amber/golden sunset colours — no hue shift */
-              filter: "saturate(0.94) brightness(0.84) contrast(1.10)",
+              filter: "saturate(1.05) brightness(0.88) contrast(1.06)",
             }}
           />
         </motion.div>
