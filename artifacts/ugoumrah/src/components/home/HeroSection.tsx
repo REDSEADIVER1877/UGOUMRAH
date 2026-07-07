@@ -189,29 +189,62 @@ export function HeroSection({ info }: HeroSectionProps) {
         </div>
       </div>
 
-      {/* ── Scroll indicator — above the search bar ── */}
+      {/* ── Scroll indicator — glowing gold circle with chevron ── */}
       <motion.div
-        className="absolute bottom-[100px] left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1 pointer-events-none"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 1.0, ease: "easeOut" }}
+        className="absolute bottom-[110px] left-1/2 -translate-x-1/2 z-40 flex items-center justify-center cursor-pointer"
+        initial={{ opacity: 0, scale: 0.80 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay: 0.20, duration: 0.90, ease: [0.22, 1, 0.36, 1] }}
+        onClick={() => window.scrollBy({ top: window.innerHeight, behavior: "smooth" })}
       >
+        {/* Outer pulse ring */}
         <motion.div
-          className="w-px h-7 rounded-full"
+          className="absolute rounded-full"
           style={{
-            background: "linear-gradient(to bottom, rgba(212,175,55,0.70) 0%, rgba(212,175,55,0.0) 100%)",
+            width: 56,
+            height: 56,
+            border: "1px solid rgba(212,175,55,0.35)",
+            boxShadow: "0 0 0 0 rgba(212,175,55,0.35)",
           }}
-          animate={{ scaleY: [1, 0.5, 1], opacity: [0.70, 0.22, 0.70] }}
-          transition={{ duration: 2.0, repeat: Infinity, ease: "easeInOut" }}
+          animate={{
+            scale: [1, 1.28, 1],
+            opacity: [0.55, 0, 0.55],
+          }}
+          transition={{ duration: 2.4, repeat: Infinity, ease: "easeOut" }}
         />
+
+        {/* Main circle */}
         <motion.div
-          animate={{ y: [0, 5, 0] }}
-          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+          className="relative flex h-[48px] w-[48px] items-center justify-center rounded-full"
+          style={{
+            border: "1.5px solid rgba(212,175,55,0.70)",
+            background: "rgba(212,175,55,0.08)",
+            backdropFilter: "blur(8px)",
+            boxShadow: [
+              "0 0 18px rgba(212,175,55,0.45)",
+              "0 0 36px rgba(212,175,55,0.22)",
+              "inset 0 0 12px rgba(212,175,55,0.08)",
+            ].join(", "),
+          }}
+          animate={{
+            boxShadow: [
+              "0 0 18px rgba(212,175,55,0.45), 0 0 36px rgba(212,175,55,0.22), inset 0 0 12px rgba(212,175,55,0.08)",
+              "0 0 26px rgba(212,175,55,0.65), 0 0 52px rgba(212,175,55,0.32), inset 0 0 16px rgba(212,175,55,0.14)",
+              "0 0 18px rgba(212,175,55,0.45), 0 0 36px rgba(212,175,55,0.22), inset 0 0 12px rgba(212,175,55,0.08)",
+            ],
+          }}
+          transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+          whileHover={{ scale: 1.10 }}
         >
-          <ChevronDown
-            className="h-[14px] w-[14px]"
-            style={{ color: "rgba(212,175,55,0.70)", strokeWidth: 1.75 }}
-          />
+          <motion.div
+            animate={{ y: [0, 3, 0] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <ChevronDown
+              className="h-[18px] w-[18px]"
+              style={{ color: "#D4AF37", strokeWidth: 2 }}
+            />
+          </motion.div>
         </motion.div>
       </motion.div>
 
