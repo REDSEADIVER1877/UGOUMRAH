@@ -59,7 +59,7 @@ function AppPromoCard() {
       gridTemplateColumns:"55% 45%",
       minHeight:460,
     }}>
-      {/* ── phone image — contain so both phones always fully visible ── */}
+      {/* ── phone image — all-edge fades so phones dissolve into the card ── */}
       <div style={{ position:"relative", overflow:"hidden", background:"#0c1622" }}>
         <img
           src={PHONES_IMG}
@@ -71,11 +71,18 @@ function AppPromoCard() {
             objectPosition:"center center",
           }}
         />
-        {/* fade right edge into the dark text panel */}
-        <div style={{
-          position:"absolute", inset:0,
-          background:"linear-gradient(to right, transparent 60%, #0c1622 100%)",
-        }}/>
+        {/* top fade */}
+        <div style={{ position:"absolute", top:0, left:0, right:0, height:"35%",
+          background:"linear-gradient(to bottom, #0c1622 0%, transparent 100%)" }}/>
+        {/* bottom fade */}
+        <div style={{ position:"absolute", bottom:0, left:0, right:0, height:"35%",
+          background:"linear-gradient(to top, #0c1622 0%, transparent 100%)" }}/>
+        {/* left fade */}
+        <div style={{ position:"absolute", top:0, bottom:0, left:0, width:"25%",
+          background:"linear-gradient(to right, #0c1622 0%, transparent 100%)" }}/>
+        {/* right fade — blends into text panel */}
+        <div style={{ position:"absolute", top:0, bottom:0, right:0, width:"40%",
+          background:"linear-gradient(to left, #0c1622 0%, transparent 100%)" }}/>
       </div>
 
       {/* ── text + badges ── */}
@@ -256,7 +263,7 @@ function ConciergeCard() {
         </div>
       </div>
 
-      {/* ── right: arch/lantern photo ── */}
+      {/* ── right: arch/lantern photo — all-edge fades ── */}
       <div style={{ position:"relative", overflow:"hidden" }}>
         <img
           src={ARCH_IMG}
@@ -265,15 +272,21 @@ function ConciergeCard() {
             position:"absolute", inset:0,
             width:"100%", height:"100%",
             objectFit:"cover",
-            /* shift toward the arch: ~65% from left shows the lantern+arch center */
             objectPosition:"65% center",
           }}
         />
-        {/* left-edge blend */}
-        <div style={{
-          position:"absolute", inset:0,
-          background:"linear-gradient(to right, #0c1622 0%, rgba(12,22,34,0.3) 40%, transparent 100%)",
-        }}/>
+        {/* top fade */}
+        <div style={{ position:"absolute", top:0, left:0, right:0, height:"35%",
+          background:"linear-gradient(to bottom, #0c1622 0%, transparent 100%)" }}/>
+        {/* bottom fade */}
+        <div style={{ position:"absolute", bottom:0, left:0, right:0, height:"35%",
+          background:"linear-gradient(to top, #0c1622 0%, transparent 100%)" }}/>
+        {/* left-edge blend into dark panel */}
+        <div style={{ position:"absolute", top:0, bottom:0, left:0, width:"45%",
+          background:"linear-gradient(to right, #0c1622 0%, transparent 100%)" }}/>
+        {/* right fade */}
+        <div style={{ position:"absolute", top:0, bottom:0, right:0, width:"20%",
+          background:"linear-gradient(to left, #0c1622 0%, transparent 100%)" }}/>
       </div>
     </div>
   );
