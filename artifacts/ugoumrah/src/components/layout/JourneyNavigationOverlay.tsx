@@ -166,13 +166,15 @@ interface Landmark {
   Icon: AnyIconT;
   cardAbove?: boolean;
   cardLeft?: boolean;
+  image: string;
+  hotelCount: number;
 }
 
 const landmarks: Landmark[] = [
-  { id: "makkah",  title: "Makkah",  sub: "The Holy Sanctuary",  vx: 186, vy: 452, href: "/makkah",  Icon: KaabaIcon              },
-  { id: "jeddah",  title: "Jeddah",  sub: "Gateway to the Holy", vx: 124, vy: 420, href: "/hotels",  Icon: Plane,   cardAbove: true },
-  { id: "madinah", title: "Madinah", sub: "City of the Prophet", vx: 164, vy: 306, href: "/madinah", Icon: MosqueIcon              },
-  { id: "alula",   title: "AlUla",   sub: "Ancient Heritage",    vx: 112, vy: 226, href: "/tours",   Icon: TreePalm, cardAbove: true },
+  { id: "makkah",  title: "Makkah",  sub: "The Holy Sanctuary",  vx: 186, vy: 452, href: "/makkah",  Icon: KaabaIcon,               image: "https://images.pexels.com/photos/11895059/pexels-photo-11895059.jpeg?cs=tinysrgb&w=400",                                          hotelCount: 128 },
+  { id: "jeddah",  title: "Jeddah",  sub: "Gateway to the Holy", vx: 124, vy: 420, href: "/hotels",  Icon: Plane,   cardAbove: true,  image: "https://images.unsplash.com/photo-1596895111956-bf1cf0599ce5?fm=jpg&q=80&w=400&auto=format&fit=crop",                             hotelCount: 54  },
+  { id: "madinah", title: "Madinah", sub: "City of the Prophet", vx: 164, vy: 306, href: "/madinah", Icon: MosqueIcon,               image: "https://images.pexels.com/photos/31297474/pexels-photo-31297474/free-photo-of-madinah.jpeg?auto=compress&cs=tinysrgb&w=400",     hotelCount: 86  },
+  { id: "alula",   title: "AlUla",   sub: "Ancient Heritage",    vx: 112, vy: 226, href: "/tours",   Icon: TreePalm, cardAbove: true, image: "https://images.unsplash.com/photo-1704645622368-6a56a5c98c30?fm=jpg&q=80&w=400&auto=format&fit=crop",                            hotelCount: 12  },
 ];
 
 const bgCities = [
@@ -466,32 +468,49 @@ export function JourneyNavigationOverlay({ open, onClose }: Props) {
                       </g>
                     ))}
 
-                    {/* Walking radius rings (layer: walking) */}
+                    {/* Walking radius rings (layer: walking) — pulsing glow rings */}
                     {activeLayer.walking && MAKKAH_RADII.map(({ r, label, opacity }, i) => (
                       <g key={i}>
+                        {/* Filled glow pulse */}
+                        <circle cx={186} cy={452} r={r} fill={`rgba(212,175,55,${opacity * 0.25})`}>
+                          <animate attributeName="r" values={`${r - 2};${r + 3};${r - 2}`} dur={`${3.5 + i * 0.6}s`} repeatCount="indefinite" />
+                          <animate attributeName="opacity" values="0.6;0;0.6" dur={`${3.5 + i * 0.6}s`} repeatCount="indefinite" />
+                        </circle>
+                        {/* Dashed ring */}
                         <circle cx={186} cy={452} r={r} fill="none"
-                          stroke={`rgba(212,175,55,${opacity})`}
-                          strokeWidth="1" strokeDasharray="3 4"
+                          stroke={`rgba(212,175,55,${opacity + 0.1})`}
+                          strokeWidth="1.3" strokeDasharray="4 5"
                           vectorEffect="non-scaling-stroke" />
-                        {i % 2 === 0 && (
-                          <text x={186 + r + 3} y={452 + 3} fontSize="9"
-                            fill={`rgba(243,201,105,${opacity + 0.1})`}
-                            style={{ fontFamily: "'Inter', sans-serif" }}>
-                            {label}
-                          </text>
-                        )}
+                        {/* Label */}
+                        <rect x={186 + r + 3} y={452 - 6} width={30} height={11} rx={3}
+                          fill="rgba(8,18,32,0.75)" />
+                        <text x={186 + r + 6} y={452 + 2.5} fontSize="8.5"
+                          fill={`rgba(243,201,105,${opacity + 0.25})`}
+                          style={{ fontFamily: "'Inter', sans-serif", fontWeight: 700 }}>
+                          {label}
+                        </text>
                       </g>
                     ))}
 
-                    {/* Hotel pins layer */}
+                    {/* Hotel pins layer — upgraded with glow + label badge */}
                     {activeLayer.hotels && hotelPins.map((hp, i) => (
                       <g key={i}>
-                        <circle cx={hp.vx} cy={hp.vy} r={5} fill="rgba(212,175,55,0.18)"
-                          stroke="rgba(212,175,55,0.50)" strokeWidth="1" />
-                        <text x={hp.vx} y={hp.vy + 3.5} textAnchor="middle" fontSize="6.5"
-                          fill="#F3C969" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 700 }}>H</text>
-                        <text x={hp.vx + 8} y={hp.vy + 3} fontSize="8.5"
-                          fill="rgba(191,199,213,0.60)" style={{ fontFamily: "'Inter', sans-serif" }}>
+                        {/* Outer glow */}
+                        <circle cx={hp.vx} cy={hp.vy} r={11} fill="rgba(212,175,55,0.07)" />
+                        <circle cx={hp.vx} cy={hp.vy} r={8}  fill="rgba(212,175,55,0.10)" />
+                        {/* Pin body */}
+                        <circle cx={hp.vx} cy={hp.vy} r={5.5}
+                          fill="rgba(8,18,32,0.94)"
+                          stroke="rgba(212,175,55,0.72)" strokeWidth="1.3" />
+                        {/* Star icon */}
+                        <text x={hp.vx} y={hp.vy + 3} textAnchor="middle" fontSize="6"
+                          fill="#F3C969" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 900 }}>★</text>
+                        {/* Name badge */}
+                        <rect x={hp.vx + 9} y={hp.vy - 7} rx={3}
+                          width={hp.name.length * 4.6 + 6} height={11}
+                          fill="rgba(6,14,28,0.88)" stroke="rgba(212,175,55,0.28)" strokeWidth="0.8" />
+                        <text x={hp.vx + 13} y={hp.vy + 1} fontSize="7.5"
+                          fill="rgba(255,255,255,0.82)" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500 }}>
                           {hp.name}
                         </text>
                       </g>
@@ -508,6 +527,38 @@ export function JourneyNavigationOverlay({ open, onClose }: Props) {
                       initial={{ pathLength: 0, opacity: 0 }}
                       animate={{ pathLength: 1, opacity: 1 }}
                       transition={{ delay: 0.60, duration: 2.4, ease: "easeInOut" }} />
+
+                    {/* Flight layer — animated airline route from London → Jeddah */}
+                    {activeLayer.flights && (
+                      <g>
+                        {/* Blue glow behind route */}
+                        <path d="M 18 20 C 40 80, 60 180, 124 420" fill="none"
+                          stroke="rgba(80,140,255,0.18)" strokeWidth="16"
+                          strokeLinecap="round" vectorEffect="non-scaling-stroke"
+                          filter="url(#jh-routeglow)" />
+                        {/* Dashed flight path */}
+                        <motion.path d="M 18 20 C 40 80, 60 180, 124 420" fill="none"
+                          stroke="rgba(100,160,255,0.75)" strokeWidth="1.6"
+                          strokeLinecap="round" strokeDasharray="5 6"
+                          vectorEffect="non-scaling-stroke"
+                          initial={{ pathLength: 0, opacity: 0 }}
+                          animate={{ pathLength: 1, opacity: 1 }}
+                          transition={{ duration: 1.8, ease: "easeInOut" }} />
+                        {/* Origin label */}
+                        <rect x={2} y={10} rx={3} width={52} height={13}
+                          fill="rgba(6,14,28,0.88)" stroke="rgba(100,160,255,0.35)" strokeWidth="0.8" />
+                        <text x={7} y={20} fontSize="8.5" fill="rgba(130,185,255,0.90)"
+                          style={{ fontFamily: "'Inter', sans-serif", fontWeight: 700 }}>
+                          ✈ LONDON
+                        </text>
+                        {/* Animated plane dot */}
+                        <motion.circle r={4} fill="rgba(130,185,255,0.95)"
+                          style={{ filter: "drop-shadow(0 0 5px rgba(100,160,255,0.80))" }}
+                          initial={{ cx: 18, cy: 20 }}
+                          animate={{ cx: [18, 50, 80, 124], cy: [20, 100, 240, 420] }}
+                          transition={{ duration: 4, ease: "easeInOut", repeat: Infinity, repeatDelay: 1.5 }} />
+                      </g>
+                    )}
 
                     {/* Landmark halos + pins */}
                     {landmarks.map(lm => {
@@ -693,37 +744,68 @@ function JourneyProgressBar({ steps }: { steps: typeof journeySteps }) {
         background: "rgba(17,24,39,0.55)", backdropFilter: "blur(20px)",
         border: "1px solid rgba(255,255,255,0.07)", borderRadius: 16,
         display: "flex", alignItems: "center", gap: 0 }}>
-      {steps.map(({ label, done, n }, i) => {
+      {steps.map(({ label, done, Icon, n }, i) => {
         const active = !done && (i === 0 || steps[i - 1]?.done);
-        const future = !done && !active;
         return (
           <div key={label} style={{ display: "flex", alignItems: "center", flex: 1, minWidth: 0 }}>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 3, flex: 1, minWidth: 0 }}>
               {/* Node */}
-              <div style={{ width: 22, height: 22, borderRadius: "50%", flexShrink: 0,
-                display: "flex", alignItems: "center", justifyContent: "center",
-                background: done ? "rgba(212,175,55,0.25)" : active ? "rgba(212,175,55,0.12)" : "rgba(255,255,255,0.05)",
-                border: done ? "1.5px solid rgba(212,175,55,0.70)" : active ? "1.5px solid rgba(212,175,55,0.40)" : "1px solid rgba(255,255,255,0.12)",
-                boxShadow: done ? "0 0 8px rgba(212,175,55,0.35)" : "none" }}>
+              <motion.div
+                initial={{ scale: 0.5, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ delay: 0.65 + i * 0.08, duration: 0.35, ease: "backOut" }}
+                style={{ position: "relative", width: 24, height: 24, borderRadius: "50%", flexShrink: 0,
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                  background: done ? "rgba(212,175,55,0.28)" : active ? "rgba(212,175,55,0.12)" : "rgba(255,255,255,0.04)",
+                  border: done ? "1.5px solid rgba(212,175,55,0.80)" : active ? "1.5px solid rgba(212,175,55,0.45)" : "1px solid rgba(255,255,255,0.10)",
+                  boxShadow: done ? "0 0 10px rgba(212,175,55,0.38)" : active ? "0 0 14px rgba(212,175,55,0.22)" : "none" }}>
+                {/* Pulse ring on active step */}
+                {active && (
+                  <div style={{ position: "absolute", inset: -5, borderRadius: "50%",
+                    border: "1.5px solid rgba(212,175,55,0.45)" }}>
+                    <motion.div style={{ position: "absolute", inset: 0, borderRadius: "50%",
+                      border: "1.5px solid rgba(212,175,55,0.55)" }}
+                      animate={{ scale: [1, 1.6], opacity: [0.7, 0] }}
+                      transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut" }} />
+                  </div>
+                )}
                 {done ? (
-                  <svg width="9" height="9" viewBox="0 0 12 12">
-                    <path d="M2 6l3 3 5-5" stroke="#F3C969" strokeWidth="2" fill="none" strokeLinecap="round" />
-                  </svg>
+                  <motion.svg width="10" height="10" viewBox="0 0 12 12"
+                    initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
+                    transition={{ delay: 0.70 + i * 0.08, duration: 0.4 }}>
+                    <motion.path d="M2 6l3 3 5-5" stroke="#F3C969" strokeWidth="2.2"
+                      fill="none" strokeLinecap="round"
+                      initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
+                      transition={{ delay: 0.70 + i * 0.08, duration: 0.4, ease: "easeOut" }} />
+                  </motion.svg>
                 ) : (
-                  <span style={{ fontSize: 9, fontWeight: 700,
-                    color: active ? "#F3C969" : "rgba(191,199,213,0.35)" }}>{n}</span>
+                  <span style={{ fontSize: 8.5, fontWeight: 700,
+                    color: active ? "#F3C969" : "rgba(191,199,213,0.30)" }}>{n}</span>
+                )}
+              </motion.div>
+              <motion.span
+                initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.72 + i * 0.08, duration: 0.30 }}
+                style={{ fontSize: 8.5, fontWeight: done || active ? 700 : 400, textAlign: "center", whiteSpace: "nowrap",
+                  color: done ? "#F3C969" : active ? "rgba(255,255,255,0.85)" : "rgba(191,199,213,0.28)",
+                  overflow: "hidden", textOverflow: "ellipsis", maxWidth: "100%", padding: "0 2px" }}>
+                {label}
+              </motion.span>
+            </div>
+            {/* Connector line — animates in from left */}
+            {i < steps.length - 1 && (
+              <div style={{ height: 1, flex: 0.7, minWidth: 6, margin: "-16px 1px 0",
+                background: "rgba(255,255,255,0.06)", position: "relative", overflow: "hidden",
+                borderRadius: 1 }}>
+                {done && (
+                  <motion.div
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ delay: 0.75 + i * 0.08, duration: 0.4, ease: "easeOut" }}
+                    style={{ position: "absolute", inset: 0, transformOrigin: "left",
+                      background: "linear-gradient(90deg, rgba(212,175,55,0.70), rgba(212,175,55,0.35))" }} />
                 )}
               </div>
-              <span style={{ fontSize: 9, fontWeight: done || active ? 600 : 400, textAlign: "center", whiteSpace: "nowrap",
-                color: done ? "#F3C969" : active ? "rgba(255,255,255,0.80)" : "rgba(191,199,213,0.30)",
-                overflow: "hidden", textOverflow: "ellipsis", maxWidth: "100%", padding: "0 2px" }}>
-                {label}
-              </span>
-            </div>
-            {/* Connector line */}
-            {i < steps.length - 1 && (
-              <div style={{ height: 1, flex: 0.8, minWidth: 8, margin: "-14px 2px 0",
-                background: done ? "rgba(212,175,55,0.50)" : "rgba(255,255,255,0.08)" }} />
             )}
           </div>
         );
@@ -758,6 +840,58 @@ function RightPanel({ quickActions, onGo }: { quickActions: QuickAction[]; onGo:
       initial={{ opacity: 0, x: 24 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ delay: 0.20, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
+
+      {/* ── Profile header ── */}
+      <motion.div
+        initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.24, duration: 0.50 }}
+        style={{ borderRadius: 18, overflow: "hidden", position: "relative",
+          background: "rgba(17,24,39,0.60)", backdropFilter: "blur(24px)",
+          border: "1px solid rgba(212,175,55,0.20)" }}>
+        {/* Hero gradient top stripe */}
+        <div style={{ height: 52, background: "linear-gradient(135deg,rgba(212,175,55,0.22) 0%,rgba(212,175,55,0.06) 100%)",
+          position: "relative" }}>
+          <img src="/hero-makkah.png" alt=""
+            style={{ position: "absolute", inset: 0, width: "100%", height: "100%",
+              objectFit: "cover", opacity: 0.18, filter: "saturate(0.6)" }} />
+        </div>
+        {/* Avatar overlapping stripe */}
+        <div style={{ padding: "0 14px 14px", marginTop: -22 }}>
+          <div style={{ width: 44, height: 44, borderRadius: "50%", border: "2.5px solid #D4AF37",
+            background: "linear-gradient(135deg, rgba(212,175,55,0.35), rgba(212,175,55,0.12))",
+            display: "flex", alignItems: "center", justifyContent: "center",
+            boxShadow: "0 0 16px rgba(212,175,55,0.30)", marginBottom: 8 }}>
+            <span style={{ fontSize: 18, lineHeight: 1 }}>👤</span>
+          </div>
+          <div style={{ fontSize: 11, color: "rgba(191,199,213,0.55)", marginBottom: 1 }}>
+            Welcome back,
+          </div>
+          <div style={{ fontSize: 15, fontWeight: 700, color: "#fff", fontFamily: "'Playfair Display', serif",
+            marginBottom: 10 }}>
+            Mohamed Al-Rashid
+          </div>
+          {/* Countdown */}
+          <div style={{ display: "flex", alignItems: "center", gap: 8,
+            background: "rgba(212,175,55,0.10)", border: "1px solid rgba(212,175,55,0.28)",
+            borderRadius: 12, padding: "7px 12px" }}>
+            <div style={{ textAlign: "center" }}>
+              <div style={{ fontSize: 22, fontWeight: 800, color: "#F3C969", lineHeight: 1,
+                fontFamily: "'Inter', sans-serif" }}>100</div>
+              <div style={{ fontSize: 8.5, fontWeight: 600, color: "rgba(191,199,213,0.50)",
+                letterSpacing: "0.10em", textTransform: "uppercase", marginTop: 2 }}>Days</div>
+            </div>
+            <div style={{ width: 1, height: 32, background: "rgba(212,175,55,0.25)" }} />
+            <div style={{ flex: 1 }}>
+              <div style={{ fontSize: 10.5, fontWeight: 600, color: "rgba(255,255,255,0.82)", lineHeight: 1.35 }}>
+                Your pilgrimage begins
+              </div>
+              <div style={{ fontSize: 9.5, color: "rgba(212,175,55,0.75)", marginTop: 2 }}>
+                Oct 15, 2026 · Makkah
+              </div>
+            </div>
+          </div>
+        </div>
+      </motion.div>
 
       {/* Quick Actions */}
       <div>
@@ -952,49 +1086,82 @@ function LandmarkCard({
   return (
     <motion.button type="button" onClick={() => onGo(lm.href)}
       onHoverStart={onHover} onHoverEnd={onLeave}
-      className="group absolute z-10 flex items-center gap-2.5 rounded-[14px] px-3 py-2.5 text-left"
+      className="group absolute z-10 text-left overflow-hidden"
       style={{
         left: leftPct, top: topPct,
         transform: lm.cardAbove ? "translate(10px, calc(-100% - 8px))" : "translate(10px, 6px)",
-        minWidth: 152,
-        background: hovered ? "rgba(212,175,55,0.16)" : "rgba(10,20,34,0.88)",
-        backdropFilter: "blur(24px)",
-        border: hovered ? "1px solid rgba(212,175,55,0.60)" : "1px solid rgba(212,175,55,0.28)",
+        width: hovered ? 196 : 158,
+        borderRadius: 16,
+        background: hovered ? "rgba(8,16,30,0.97)" : "rgba(10,20,34,0.88)",
+        backdropFilter: "blur(28px)",
+        border: hovered ? "1px solid rgba(212,175,55,0.65)" : "1px solid rgba(212,175,55,0.28)",
         boxShadow: hovered
-          ? "0 0 32px rgba(212,175,55,0.24), 0 8px 28px rgba(0,0,0,0.45)"
+          ? "0 0 40px rgba(212,175,55,0.22), 0 10px 32px rgba(0,0,0,0.55)"
           : "0 4px 18px rgba(0,0,0,0.35)",
-        transition: "background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease",
+        transition: "width 0.3s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.3s ease",
       }}
       initial={{ opacity: 0, scale: 0.88 }}
-      animate={{ opacity: 1, scale: hovered ? 1.05 : 1, y: hovered ? -3 : 0 }}
+      animate={{ opacity: 1, scale: hovered ? 1.04 : 1, y: hovered ? -4 : 0 }}
       transition={{
         opacity: { delay: 0.50 + index * 0.08, duration: 0.38 },
-        scale:   { duration: 0.22, ease: "easeOut" },
-        y:       { duration: 0.22, ease: "easeOut" },
+        scale:   { duration: 0.24, ease: "easeOut" },
+        y:       { duration: 0.24, ease: "easeOut" },
       }}>
-      {/* Pin dot */}
-      <div style={{ position: "absolute", left: -5, top: "50%", transform: "translateY(-50%)",
-        width: 13, height: 13, borderRadius: "50%",
-        background: "rgba(10,20,34,0.95)", border: "2px solid #D4AF37",
-        boxShadow: hovered ? "0 0 8px rgba(212,175,55,0.55)" : "none", transition: "box-shadow 0.25s ease" }}>
-        <div style={{ position: "absolute", inset: 3, borderRadius: "50%", background: "#F3C969" }} />
+
+      {/* Thumbnail image — only shows on hover */}
+      <AnimatePresence>
+        {hovered && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 84, opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.28, ease: "easeOut" }}
+            style={{ position: "relative", overflow: "hidden", borderRadius: "16px 16px 0 0" }}>
+            <img src={lm.image} alt={lm.title}
+              style={{ width: "100%", height: "100%", objectFit: "cover",
+                filter: "brightness(0.72) saturate(1.1)" }} />
+            <div style={{ position: "absolute", inset: 0,
+              background: "linear-gradient(180deg, transparent 40%, rgba(8,16,30,0.92) 100%)" }} />
+            {/* Hotel count badge */}
+            <div style={{ position: "absolute", bottom: 7, right: 9, display: "flex", alignItems: "center",
+              gap: 4, background: "rgba(212,175,55,0.18)", backdropFilter: "blur(12px)",
+              border: "1px solid rgba(212,175,55,0.45)", borderRadius: 100, padding: "2px 8px" }}>
+              <span style={{ fontSize: 8.5, fontWeight: 700, color: "#F3C969" }}>
+                ★ {lm.hotelCount} Hotels
+              </span>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Bottom bar: icon + text */}
+      <div style={{ display: "flex", alignItems: "center", gap: 9, padding: "9px 12px 9px 16px",
+        position: "relative" }}>
+        {/* Pin dot */}
+        <div style={{ position: "absolute", left: -5, top: "50%", transform: "translateY(-50%)",
+          width: 13, height: 13, borderRadius: "50%",
+          background: "rgba(10,20,34,0.95)", border: "2px solid #D4AF37",
+          boxShadow: hovered ? "0 0 10px rgba(212,175,55,0.65)" : "none", transition: "box-shadow 0.25s ease" }}>
+          <div style={{ position: "absolute", inset: 3, borderRadius: "50%", background: "#F3C969" }} />
+        </div>
+
+        {/* Icon */}
+        <span style={{ width: 30, height: 30, borderRadius: 9, flexShrink: 0, display: "flex",
+          alignItems: "center", justifyContent: "center",
+          background: hovered ? "rgba(212,175,55,0.24)" : "rgba(212,175,55,0.13)", color: "#F3C969",
+          transition: "background 0.25s ease" }}>
+          <Icon className="h-4 w-4" />
+        </span>
+
+        <span style={{ display: "flex", flexDirection: "column", minWidth: 0, flex: 1 }}>
+          <span style={{ fontSize: 13, fontWeight: 700, color: "#fff" }}>{lm.title}</span>
+          <span style={{ fontSize: 10, color: "rgba(191,199,213,0.62)", whiteSpace: "nowrap",
+            overflow: "hidden", textOverflow: "ellipsis" }}>{lm.sub}</span>
+        </span>
+
+        <ChevronRight style={{ width: 13, height: 13, flexShrink: 0,
+          color: "#D4AF37", opacity: hovered ? 0.80 : 0, transition: "opacity 0.2s ease" }} />
       </div>
-
-      {/* Icon */}
-      <span style={{ width: 30, height: 30, borderRadius: 9, flexShrink: 0, display: "flex",
-        alignItems: "center", justifyContent: "center",
-        background: hovered ? "rgba(212,175,55,0.22)" : "rgba(212,175,55,0.13)", color: "#F3C969",
-        transition: "background 0.25s ease" }}>
-        <Icon className="h-4 w-4" />
-      </span>
-
-      <span style={{ display: "flex", flexDirection: "column" }}>
-        <span style={{ fontSize: 13, fontWeight: 600, color: "#fff" }}>{lm.title}</span>
-        <span style={{ fontSize: 10.5, color: "rgba(191,199,213,0.65)" }}>{lm.sub}</span>
-      </span>
-
-      <ChevronRight style={{ marginLeft: "auto", width: 13, height: 13, flexShrink: 0,
-        color: "#D4AF37", opacity: hovered ? 0.70 : 0, transition: "opacity 0.2s ease" }} />
     </motion.button>
   );
 }
