@@ -11,13 +11,12 @@ interface HeroSectionProps {
 
 export function HeroSection({ info }: HeroSectionProps) {
   return (
-    // overflow visible so the search bar can straddle the bottom edge
     <section className="relative flex h-[100vh] min-h-[680px] w-full items-center">
 
-      {/* ── Background container (overflow-hidden keeps image clipped) ── */}
+      {/* ── Background — overflow-hidden clips the zoom ── */}
       <div className="absolute inset-0 overflow-hidden">
 
-        {/* Slow cinematic zoom — 35 seconds */}
+        {/* 35-second cinematic zoom */}
         <motion.div
           className="absolute inset-0"
           initial={{ scale: 1.06 }}
@@ -30,48 +29,45 @@ export function HeroSection({ info }: HeroSectionProps) {
             className="h-full w-full object-cover object-center"
             draggable={false}
             style={{
-              // reduce orange cast, boost contrast, slightly darker
-              filter: "saturate(0.78) brightness(0.88) contrast(1.10) hue-rotate(8deg)",
+              /* Keep the warm amber/golden sunset colours — no hue shift */
+              filter: "saturate(0.94) brightness(0.84) contrast(1.10)",
             }}
           />
         </motion.div>
 
-        {/* Layer 1 — Blue-hour tint, multiply blend */}
+        {/* Layer 1 — Warm amber Kaaba spotlight */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "linear-gradient(180deg, rgba(10,20,52,0.32) 0%, rgba(6,14,36,0.12) 45%, rgba(8,18,42,0.26) 100%)",
-            mixBlendMode: "multiply",
+              "radial-gradient(ellipse 42% 50% at 58% 60%, rgba(255,210,100,0.10) 0%, transparent 68%)",
           }}
         />
 
-        {/* Layer 2 — Kaaba spotlight: brighten centre, darken towers/sides */}
+        {/* Layer 2 — Left readability gradient (text side only) */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "radial-gradient(ellipse 45% 55% at 56% 58%, rgba(255,240,200,0.08) 0%, transparent 65%)",
+              "linear-gradient(100deg, rgba(8,16,26,0.92) 0%, rgba(8,16,26,0.60) 38%, rgba(8,16,26,0.18) 62%, rgba(8,16,26,0.06) 100%)",
           }}
         />
 
-        {/* Layer 3 — Primary readability gradient (text side dark, image side open) */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: [
-              "linear-gradient(95deg, rgba(8,16,26,0.94) 0%, rgba(8,16,26,0.52) 50%, rgba(8,16,26,0.10) 100%)",
-              "linear-gradient(180deg, rgba(8,16,26,0.48) 0%, rgba(8,16,26,0.02) 35%, rgba(8,16,26,0.64) 100%)",
-            ].join(", "),
-          }}
-        />
-
-        {/* Layer 4 — Vignette: darken edges, keep centre bright */}
+        {/* Layer 3 — Top & bottom fade (navbar + search bar overlap) */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "radial-gradient(ellipse 78% 78% at 50% 50%, transparent 32%, rgba(4,9,18,0.76) 100%)",
+              "linear-gradient(180deg, rgba(8,16,26,0.50) 0%, transparent 22%, transparent 68%, rgba(8,16,26,0.72) 100%)",
+          }}
+        />
+
+        {/* Layer 4 — Vignette: edge darkening, centre stays bright */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(ellipse 82% 80% at 50% 48%, transparent 36%, rgba(4,9,18,0.70) 100%)",
           }}
         />
       </div>
@@ -79,7 +75,7 @@ export function HeroSection({ info }: HeroSectionProps) {
       {/* ── Main content ── */}
       <div className="relative z-10 mx-auto flex w-full max-w-[1440px] items-center justify-between gap-12 px-6 sm:px-10 pt-[72px]">
 
-        {/* Left — text block, shifted 30px higher than center */}
+        {/* Left — text block */}
         <div className="max-w-[600px] -mt-[50px]">
 
           {/* Eyebrow */}
@@ -93,13 +89,10 @@ export function HeroSection({ info }: HeroSectionProps) {
             A Quieter Way to Journey
           </motion.p>
 
-          {/* Headline — 8-10% larger, editorial line-height */}
+          {/* Headline */}
           <motion.h1
             className="font-serif font-bold tracking-tight text-white"
-            style={{
-              fontSize: "clamp(54px, 6.4vw, 86px)",
-              lineHeight: 1.10,
-            }}
+            style={{ fontSize: "clamp(54px, 6.4vw, 86px)", lineHeight: 1.10 }}
             initial={{ opacity: 0, y: 34 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.68, delay: 0.20, ease: [0.22, 1, 0.36, 1] }}
@@ -111,14 +104,10 @@ export function HeroSection({ info }: HeroSectionProps) {
             <span style={{ color: "#D4AF37" }}>Everything</span>
           </motion.h1>
 
-          {/* Subtitle — wider, generous line-height, more breathing room from headline */}
+          {/* Subtitle */}
           <motion.p
             className="mt-8 text-[15.5px]"
-            style={{
-              color: "rgba(255,255,255,0.60)",
-              maxWidth: "520px",
-              lineHeight: 1.84,
-            }}
+            style={{ color: "rgba(255,255,255,0.62)", maxWidth: "520px", lineHeight: 1.84 }}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.60, delay: 0.30, ease: [0.22, 1, 0.36, 1] }}
@@ -137,7 +126,6 @@ export function HeroSection({ info }: HeroSectionProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.58, delay: 0.40, ease: [0.22, 1, 0.36, 1] }}
           >
-            {/* Primary — gold, lift on hover */}
             <motion.div
               whileHover={{ y: -3, scale: 1.025 }}
               whileTap={{ scale: 0.97 }}
@@ -166,7 +154,6 @@ export function HeroSection({ info }: HeroSectionProps) {
               </Link>
             </motion.div>
 
-            {/* Ghost CTA */}
             <motion.button
               type="button"
               className="inline-flex items-center gap-2.5 rounded-full border px-9 py-[15px] text-[14px] font-medium text-white"
@@ -174,7 +161,7 @@ export function HeroSection({ info }: HeroSectionProps) {
                 background: "rgba(255,255,255,0.065)",
                 borderColor: "rgba(255,255,255,0.20)",
                 backdropFilter: "blur(10px)",
-                transition: "background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease",
+                transition: "background 0.22s ease, border-color 0.22s ease",
               }}
               whileHover={{ y: -3, scale: 1.025 }}
               whileTap={{ scale: 0.97 }}
@@ -202,36 +189,33 @@ export function HeroSection({ info }: HeroSectionProps) {
         </div>
       </div>
 
-      {/* ── Scroll indicator — bottom centre ── */}
+      {/* ── Scroll indicator — above the search bar ── */}
       <motion.div
-        className="absolute bottom-[88px] left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 pointer-events-none"
+        className="absolute bottom-[100px] left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1 pointer-events-none"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.4, duration: 1.0, ease: "easeOut" }}
+        transition={{ delay: 1.5, duration: 1.0, ease: "easeOut" }}
       >
-        {/* Glowing line */}
         <motion.div
-          className="w-px h-8 rounded-full"
+          className="w-px h-7 rounded-full"
           style={{
-            background:
-              "linear-gradient(to bottom, rgba(212,175,55,0.65) 0%, rgba(212,175,55,0.0) 100%)",
+            background: "linear-gradient(to bottom, rgba(212,175,55,0.70) 0%, rgba(212,175,55,0.0) 100%)",
           }}
-          animate={{ scaleY: [1, 0.55, 1], opacity: [0.65, 0.25, 0.65] }}
-          transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+          animate={{ scaleY: [1, 0.5, 1], opacity: [0.70, 0.22, 0.70] }}
+          transition={{ duration: 2.0, repeat: Infinity, ease: "easeInOut" }}
         />
-        {/* Chevron */}
         <motion.div
           animate={{ y: [0, 5, 0] }}
-          transition={{ duration: 1.9, repeat: Infinity, ease: "easeInOut" }}
+          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
         >
           <ChevronDown
             className="h-[14px] w-[14px]"
-            style={{ color: "rgba(212,175,55,0.65)", strokeWidth: 1.75 }}
+            style={{ color: "rgba(212,175,55,0.70)", strokeWidth: 1.75 }}
           />
         </motion.div>
       </motion.div>
 
-      {/* ── Floating search bar — straddles the bottom edge ── */}
+      {/* ── Floating search bar — straddles hero bottom edge ── */}
       <div className="absolute bottom-0 left-0 right-0 z-30 translate-y-[46%] px-6 sm:px-10">
         <SmartSearchBar />
       </div>
