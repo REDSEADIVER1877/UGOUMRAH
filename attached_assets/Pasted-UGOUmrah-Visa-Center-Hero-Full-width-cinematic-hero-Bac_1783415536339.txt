@@ -1,0 +1,371 @@
+UGOUmrah Visa Center
+Hero
+
+Full-width cinematic hero.
+
+Background:
+
+Saudi passport
+Airport immigration
+Gold lighting
+Premium glass effects
+
+Headline:
+
+Saudi Visa Center
+
+Subtitle:
+
+"Everything you need to enter Saudi Arabia—guided step by step."
+
+Buttons:
+
+Apply Now
+Check Eligibility
+AI Visa Assistant
+Section 1 — Visa Types
+
+Large cards.
+
+Umrah Visa
+Validity
+Processing time
+Who can apply
+Tourist eVisa
+Multiple entry
+Eligible nationalities
+Transit Visa
+Short stay
+Business Visa
+Family Visit Visa
+GCC Resident Visa
+Hajj Visa (Seasonal)
+Section 2 — AI Eligibility Checker ⭐
+
+Questions:
+
+Nationality
+
+↓
+
+Passport
+
+↓
+
+Residence
+
+↓
+
+Purpose
+
+↓
+
+Travel Date
+
+↓
+
+AI Result
+
+Example:
+
+✅ You qualify for a Saudi Tourist eVisa.
+
+Estimated approval:
+24–48 hours.
+
+Recommended package:
+Premium Umrah.
+Section 3 — Visa Requirements
+
+Interactive checklist.
+
+Passport
+
+Photo
+
+Flight
+
+Hotel
+
+Insurance
+
+Vaccination (if applicable)
+
+Proof of residence
+
+Children documents
+
+Section 4 — Step-by-Step Timeline
+
+Animated timeline.
+
+Create Application
+
+↓
+
+Upload Documents
+
+↓
+
+Review
+
+↓
+
+Payment
+
+↓
+
+Government Processing
+
+↓
+
+Approved
+
+↓
+
+Download Visa
+
+↓
+
+Travel
+Section 5 — Upload Center
+
+Drag & Drop
+
+Passport
+
+Photo
+
+Additional documents
+
+Auto image quality check
+
+Auto passport OCR
+
+Face validation
+
+Section 6 — Visa Status Tracker ⭐⭐⭐⭐⭐
+
+Beautiful progress bar.
+
+Submitted
+
+↓
+
+Under Review
+
+↓
+
+Biometrics (if required)
+
+↓
+
+Approved
+
+↓
+
+Issued
+
+↓
+
+Downloaded
+
+Green glow when completed.
+
+Section 7 — Interactive Map
+
+Mapbox.
+
+Shows:
+
+Saudi Embassies
+
+Visa Centers
+
+Visa Application Centers
+
+Arrival Airports
+
+Immigration Gates
+
+Section 8 — Processing Times
+
+Cards.
+
+eVisa
+
+24 hours
+
+Tourist
+
+2 days
+
+Business
+
+5 days
+
+Visit
+
+7 days
+
+Dynamic.
+
+Section 9 — Visa Fees
+
+Elegant pricing table.
+
+Government Fee
+
+Insurance
+
+Service Fee
+
+Optional Fast Track
+
+Total
+
+Section 10 — AI Visa Assistant ⭐⭐⭐⭐⭐
+
+Floating assistant.
+
+Questions:
+
+"My passport expires in 5 months."
+
+"I have dual nationality."
+
+"Can children apply?"
+
+"Can I enter through Jeddah?"
+
+Voice supported.
+
+Section 11 — Country Eligibility
+
+Interactive world map.
+
+Click country.
+
+Result.
+
+Green
+
+Eligible
+
+Yellow
+
+Conditional
+
+Red
+
+Not eligible
+
+Section 12 — Required Documents by Nationality
+
+Dynamic.
+
+User chooses nationality.
+
+Requirements change instantly.
+
+Section 13 — Visa FAQ
+
+Accordion.
+
+AI search.
+
+Section 14 — Travel Readiness
+
+Checklist.
+
+Visa
+
+Passport
+
+Flights
+
+Hotel
+
+Insurance
+
+Transfer
+
+SIM
+
+Everything checked before departure.
+
+Section 15 — Download Center
+
+Visa PDF
+
+Invoice
+
+Insurance
+
+Travel Letter
+
+Emergency Numbers
+
+QR Codes
+
+Section 16 — Emergency Help
+
+Lost passport
+
+Visa expired
+
+Airport assistance
+
+Embassy contacts
+
+24/7 support
+
+Right Sidebar
+
+Always visible.
+
+Journey Summary
+
+Nationality
+
+Travel Date
+
+Visa Type
+
+Status
+
+Package
+
+Flights
+
+Hotels
+
+Total Cost
+
+Continue Button
+
+Premium Features
+AI passport scanner
+OCR extraction
+Face verification
+Passport expiry warning
+Automatic photo validation
+Auto-fill forms
+Real-time status updates
+Push notifications
+Multilingual interface
+Secure document vault
+Downloadable visa wallet
+Family/group application management
+Visual Style
+Deep navy background (#08131F)
+Gold accents (#D4AF37)
+Glassmorphism cards
+Soft glow on active steps
+Playfair Display for headings
+Inter for UI
+Smooth fade and slide animations
+Luxury airport/editorial photography
+Why this module is different
+
+Most travel websites treat the visa process as a simple form. UGOUmrah should make it feel like a guided journey. Every step should reassure the traveler, show progress visually, and connect seamlessly with flights, hotels, transfers, and their overall pilgrimage plan. This makes the Visa Center part of the pilgrimage experience, not just an administrative task.
