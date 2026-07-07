@@ -42,9 +42,9 @@ export function Navbar() {
       }}
       style={{
         background: scrolled
-          ? "rgba(8,16,26,0.78)"
+          ? "#08131F"
           : "linear-gradient(to bottom, rgba(6,12,22,0.60) 0%, transparent 100%)",
-        borderBottom: scrolled ? "1px solid rgba(255,255,255,0.055)" : "none",
+        borderBottom: scrolled ? "1px solid rgba(255,255,255,0.06)" : "none",
         transition: "background 0.40s ease, border-bottom 0.40s ease",
       }}
     >
