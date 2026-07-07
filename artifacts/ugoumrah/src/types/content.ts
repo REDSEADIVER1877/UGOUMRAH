@@ -121,14 +121,16 @@ export interface JourneyStepItem {
   image: string;
 }
 
-/** "Explore Saudi Arabia" carousel card. */
+/** "Explore Saudi Arabia" grid card. */
 export interface CityHighlightItem {
   id: string;
   city: string;
   title: string;
   subtitle: string;
+  tagline?: string;
   image: string;
   href: string;
+  features?: string[];
 }
 
 /** Umrah+ destination cards (AlUla, Red Sea, Jeddah, Taif, Riyadh, ...). */
