@@ -150,12 +150,11 @@ export default function Destinations() {
           HOME
         </Link>
 
-        <span style={{
-          fontSize: 12, fontWeight: 700, letterSpacing: "0.30em",
-          color: GOLD, textTransform: "uppercase",
-        }}>
-          UGO UMRAH
-        </span>
+        <img
+          src="/logo.png"
+          alt="UGO Umrah"
+          style={{ height: 32, width: "auto", objectFit: "contain" }}
+        />
 
         <Link href="/packages" style={{
           display: "inline-flex", alignItems: "center", gap: 8,
