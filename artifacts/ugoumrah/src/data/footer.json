@@ -3,33 +3,47 @@
     {
       "title": "Our Company",
       "links": [
-        { "label": "About Us", "href": "/about" },
-        { "label": "Careers", "href": "/about" },
-        { "label": "Privacy Policy", "href": "/about" },
-        { "label": "Terms & Conditions", "href": "/about" },
-        { "label": "News & Media", "href": "/about" }
+        { "label": "About Us",          "href": "/about" },
+        { "label": "Our Story",          "href": "/about" },
+        { "label": "Why UGOUmrah",       "href": "/about" },
+        { "label": "Careers",            "href": "/about" },
+        { "label": "Press & Media",      "href": "/about" },
+        { "label": "Terms & Conditions", "href": "/about" }
+      ]
+    },
+    {
+      "title": "Our Services",
+      "links": [
+        { "label": "Umrah Packages",  "href": "/packages" },
+        { "label": "Flights",         "href": "/transfers" },
+        { "label": "Hotels",          "href": "/hotels" },
+        { "label": "Transport",       "href": "/transfers" },
+        { "label": "Visa Assistance", "href": "/visa" },
+        { "label": "Travel Insurance","href": "/about" }
       ]
     },
     {
       "title": "Top Destinations",
       "links": [
-        { "label": "Makkah", "href": "/makkah" },
+        { "label": "Makkah",  "href": "/makkah" },
         { "label": "Madinah", "href": "/madinah" },
-        { "label": "AlUla", "href": "/umrah-plus" },
-        { "label": "Jeddah", "href": "/umrah-plus" },
-        { "label": "Riyadh", "href": "/umrah-plus" },
+        { "label": "AlUla",   "href": "/umrah-plus" },
+        { "label": "Jeddah",  "href": "/umrah-plus" },
+        { "label": "Riyadh",  "href": "/umrah-plus" },
         { "label": "Red Sea", "href": "/umrah-plus" }
       ]
     },
     {
       "title": "Help & Support",
       "links": [
-        { "label": "Contact Us", "href": "/contact" },
-        { "label": "Travel Guide", "href": "/about" },
-        { "label": "Visa Information", "href": "/visa" },
-        { "label": "Cancellation Policy", "href": "/about" }
+        { "label": "Contact Us",          "href": "/contact" },
+        { "label": "Travel Guide",        "href": "/about" },
+        { "label": "FAQs",               "href": "/about" },
+        { "label": "Cancellation Policy", "href": "/about" },
+        { "label": "Privacy Policy",      "href": "/about" },
+        { "label": "Sitemap",            "href": "/about" }
       ]
     }
   ],
-  "copyright": "\u00a9 2026 UGOUmrah. All rights reserved."
+  "copyright": "© 2025 UGOUmrah. All rights reserved."
 }
