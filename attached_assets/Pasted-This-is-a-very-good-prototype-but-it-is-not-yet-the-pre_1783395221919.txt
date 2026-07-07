@@ -1,0 +1,254 @@
+This is a very good prototype, but it is not yet the premium experience we envisioned.
+
+The biggest issue is the map.
+
+✅ What to Keep
+Left navigation panel ✔️
+Color palette ✔️
+Typography ✔️
+Glass cards ✔️
+Bottom trust section ✔️
+Overall layout (3 columns) ✔️
+
+Do not redesign these.
+
+❌ Biggest Problems
+1. The map doesn't feel like Saudi Arabia
+
+This is the biggest weakness.
+
+Right now it looks like a random network diagram.
+
+I expected something closer to this:
+
+             Riyadh
+
+                ●
+
+             ╱     ╲
+
+AlUla ●───────●───────● Gulf
+
+        │
+
+Madinah ●
+
+        │
+
+Makkah ●
+
+        │
+
+Jeddah ●
+
+        │
+
+Red Sea
+
+I want users to immediately recognize Saudi Arabia.
+
+2. The pilgrimage route
+
+Current
+
+Random lines.
+
+Instead
+
+One elegant glowing route.
+
+Home Country
+
+↓
+
+Visa
+
+↓
+
+Flight
+
+↓
+
+Makkah
+
+↓
+
+Madinah
+
+↓
+
+Explore Saudi
+
+↓
+
+Return Home
+
+Like Apple Maps.
+
+Not like a graph.
+
+3. Cities
+
+I want each destination illustrated.
+
+Instead of circles only
+
+Imagine
+
+🕋 Kaaba
+
+🕌 Prophet Mosque
+
+🏜 AlUla
+
+🌊 Red Sea
+
+🏙 Riyadh skyline
+
+🌴 Jeddah
+
+Tiny cinematic illustrations.
+
+4. Background
+
+Too empty.
+
+Needs
+
+Very subtle
+
+City lights
+
+Terrain
+
+Mountain shadows
+
+Desert texture
+
+Almost invisible.
+
+5. Journey cards
+
+Instead of labels floating
+
+Make every destination
+
+A luxury glass card.
+
+🕋
+
+Makkah
+
+The Holy Sanctuary
+
+→
+
+Hover
+
+Glow
+
+Lift
+
+Map zoom
+
+6. Left Menu
+
+Excellent.
+
+Just
+
+Increase spacing.
+
+Reduce height.
+
+More breathing room.
+
+7. Quick Actions
+
+Move them
+
+To the RIGHT PANEL.
+
+That's where users expect shortcuts.
+
+8. Quote Card
+
+Beautiful.
+
+Increase height.
+
+Use a larger Kaaba image.
+
+⭐ Biggest Missing Feature
+
+This should not feel like
+
+A MENU.
+
+It should feel like
+
+MISSION CONTROL.
+
+When I click
+
+●●●
+
+I should think
+
+I'm entering my pilgrimage command center.
+
+⭐⭐⭐⭐⭐ My Biggest Recommendation
+
+I would completely replace the center map with something much more cinematic.
+
+Imagine:
+
+A 3D illuminated map of Saudi Arabia.
+
+Gold glowing route.
+
+Tiny Kaaba.
+
+Tiny Madinah.
+
+Tiny AlUla.
+
+Tiny Red Sea.
+
+Animated plane.
+
+Animated line.
+
+Animated light.
+
+Then
+
+When hovering
+
+Makkah
+
+Everything glows.
+
+Zooms.
+
+The card expands.
+
+My score
+
+Homepage
+
+⭐ 9.1
+
+Overlay
+
+⭐ 7.8
+
+Potential
+
+⭐ 11/10
+
+Next Prompt to Replit (one sentence)
+
+Replace the current abstract network with a realistic dark luxury map of Saudi Arabia using a glowing pilgrimage route, illustrated landmark miniatures (Kaaba, Prophet's Mosque, AlUla, Red Sea, Riyadh, Jeddah), Apple Maps–style lighting, and make the map the hero of the overlay while keeping the existing three-column layout unchanged.
+
+Don't redesign the overlay—elevate the map. That's the one change that will make this component feel truly premium.
