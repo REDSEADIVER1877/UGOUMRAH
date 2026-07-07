@@ -1,0 +1,340 @@
+Journey Hub (Fullscreen Overlay)
+Trigger
+Opens only when the user clicks the gold ●●● button
+Fullscreen overlay (100vw × 100vh)
+Background blur + fade animation
+ESC key closes
+Click outside (optional) closes
+LAYOUT
+Left Panel (22%)
+
+My Journey
+
+Journey Planner
+My Bookings
+Saved Trips
+Travel Documents
+Visa Center
+Flights
+Hotels
+Transfers
+Tours & Experiences
+AI Concierge
+Pilgrim Wallet
+Prayer Times
+Qibla
+Ziyarah Planner
+Emergency Support
+Settings
+Download App
+
+Each item:
+
+Gold outline icon
+Glass card
+Hover glow
+Active indicator
+Center Panel (56%)
+Interactive Journey Map (Mapbox)
+
+This is the hero.
+
+Not an image.
+
+A live Mapbox experience.
+
+Dark custom Mapbox style
+
+Colors
+
+Sea
+#07131E
+
+Land
+#0D1B2B
+
+Roads
+Very subtle
+
+Labels
+Minimal
+
+Borders
+Hidden
+Journey Route
+
+Animated glowing gold path
+
+Home Country
+
+↓
+
+Visa
+
+↓
+
+Flight
+
+↓
+
+Arrival
+
+↓
+
+Makkah
+
+↓
+
+Madinah
+
+↓
+
+Optional Saudi Experiences
+
+↓
+
+Departure
+
+↓
+
+Return Home
+Interactive Cities
+Makkah
+Madinah
+Jeddah
+Riyadh
+AlUla
+Red Sea
+Taif
+Diriyah
+NEOM (optional)
+Tabuk (Moses Route)
+Badr
+Jeddah Airport
+Madinah Airport
+Each Pin
+
+Custom SVG icon
+
+Hover
+
+Glow
+Pulse
+Expand
+
+Click
+
+Opens destination panel
+
+Animated Journey
+
+Plane icon flies
+
+↓
+
+Golden route draws
+
+↓
+
+Destination lights up
+
+↓
+
+Information card appears
+
+Layers
+
+Toggle
+
+Holy Cities
+Hotels
+Flights
+Transfers
+Restaurants
+Shopping
+Hospitals
+Prayer Areas
+Attractions
+Ziyarah
+Historical Sites
+UNESCO
+Airports
+Train Stations
+Metro
+Walking Routes
+Haram Gates
+Hotels
+
+Clustered icons
+
+Click
+
+Hotel popup
+
+photo
+rating
+walking distance
+available packages
+Walking Radius
+
+For Makkah
+
+3 min
+
+5 min
+
+10 min
+
+15 min
+
+20 min
+
+Colored circles.
+
+Transportation
+
+Draw
+
+Walking
+
+Driving
+
+Haram Train
+
+Airport
+
+Live Prayer Times
+
+Map updates
+
+Current prayer
+
+Mosque icons glow.
+
+Right Panel (22%)
+Quick Actions
+Build My Journey
+Find Packages
+Hotels
+Flights
+Visa
+Transfers
+AI Concierge
+Support
+Agency Portal
+Journey Summary
+Nationality
+
+Travel Dates
+
+Pilgrims
+
+Budget
+
+Package
+
+Status
+Inspirational Card
+
+Rotate
+
+Quran Verse
+Hadith
+Daily Dua
+Travel Tip
+Weather
+
+Current
+
+Makkah
+
+Madinah
+
+Currency
+
+SAR converter
+
+Bottom Bar
+
+Glass strip
+
+Trusted
+Licensed
+Secure Payments
+Accessibility
+24/7 Support
+AI Powered
+Government Licensed
+MICRO INTERACTIONS
+
+Every click
+
+Glow
+
+Every hover
+
+Lift
+
+Every route
+
+Animate
+
+Map
+
+Smooth zoom
+
+Cards
+
+Fade
+
+No abrupt transitions.
+
+MAPBOX FEATURES
+Custom Mapbox Studio style
+Dark luxury theme
+Vector tiles
+Custom gold SVG markers
+Animated route lines
+Marker clustering
+Popups
+Smooth fly-to transitions
+Terrain disabled (clean look)
+60fps animations
+Lazy loading
+VISUAL STYLE
+
+Think:
+
+Apple Maps (interaction quality)
+Aman Resorts (luxury)
+NEOM (minimalism)
+Four Seasons (editorial elegance)
+Saudi Vision 2030 (premium identity)
+COLOR PALETTE
+Background
+#08131F
+
+Cards
+rgba(17,24,39,.65)
+
+Gold
+#D4AF37
+
+Gold Hover
+#F3C969
+
+Text
+#FFFFFF
+
+Secondary
+#BFC7D5
+TYPOGRAPHY
+Playfair Display → Titles
+Inter → UI and body text
+FINAL DESIGN PRINCIPLE
+
+This should never feel like opening a menu.
+
+It should feel like stepping into your personal pilgrimage control center, where every stage of the journey—from planning and visas to Makkah, Madinah, optional Saudi experiences, and returning home—is visualized and managed through a beautiful, interactive Mapbox experience.
+
+One suggestion: add a subtle "Journey Progress" timeline that highlights completed and upcoming stages. If the user has booked flights but not hotels, or completed visa but not transfers, the map and timeline can visually reflect that progress. It would make the overlay feel alive and genuinely useful, not just visually impressive.

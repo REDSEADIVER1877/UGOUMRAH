@@ -3,30 +3,14 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLocation } from "wouter";
 import {
-  X,
-  Plane,
-  FileCheck,
-  Home,
-  TreePalm,
-  Compass,
-  CalendarCheck,
-  Heart,
-  FileText,
-  Settings,
-  LifeBuoy,
-  Sparkles,
-  Download,
-  Shield,
-  Users,
-  Lock,
-  Accessibility,
-  Globe,
-  ChevronDown,
-  ChevronRight,
-  type LucideIcon,
+  X, Plane, FileCheck, Home, TreePalm, Compass, CalendarCheck,
+  Heart, FileText, Settings, LifeBuoy, Sparkles, Download,
+  Shield, Users, Lock, Accessibility, Globe, ChevronDown,
+  ChevronRight, Hotel, Car, CreditCard, Moon, Sun, Smartphone,
+  AlertCircle, Navigation, Map, Layers, Wallet, type LucideIcon,
 } from "lucide-react";
 
-/* ─────────────────────────── custom glyphs ─────────────────────────── */
+/* ─── custom glyphs ───────────────────────────────────────────────── */
 
 function KaabaIcon({ className }: { className?: string }) {
   return (
@@ -51,7 +35,7 @@ function MosqueIcon({ className }: { className?: string }) {
   );
 }
 
-/* ─────────────────────────── data types ─────────────────────────── */
+/* ─── types ───────────────────────────────────────────────────────── */
 
 type AnyIcon = LucideIcon | (({ className }: { className?: string }) => React.JSX.Element);
 
@@ -61,74 +45,117 @@ interface NavEntry {
   Icon: LucideIcon;
   href: string;
   active?: boolean;
+  gold?: boolean;
 }
 
-/* ─────────────────────────── navigation data ─────────────────────────── */
+interface NavSection {
+  label: string;
+  items: NavEntry[];
+}
 
-const journeyNav: NavEntry[] = [
-  { label: "Journey Planner", desc: "Plan your sacred journey", Icon: Compass, href: "/packages", active: true },
-  { label: "My Bookings", desc: "Manage your trips", Icon: CalendarCheck, href: "/dashboard" },
-  { label: "Saved Trips", desc: "Your favourite journeys", Icon: Heart, href: "/dashboard" },
-  { label: "Travel Documents", desc: "Visa, tickets & more", Icon: FileText, href: "/visa" },
-  { label: "Preferences", desc: "Your travel settings", Icon: Settings, href: "/dashboard" },
-  { label: "Help & Support", desc: "We are here to help", Icon: LifeBuoy, href: "/ai-concierge" },
+/* ─── left panel data ─────────────────────────────────────────────── */
+
+const leftPanelSections: NavSection[] = [
+  {
+    label: "My Journey",
+    items: [
+      { label: "Journey Planner",   desc: "Plan your sacred journey",   Icon: Compass,      href: "/packages",    active: true },
+      { label: "My Bookings",       desc: "Manage your trips",           Icon: CalendarCheck, href: "/dashboard" },
+      { label: "Saved Trips",       desc: "Your favourite journeys",     Icon: Heart,         href: "/dashboard"  },
+      { label: "Travel Documents",  desc: "Visa, tickets & more",        Icon: FileText,      href: "/visa"       },
+    ],
+  },
+  {
+    label: "Services",
+    items: [
+      { label: "Visa Center",        desc: "Apply & track your visa",    Icon: FileCheck,  href: "/visa"      },
+      { label: "Flights",            desc: "Book & manage flights",      Icon: Plane,      href: "/transfers" },
+      { label: "Hotels",             desc: "Accommodation near Haram",   Icon: Hotel,      href: "/hotels"    },
+      { label: "Transfers",          desc: "Airport & city transfers",   Icon: Car,        href: "/transfers" },
+      { label: "Tours & Experiences",desc: "Explore Saudi Arabia",       Icon: TreePalm,   href: "/tours"     },
+    ],
+  },
+  {
+    label: "Digital",
+    items: [
+      { label: "AI Concierge",  desc: "Your guide, 24/7",      Icon: Sparkles, href: "/ai-concierge",  gold: true },
+      { label: "Pilgrim Wallet",desc: "Manage your funds",     Icon: Wallet,   href: "/pilgrim-wallet"            },
+    ],
+  },
+  {
+    label: "Explore",
+    items: [
+      { label: "Prayer Times",     desc: "Current prayer schedule",  Icon: Moon,       href: "/"          },
+      { label: "Qibla",            desc: "Find your direction",       Icon: Navigation, href: "/"          },
+      { label: "Ziyarah Planner",  desc: "Plan sacred site visits",   Icon: Map,        href: "/tours"     },
+    ],
+  },
+  {
+    label: "Help",
+    items: [
+      { label: "Emergency Support", desc: "Available 24/7",           Icon: AlertCircle, href: "/ai-concierge" },
+      { label: "Settings",          desc: "Preferences & security",   Icon: Settings,    href: "/dashboard"    },
+      { label: "Download App",      desc: "Your journey, in hand",    Icon: Download,    href: "/"             },
+    ],
+  },
 ];
 
-const quickActions: NavEntry[] = [
-  { label: "Ask AI Concierge", desc: "Get instant guidance", Icon: Sparkles, href: "/ai-concierge" },
-  { label: "Download App", desc: "Your journey, in hand", Icon: Download, href: "/" },
+/* ─── right panel quick actions ──────────────────────────────────── */
+
+const quickActions = [
+  { label: "Build My Journey", Icon: Compass,   href: "/packages",       primary: true },
+  { label: "Find Packages",    Icon: TreePalm,  href: "/packages"                      },
+  { label: "Hotels",           Icon: Hotel,     href: "/hotels"                        },
+  { label: "Flights",          Icon: Plane,     href: "/transfers"                     },
+  { label: "Visa",             Icon: FileCheck, href: "/visa"                          },
+  { label: "Transfers",        Icon: Car,       href: "/transfers"                     },
+  { label: "AI Concierge",     Icon: Sparkles,  href: "/ai-concierge"                  },
+  { label: "Support",          Icon: LifeBuoy,  href: "/ai-concierge"                  },
+  { label: "Agency Portal",    Icon: Users,     href: "/"                              },
 ];
 
-const journeySteps: { n: number; label: string; sub: string; Icon: AnyIcon }[] = [
-  { n: 1, label: "Home Country", sub: "Where it begins", Icon: Home },
-  { n: 2, label: "Visa & Entry", sub: "Documentation", Icon: FileCheck },
-  { n: 3, label: "Your Flight", sub: "Travel day", Icon: Plane },
-  { n: 4, label: "Makkah", sub: "The Holy Sanctuary", Icon: KaabaIcon },
-  { n: 5, label: "Madinah", sub: "City of the Prophet", Icon: MosqueIcon },
-  { n: 6, label: "Explore Saudi", sub: "Culture & heritage", Icon: TreePalm },
-  { n: 7, label: "Return Home", sub: "A heart full of grace", Icon: Home },
+/* ─── inspirational cards ─────────────────────────────────────────── */
+
+const inspirational = [
+  { type: "Quran",      ref: "22:27", text: "And proclaim to the people the Hajj; they will come to you on foot and on every lean camel." },
+  { type: "Hadith",     ref: "Bukhari", text: "Whoever performs Hajj and does not commit any obscenity or transgression, he returns clean of sins as on the day his mother bore him." },
+  { type: "Travel Dua", ref: "Sunnah", text: "O Allah, I ask You on this journey for goodness and piety, and deeds that please You. O Allah, make this journey easy for us." },
+  { type: "Tip",        ref: "Pilgrim Wisdom", text: "Begin with a pure intention. Every step you take toward the Haram, from the moment you leave home, carries reward." },
+];
+
+/* ─── journey steps ───────────────────────────────────────────────── */
+
+const journeySteps: { n: number; label: string; sub: string; Icon: AnyIcon; done?: boolean }[] = [
+  { n: 1, label: "Planning",   sub: "Packages & dates",      Icon: Compass,      done: true  },
+  { n: 2, label: "Visa",       sub: "Documentation",         Icon: FileCheck,    done: true  },
+  { n: 3, label: "Flights",    sub: "Travel day",            Icon: Plane,        done: true  },
+  { n: 4, label: "Makkah",     sub: "The Holy Sanctuary",    Icon: KaabaIcon                 },
+  { n: 5, label: "Madinah",    sub: "City of the Prophet",   Icon: MosqueIcon                },
+  { n: 6, label: "Saudi Exp.", sub: "Culture & heritage",    Icon: TreePalm                  },
+  { n: 7, label: "Return",     sub: "A heart full of grace", Icon: Home                      },
 ];
 
 const trustBadges = [
-  { Icon: Heart, label: "With Care" },
-  { Icon: Shield, label: "Trusted" },
-  { Icon: Users, label: "Expert Guides" },
-  { Icon: Lock, label: "Secure" },
-  { Icon: Accessibility, label: "Accessible" },
+  { Icon: Shield,        label: "Licensed"        },
+  { Icon: Lock,          label: "Secure Payments" },
+  { Icon: Accessibility, label: "Accessible"      },
+  { Icon: Users,         label: "24/7 Support"    },
+  { Icon: Sparkles,      label: "AI Powered"      },
 ];
 
-/* ─────────────────────────── map constants ─────────────────────────── */
+/* ─── map constants ───────────────────────────────────────────────── */
 
 const VBW = 1000;
 const VBH = 600;
 
-/*
-  Realistic, simplified Saudi Arabia border polygon (clockwise from NW).
-  Lon bbox: 36.5–56E → x = (lon-36.5)/19.5*1000
-  Lat bbox: 15.5–32.3N → y = (32.3-lat)/16.8*600
-
-  Key corners checked:
-    Gulf of Aqaba/Tabuk NW   (36.6E, 29.4N) → (5, 103) … padded to (80, 68)
-    Jordan border N          (38E, 32.2N) → (77, 4)  … (175, 12)
-    Iraq border              (42E, 30.8N) → (282, 53)
-    Iraq/Kuwait N            (46.5E, 29.1N) → (513, 114)
-    Gulf coast (Jubail)      (49.9E, 26.6N) → (684, 204)
-    Qatar area               (50.8E, 25.5N) → (631, 245) … (755, 245)
-    UAE border               (55.5E, 23.5N) → (872, 317)
-    Oman border              (55.6E, 20.5N) → (877, 424)
-    Yemen SE                 (52E, 17.5N) → (795, 524)
-    Yemen border             (45E, 15.5N) → (436, 596) … clamped
-    Jizan / Red Sea SW       (42.5E, 17N)  → (308, 542)
-    Red Sea mid (Yanbu)      (38E, 24N)   → (77, 294)
-    Red Sea N (Al Wajh)      (37.1E, 26.7N) → (31, 202)
-*/
 const SA_OUTLINE =
   "M 80 68 L 178 12 L 296 14 L 405 36 L 512 52 L 582 86 " +
   "L 655 128 L 728 186 L 758 248 L 790 292 L 862 330 " +
   "L 832 428 L 750 496 L 605 548 L 456 568 L 334 556 " +
   "L 234 524 L 174 465 L 133 375 L 100 284 L 82 196 Z";
 
-/* Geographic landmark pins shown as glass cards */
+type AnyIconT = LucideIcon | (({ className }: { className?: string }) => React.JSX.Element);
+
 interface Landmark {
   id: string;
   title: string;
@@ -136,27 +163,29 @@ interface Landmark {
   vx: number;
   vy: number;
   href: string;
-  Icon: AnyIcon;
+  Icon: AnyIconT;
   cardAbove?: boolean;
+  cardLeft?: boolean;
 }
 
 const landmarks: Landmark[] = [
-  { id: "makkah",  title: "Makkah",  sub: "The Holy Sanctuary",    vx: 186, vy: 452, href: "/makkah",  Icon: KaabaIcon },
-  { id: "madinah", title: "Madinah", sub: "City of the Prophet",   vx: 164, vy: 306, href: "/madinah", Icon: MosqueIcon },
-  { id: "alula",   title: "AlUla",   sub: "Ancient Heritage",      vx: 112, vy: 226, href: "/tours",   Icon: TreePalm, cardAbove: true },
+  { id: "makkah",  title: "Makkah",  sub: "The Holy Sanctuary",  vx: 186, vy: 452, href: "/makkah",  Icon: KaabaIcon              },
+  { id: "jeddah",  title: "Jeddah",  sub: "Gateway to the Holy", vx: 124, vy: 420, href: "/hotels",  Icon: Plane,   cardAbove: true },
+  { id: "madinah", title: "Madinah", sub: "City of the Prophet", vx: 164, vy: 306, href: "/madinah", Icon: MosqueIcon              },
+  { id: "alula",   title: "AlUla",   sub: "Ancient Heritage",    vx: 112, vy: 226, href: "/tours",   Icon: TreePalm, cardAbove: true },
 ];
 
-/* Smaller city dots (no glass card, purely decorative) */
 const bgCities = [
-  { name: "Riyadh",  vx: 554, vy: 310, major: true  },
-  { name: "Dammam",  vx: 730, vy: 220, major: false },
-  { name: "Tabuk",   vx: 106, vy: 166, major: false },
-  { name: "Abha",    vx: 218, vy: 504, major: false },
-  { name: "Hail",    vx: 472, vy: 200, major: false },
-  { name: "Buraydah",vx: 520, vy: 270, major: false },
+  { name: "Riyadh",   vx: 554, vy: 310, major: true  },
+  { name: "Dammam",   vx: 730, vy: 220, major: false },
+  { name: "Tabuk",    vx: 106, vy: 166, major: false },
+  { name: "Taif",     vx: 218, vy: 476, major: false },
+  { name: "Diriyah",  vx: 542, vy: 302, major: false },
+  { name: "NEOM",     vx: 68,  vy: 134, major: false },
+  { name: "Abha",     vx: 218, vy: 504, major: false },
+  { name: "Buraydah", vx: 520, vy: 270, major: false },
 ];
 
-/* Ambient city-light dots (tiny twinkling clusters) */
 const cityLights: [number, number][] = [
   [554,310],[546,318],[562,303],[572,296],[540,322],[557,328],[578,314],
   [730,220],[720,228],[738,214],[682,176],[690,183],[674,170],
@@ -167,12 +196,32 @@ const cityLights: [number, number][] = [
   [405,342],[413,350],
   [610,420],[618,428],
   [150,390],[158,398],
+  [124,420],[130,415],
+  [68,134],[74,140],
 ];
 
-/* Pilgrimage route: Makkah → Madinah → AlUla (Apple Maps style, going north) */
-const ROUTE = "M 186 452 C 184 410, 178 360, 164 306 C 156 264, 140 244, 112 226";
+// Route: Jeddah → Makkah → Madinah → AlUla
+const ROUTE = "M 124 420 L 186 452 C 184 410, 178 360, 164 306 C 156 264, 140 244, 112 226";
 
-/* ─────────────────────────── main component ─────────────────────────── */
+// Walking radius rings around Makkah (decorative)
+const MAKKAH_RADII = [
+  { r: 18, label: "3 min",  opacity: 0.55 },
+  { r: 32, label: "5 min",  opacity: 0.40 },
+  { r: 52, label: "10 min", opacity: 0.28 },
+  { r: 76, label: "15 min", opacity: 0.18 },
+  { r: 98, label: "20 min", opacity: 0.10 },
+];
+
+// Hotel pins near Makkah
+const hotelPins: { vx: number; vy: number; name: string }[] = [
+  { vx: 183, vy: 443, name: "Swissôtel Makkah" },
+  { vx: 193, vy: 460, name: "Mövenpick Hajar Tower" },
+  { vx: 175, vy: 458, name: "Raffles Makkah Palace" },
+  { vx: 162, vy: 300, name: "Anwar Al Madinah" },
+  { vx: 170, vy: 312, name: "Oberoi Madinah" },
+];
+
+/* ─── main component ──────────────────────────────────────────────── */
 
 interface Props {
   open: boolean;
@@ -181,17 +230,20 @@ interface Props {
 
 export function JourneyNavigationOverlay({ open, onClose }: Props) {
   const [, navigate] = useLocation();
-  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const closeBtnRef  = useRef<HTMLButtonElement>(null);
   const [hoveredLandmark, setHoveredLandmark] = useState<string | null>(null);
+  const [activeLayer,     setActiveLayer]     = useState<Record<string, boolean>>({
+    holyCities: true, hotels: false, flights: false, walking: false, prayer: false,
+  });
 
   const particles = useMemo(
     () =>
-      Array.from({ length: 14 }).map((_, i) => ({
+      Array.from({ length: 16 }).map((_, i) => ({
         id: i,
-        left: Math.random() * 100,
-        top: Math.random() * 100,
-        size: 1.5 + Math.random() * 2.5,
-        dur: 9 + Math.random() * 10,
+        left:  Math.random() * 100,
+        top:   Math.random() * 100,
+        size:  1.5 + Math.random() * 2.5,
+        dur:   9  + Math.random() * 10,
         delay: Math.random() * 6,
         drift: 14 + Math.random() * 24,
       })),
@@ -201,398 +253,274 @@ export function JourneyNavigationOverlay({ open, onClose }: Props) {
   useEffect(() => {
     if (!open) return;
     const prevOverflow = document.body.style.overflow;
-    const prevFocus = document.activeElement as HTMLElement | null;
+    const prevFocus    = document.activeElement as HTMLElement | null;
     document.body.style.overflow = "hidden";
-    const focusTimer = window.setTimeout(() => closeBtnRef.current?.focus(), 60);
+    const t = window.setTimeout(() => closeBtnRef.current?.focus(), 60);
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKey);
-      window.clearTimeout(focusTimer);
+      window.clearTimeout(t);
       prevFocus?.focus?.();
     };
   }, [open, onClose]);
 
-  const go = (href: string) => {
-    onClose();
-    if (href) navigate(href);
-  };
+  const go = (href: string) => { onClose(); if (href) navigate(href); };
+  const toggleLayer = (key: string) =>
+    setActiveLayer(prev => ({ ...prev, [key]: !prev[key] }));
 
   const overlay = (
     <AnimatePresence>
       {open && (
         <motion.div
-          key="journey-overlay"
+          key="journey-hub"
           role="dialog"
           aria-modal="true"
-          aria-label="Journey navigation"
-          className="fixed inset-0 z-[9999] overflow-y-auto"
-          initial={{ opacity: 0, y: 34 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 24 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          aria-label="Journey Hub"
+          className="fixed inset-0 z-[9999] overflow-hidden"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           style={{
             background:
               "radial-gradient(120% 90% at 78% 12%, #10233a 0%, #0b1826 42%, #08131f 100%)",
           }}
         >
-          {/* Ambient gold radial glows */}
-          <div
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(38% 42% at 28% 62%, rgba(212,175,55,0.08) 0%, transparent 70%)," +
-                "radial-gradient(28% 36% at 68% 28%, rgba(212,175,55,0.05) 0%, transparent 70%)",
-            }}
-          />
+          {/* Background glows */}
+          <div aria-hidden className="pointer-events-none absolute inset-0" style={{
+            background:
+              "radial-gradient(38% 42% at 28% 62%, rgba(212,175,55,0.08) 0%, transparent 70%)," +
+              "radial-gradient(28% 36% at 68% 28%, rgba(212,175,55,0.05) 0%, transparent 70%)",
+          }} />
 
           {/* Gold dust particles */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
-            {particles.map((p) => (
-              <motion.span
-                key={p.id}
-                className="absolute rounded-full"
-                style={{
-                  left: `${p.left}%`,
-                  top: `${p.top}%`,
-                  width: p.size,
-                  height: p.size,
-                  background: "rgba(243,201,105,0.50)",
-                  boxShadow: "0 0 6px rgba(243,201,105,0.50)",
-                }}
+            {particles.map(p => (
+              <motion.span key={p.id} className="absolute rounded-full"
+                style={{ left: `${p.left}%`, top: `${p.top}%`, width: p.size, height: p.size,
+                  background: "rgba(243,201,105,0.50)", boxShadow: "0 0 6px rgba(243,201,105,0.50)" }}
                 animate={{ y: [0, -p.drift, 0], opacity: [0.15, 0.55, 0.15] }}
                 transition={{ duration: p.dur, delay: p.delay, repeat: Infinity, ease: "easeInOut" }}
               />
             ))}
           </div>
 
-          {/* ═══ Three-column grid ═══ */}
-          <div className="relative mx-auto flex min-h-full w-full max-w-[1800px] gap-8 px-8 py-8 lg:gap-10 lg:px-12 lg:py-10">
+          {/* ── Three-column grid ── */}
+          <div className="relative flex h-full w-full max-w-[1920px] mx-auto">
 
-            {/* ══════════ LEFT PANEL ══════════ */}
-            <motion.aside
-              className="flex w-[22%] shrink-0 flex-col gap-5"
-              initial={{ opacity: 0, x: -22 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.18, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            >
-              {/* Logo */}
-              <div className="flex flex-col gap-1">
-                <img
-                  src="/logo.png"
-                  alt="UGO Umrah"
-                  className="h-[38px] w-auto object-contain object-left"
-                  style={{ filter: "brightness(1.08) drop-shadow(0 0 8px rgba(212,175,55,0.30))" }}
-                />
-                <span
-                  className="text-[7px] font-light uppercase"
-                  style={{ color: "rgba(212,175,55,0.60)", letterSpacing: "0.32em" }}
-                >
-                  Beyond Journey, With Care
-                </span>
-              </div>
+            {/* ══ LEFT PANEL ══ */}
+            <LeftPanel sections={leftPanelSections} onGo={go} />
 
-              <SectionLabel>My Journey</SectionLabel>
+            {/* ══ CENTER PANEL ══ */}
+            <div className="relative flex min-w-0 flex-1 flex-col px-6 pt-6 pb-4 overflow-hidden">
 
-              {/* Nav items — more breathing room */}
-              <div className="flex flex-col gap-2.5">
-                {journeyNav.map((item, i) => (
-                  <NavCard key={item.label} item={item} index={i} onGo={go} />
-                ))}
-              </div>
-
-              {/* Photo quote card — taller, larger image */}
-              <motion.div
-                className="relative mt-auto overflow-hidden rounded-[20px]"
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.62, duration: 0.55 }}
-                style={{ border: "1px solid rgba(212,175,55,0.22)" }}
-              >
-                <img
-                  src="/hero-makkah.png"
-                  alt="Makkah"
-                  className="h-[170px] w-full object-cover"
-                  style={{ filter: "brightness(0.52)" }}
-                />
-                <div
-                  className="absolute inset-0"
-                  style={{ background: "linear-gradient(180deg, transparent 22%, rgba(8,19,31,0.94) 100%)" }}
-                />
-                <div className="absolute inset-x-0 bottom-0 p-5">
-                  <p
-                    className="text-[13.5px] leading-snug"
-                    style={{ fontFamily: "'Playfair Display', serif", color: "rgba(255,255,255,0.93)" }}
-                  >
-                    Every step, a reward.
-                    <br />
-                    Every intention, accepted.
-                  </p>
-                  <span
-                    className="mt-2 block text-[9.5px] font-semibold uppercase"
-                    style={{ color: "rgba(212,175,55,0.75)", letterSpacing: "0.2em" }}
-                  >
-                    Quran 2:186
+              {/* Top bar: heading + controls */}
+              <div className="flex items-start justify-between">
+                <motion.div className="max-w-[440px]"
+                  initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.22, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
+                  <span style={{ fontSize: 10, fontWeight: 600, letterSpacing: "0.26em",
+                    color: "rgba(212,175,55,0.85)", textTransform: "uppercase" as const }}>
+                    Bismillah, Let's Begin Your
                   </span>
-                </div>
-              </motion.div>
-            </motion.aside>
+                  <h1 style={{ fontFamily: "'Playfair Display', serif",
+                    fontSize: "clamp(32px,3.8vw,54px)", color: "#fff", fontWeight: 500,
+                    lineHeight: 0.95, margin: "6px 0 8px" }}>
+                    Sacred <span style={{ color: "#D4AF37" }}>Journey</span>
+                  </h1>
+                  <p style={{ fontSize: 13, color: "rgba(191,199,213,0.75)", lineHeight: 1.6 }}>
+                    From planning to your return — every stage visualised and managed in one place.
+                  </p>
+                </motion.div>
 
-            {/* ══════════ CENTER PANEL ══════════ */}
-            <div className="relative flex min-w-0 flex-1 flex-col">
-              {/* EN + Close controls */}
-              <div className="absolute right-0 top-0 z-20 flex items-center gap-3">
-                <button
-                  type="button"
-                  className="flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[12px] font-medium transition-colors hover:bg-white/10"
-                  style={{
-                    background: "rgba(255,255,255,0.05)",
-                    border: "1px solid rgba(255,255,255,0.10)",
-                    color: "rgba(255,255,255,0.82)",
-                  }}
-                >
-                  <Globe className="h-3.5 w-3.5 opacity-70" />
-                  EN
-                  <ChevronDown className="h-3 w-3 opacity-50" />
-                </button>
-                <motion.button
-                  ref={closeBtnRef}
-                  type="button"
-                  aria-label="Close journey navigation"
-                  onClick={onClose}
-                  whileHover={{ rotate: 90, scale: 1.06 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                  className="flex h-11 w-11 items-center justify-center rounded-full"
-                  style={{
-                    border: "1.5px solid rgba(212,175,55,0.55)",
-                    background: "rgba(212,175,55,0.06)",
-                    color: "#F3C969",
-                  }}
-                >
-                  <X className="h-4 w-4" />
-                </motion.button>
+                <div className="flex items-center gap-2 shrink-0">
+                  <button type="button" style={{
+                    display: "flex", alignItems: "center", gap: 6,
+                    background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.10)",
+                    borderRadius: 100, padding: "7px 14px", color: "rgba(255,255,255,0.8)",
+                    fontSize: 12, cursor: "pointer" }}>
+                    <Globe style={{ width: 13, height: 13, opacity: 0.65 }} />
+                    EN
+                    <ChevronDown style={{ width: 11, height: 11, opacity: 0.45 }} />
+                  </button>
+                  <motion.button ref={closeBtnRef} type="button" aria-label="Close"
+                    onClick={onClose}
+                    whileHover={{ rotate: 90, scale: 1.06 }}
+                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                    style={{ width: 42, height: 42, borderRadius: "50%", border: "1.5px solid rgba(212,175,55,0.55)",
+                      background: "rgba(212,175,55,0.06)", color: "#F3C969",
+                      display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+                    <X style={{ width: 16, height: 16 }} />
+                  </motion.button>
+                </div>
               </div>
 
-              {/* Heading */}
-              <motion.div
-                className="max-w-[520px] pr-28"
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.26, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <span
-                  className="text-[11px] font-semibold uppercase"
-                  style={{ color: "rgba(212,175,55,0.85)", letterSpacing: "0.28em" }}
-                >
-                  Bismillah, Let's Begin Your
+              {/* Layer toggles */}
+              <motion.div className="flex items-center gap-2 mt-4 flex-wrap"
+                initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.35, duration: 0.45 }}>
+                <span style={{ fontSize: 10, color: "rgba(191,199,213,0.45)",
+                  letterSpacing: "0.15em", textTransform: "uppercase", marginRight: 4 }}>
+                  <Layers style={{ width: 11, height: 11, display: "inline", marginRight: 4 }} />Layers
                 </span>
-                <h1
-                  className="mt-2 leading-[0.95]"
-                  style={{
-                    fontFamily: "'Playfair Display', serif",
-                    fontSize: "clamp(38px, 4.8vw, 64px)",
-                    color: "#fff",
-                    fontWeight: 500,
-                  }}
-                >
-                  Sacred <span style={{ color: "#D4AF37" }}>Journey</span>
-                </h1>
-                <p className="mt-2.5 text-[14px] leading-relaxed" style={{ color: "rgba(191,199,213,0.80)" }}>
-                  From the moment you plan to the moment you return, we are with you every sacred step of the way.
-                </p>
+                {[
+                  { key: "holyCities", label: "Holy Cities" },
+                  { key: "hotels",     label: "Hotels"      },
+                  { key: "flights",    label: "Flights"     },
+                  { key: "walking",    label: "Walking Radius" },
+                  { key: "prayer",     label: "Prayer Areas" },
+                ].map(({ key, label }) => (
+                  <LayerChip key={key} label={label} active={activeLayer[key]}
+                    onToggle={() => toggleLayer(key)} />
+                ))}
               </motion.div>
 
-              {/* ── Saudi Arabia map ── */}
-              <motion.div
-                className="relative mt-5 w-full"
-                initial={{ opacity: 0, scale: 0.985 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.34, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              >
-                {/* Aspect-ratio inner wrapper — pins align to this */}
-                <div className="relative w-full" style={{ aspectRatio: `${VBW}/${VBH}` }}>
-                  <svg
-                    viewBox={`0 0 ${VBW} ${VBH}`}
+              {/* Map */}
+              <motion.div className="relative mt-3 flex-1 min-h-0"
+                initial={{ opacity: 0, scale: 0.985 }} animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.30, duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
+                <div className="relative w-full h-full" style={{ minHeight: 280 }}>
+                  <svg viewBox={`0 0 ${VBW} ${VBH}`}
                     className="absolute inset-0 h-full w-full"
-                    preserveAspectRatio="none"
-                  >
+                    preserveAspectRatio="xMidYMid meet"
+                    style={{ borderRadius: 20 }}>
                     <defs>
-                      {/* Land fill */}
-                      <radialGradient id="jno-land" cx="48%" cy="42%" r="66%">
+                      <radialGradient id="jh-land" cx="48%" cy="42%" r="66%">
                         <stop offset="0%" stopColor="#122840" />
                         <stop offset="100%" stopColor="#0a1824" />
                       </radialGradient>
-
-                      {/* Empty Quarter — warm sandy tint (SE) */}
-                      <radialGradient id="jno-eq" cx="70%" cy="80%" r="40%">
+                      <radialGradient id="jh-eq" cx="70%" cy="80%" r="40%">
                         <stop offset="0%" stopColor="#1e1508" stopOpacity="0.55" />
                         <stop offset="100%" stopColor="transparent" stopOpacity="0" />
                       </radialGradient>
-
-                      {/* Hejaz mountains — darker shadow along W coast */}
-                      <linearGradient id="jno-hejaz" x1="0%" y1="0%" x2="26%" y2="0%">
+                      <linearGradient id="jh-hejaz" x1="0%" y1="0%" x2="26%" y2="0%">
                         <stop offset="0%" stopColor="#08111e" stopOpacity="0.70" />
                         <stop offset="100%" stopColor="transparent" stopOpacity="0" />
                       </linearGradient>
-
-                      {/* Red Sea strip (left of border) */}
-                      <linearGradient id="jno-redsea" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <linearGradient id="jh-redsea" x1="0%" y1="0%" x2="100%" y2="0%">
                         <stop offset="0%" stopColor="#061628" />
                         <stop offset="80%" stopColor="#07192e" stopOpacity="0.4" />
                         <stop offset="100%" stopColor="transparent" stopOpacity="0" />
                       </linearGradient>
-
-                      {/* Route gradient (bottom-gold → top-bright) */}
-                      <linearGradient id="jno-route" x1="0%" y1="100%" x2="0%" y2="0%">
+                      <linearGradient id="jh-route" x1="0%" y1="100%" x2="0%" y2="0%">
                         <stop offset="0%" stopColor="#F3C969" />
                         <stop offset="100%" stopColor="#ffe19a" />
                       </linearGradient>
-
-                      {/* Route glow (fat blurred copy) */}
-                      <filter id="jno-routeglow" x="-60%" y="-60%" width="220%" height="220%">
+                      <filter id="jh-routeglow" x="-60%" y="-60%" width="220%" height="220%">
                         <feGaussianBlur stdDeviation="10" />
                       </filter>
-
-                      {/* Subtle desert-noise texture */}
-                      <filter id="jno-desert">
+                      <filter id="jh-desert">
                         <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" result="noise" seed="11" />
-                        <feColorMatrix
-                          type="matrix"
+                        <feColorMatrix type="matrix"
                           values="0 0 0 0 0.05  0 0 0 0 0.07  0 0 0 0 0.04  0 0 0 0.10 0"
-                          in="noise"
-                          result="tex"
-                        />
+                          in="noise" result="tex" />
                         <feComposite in="tex" in2="SourceGraphic" operator="arithmetic" k1="0" k2="1" k3="0.25" k4="0" />
                       </filter>
-
-                      {/* Clip to SA shape */}
-                      <clipPath id="jno-clip">
-                        <path d={SA_OUTLINE} />
-                      </clipPath>
-
-                      {/* Pin glow radial */}
-                      <radialGradient id="jno-pinglow" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stopColor="#F3C969" stopOpacity="0.60" />
+                      <clipPath id="jh-clip"><path d={SA_OUTLINE} /></clipPath>
+                      <radialGradient id="jh-pinglow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stopColor="#F3C969" stopOpacity="0.65" />
                         <stop offset="100%" stopColor="#D4AF37" stopOpacity="0" />
                       </radialGradient>
                     </defs>
 
-                    {/* Red Sea (left strip, outside border) */}
-                    <rect x="0" y="0" width="92" height={VBH} fill="url(#jno-redsea)" opacity="0.85" />
+                    {/* Red Sea */}
+                    <rect x="0" y="0" width="92" height={VBH} fill="url(#jh-redsea)" opacity="0.85" />
                     <line x1="82" y1="68" x2="82" y2={VBH} stroke="rgba(30,80,140,0.30)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
 
-                    {/* Country landmass */}
-                    <path d={SA_OUTLINE} fill="url(#jno-land)" />
+                    {/* Landmass */}
+                    <path d={SA_OUTLINE} fill="url(#jh-land)" />
+                    <path d={SA_OUTLINE} fill="rgba(212,175,55,0.025)" filter="url(#jh-desert)" />
+                    <rect x="0" y="0" width={VBW} height={VBH} fill="url(#jh-hejaz)"  clipPath="url(#jh-clip)" />
+                    <rect x="0" y="0" width={VBW} height={VBH} fill="url(#jh-eq)"     clipPath="url(#jh-clip)" />
+                    <path d={SA_OUTLINE} fill="none" stroke="rgba(212,175,55,0.40)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
 
-                    {/* Desert noise texture */}
-                    <path d={SA_OUTLINE} fill="rgba(212,175,55,0.028)" filter="url(#jno-desert)" />
-
-                    {/* Hejaz mountain shadow (W coast strip, clipped to SA) */}
-                    <rect x="0" y="0" width={VBW} height={VBH} fill="url(#jno-hejaz)" clipPath="url(#jno-clip)" />
-
-                    {/* Empty Quarter warm overlay */}
-                    <rect x="0" y="0" width={VBW} height={VBH} fill="url(#jno-eq)" clipPath="url(#jno-clip)" />
-
-                    {/* Country border */}
-                    <path
-                      d={SA_OUTLINE}
-                      fill="none"
-                      stroke="rgba(212,175,55,0.42)"
-                      strokeWidth="1.5"
-                      vectorEffect="non-scaling-stroke"
-                    />
-
-                    {/* Country name watermark */}
-                    <text
-                      x={520}
-                      y={314}
-                      textAnchor="middle"
-                      fontSize="15"
-                      fill="rgba(191,199,213,0.13)"
-                      style={{ letterSpacing: "14px", fontFamily: "'Inter', sans-serif", fontWeight: 400 }}
-                    >
+                    {/* Country label */}
+                    <text x={520} y={314} textAnchor="middle" fontSize="14"
+                      fill="rgba(191,199,213,0.12)"
+                      style={{ letterSpacing: "14px", fontFamily: "'Inter', sans-serif", fontWeight: 400 }}>
                       SAUDI ARABIA
                     </text>
 
-                    {/* Ambient city lights (twinkling dots) */}
+                    {/* City lights */}
                     {cityLights.map(([cx, cy], i) => (
-                      <motion.circle
-                        key={i}
-                        cx={cx}
-                        cy={cy}
-                        r={1.7}
+                      <motion.circle key={i} cx={cx} cy={cy} r={1.7}
                         fill="rgba(243,201,105,0.85)"
                         animate={{ opacity: [0.18, 0.82, 0.18] }}
-                        transition={{ duration: 3 + (i % 5), repeat: Infinity, delay: (i % 7) * 0.36, ease: "easeInOut" }}
-                      />
+                        transition={{ duration: 3 + (i % 5), repeat: Infinity, delay: (i % 7) * 0.36, ease: "easeInOut" }} />
                     ))}
 
-                    {/* Background city labels */}
-                    {bgCities.map((c) => (
+                    {/* Background cities */}
+                    {bgCities.map(c => (
                       <g key={c.name}>
                         <circle cx={c.vx} cy={c.vy} r={c.major ? 5.5 : 3.5} fill="rgba(212,175,55,0.20)" />
-                        <circle cx={c.vx} cy={c.vy} r={c.major ? 3 : 2} fill="rgba(243,201,105,0.75)" />
-                        {c.major && (
-                          <circle cx={c.vx} cy={c.vy} r={10} fill="rgba(212,175,55,0.07)" />
-                        )}
-                        <text
-                          x={c.vx + (c.major ? 10 : 7)}
-                          y={c.vy + 4}
+                        <circle cx={c.vx} cy={c.vy} r={c.major ? 3 : 2}   fill="rgba(243,201,105,0.75)" />
+                        {c.major && <circle cx={c.vx} cy={c.vy} r={10} fill="rgba(212,175,55,0.07)" />}
+                        <text x={c.vx + (c.major ? 10 : 7)} y={c.vy + 4}
                           fontSize={c.major ? "13" : "10"}
                           fill={c.major ? "rgba(191,199,213,0.45)" : "rgba(191,199,213,0.28)"}
-                          style={{ fontFamily: "'Inter', sans-serif" }}
-                        >
+                          style={{ fontFamily: "'Inter', sans-serif" }}>
                           {c.name}
                         </text>
                       </g>
                     ))}
 
-                    {/* Route glow (fat, blurred — Apple Maps halo effect) */}
-                    <path
-                      d={ROUTE}
-                      fill="none"
-                      stroke="rgba(212,175,55,0.30)"
-                      strokeWidth="14"
-                      strokeLinecap="round"
-                      vectorEffect="non-scaling-stroke"
-                      filter="url(#jno-routeglow)"
-                    />
+                    {/* Walking radius rings (layer: walking) */}
+                    {activeLayer.walking && MAKKAH_RADII.map(({ r, label, opacity }, i) => (
+                      <g key={i}>
+                        <circle cx={186} cy={452} r={r} fill="none"
+                          stroke={`rgba(212,175,55,${opacity})`}
+                          strokeWidth="1" strokeDasharray="3 4"
+                          vectorEffect="non-scaling-stroke" />
+                        {i % 2 === 0 && (
+                          <text x={186 + r + 3} y={452 + 3} fontSize="9"
+                            fill={`rgba(243,201,105,${opacity + 0.1})`}
+                            style={{ fontFamily: "'Inter', sans-serif" }}>
+                            {label}
+                          </text>
+                        )}
+                      </g>
+                    ))}
 
-                    {/* Route (animated draw — dashed gold line) */}
-                    <motion.path
-                      d={ROUTE}
-                      fill="none"
-                      stroke="url(#jno-route)"
-                      strokeWidth="2.8"
-                      strokeLinecap="round"
-                      strokeDasharray="7 5"
+                    {/* Hotel pins layer */}
+                    {activeLayer.hotels && hotelPins.map((hp, i) => (
+                      <g key={i}>
+                        <circle cx={hp.vx} cy={hp.vy} r={5} fill="rgba(212,175,55,0.18)"
+                          stroke="rgba(212,175,55,0.50)" strokeWidth="1" />
+                        <text x={hp.vx} y={hp.vy + 3.5} textAnchor="middle" fontSize="6.5"
+                          fill="#F3C969" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 700 }}>H</text>
+                        <text x={hp.vx + 8} y={hp.vy + 3} fontSize="8.5"
+                          fill="rgba(191,199,213,0.60)" style={{ fontFamily: "'Inter', sans-serif" }}>
+                          {hp.name}
+                        </text>
+                      </g>
+                    ))}
+
+                    {/* Route glow */}
+                    <path d={ROUTE} fill="none" stroke="rgba(212,175,55,0.28)" strokeWidth="14"
+                      strokeLinecap="round" vectorEffect="non-scaling-stroke" filter="url(#jh-routeglow)" />
+
+                    {/* Animated route */}
+                    <motion.path d={ROUTE} fill="none" stroke="url(#jh-route)"
+                      strokeWidth="2.8" strokeLinecap="round" strokeDasharray="7 5"
                       vectorEffect="non-scaling-stroke"
                       initial={{ pathLength: 0, opacity: 0 }}
                       animate={{ pathLength: 1, opacity: 1 }}
-                      transition={{ delay: 0.65, duration: 2.2, ease: "easeInOut" }}
-                    />
+                      transition={{ delay: 0.60, duration: 2.4, ease: "easeInOut" }} />
 
-                    {/* Landmark pulse halos */}
-                    {landmarks.map((lm) => {
+                    {/* Landmark halos + pins */}
+                    {landmarks.map(lm => {
                       const isH = hoveredLandmark === lm.id;
                       return (
                         <g key={`halo-${lm.id}`}>
-                          {/* Outer pulse ring */}
                           <circle cx={lm.vx} cy={lm.vy} r="18" fill="none" stroke="#D4AF37" strokeWidth="1">
-                            <animate attributeName="r" values="12;24;12" dur="2.4s" repeatCount="indefinite" />
-                            <animate attributeName="opacity" values="0.6;0;0.6" dur="2.4s" repeatCount="indefinite" />
+                            <animate attributeName="r" values="12;24;12" dur="2.6s" repeatCount="indefinite" />
+                            <animate attributeName="opacity" values="0.6;0;0.6" dur="2.6s" repeatCount="indefinite" />
                           </circle>
-                          {/* Glow halo */}
-                          <circle
-                            cx={lm.vx}
-                            cy={lm.vy}
-                            r={isH ? 28 : 18}
-                            fill="url(#jno-pinglow)"
-                            opacity={isH ? 0.80 : 0.45}
-                            style={{ transition: "all 0.28s ease" }}
-                          />
-                          {/* Pin dot */}
+                          <circle cx={lm.vx} cy={lm.vy} r={isH ? 28 : 18}
+                            fill="url(#jh-pinglow)" opacity={isH ? 0.80 : 0.45}
+                            style={{ transition: "all 0.28s ease" }} />
                           <circle cx={lm.vx} cy={lm.vy} r={4.5} fill="#F3C969" />
                           <circle cx={lm.vx} cy={lm.vy} r={2.5} fill="#fffbe6" />
                         </g>
@@ -600,153 +528,39 @@ export function JourneyNavigationOverlay({ open, onClose }: Props) {
                     })}
                   </svg>
 
-                  {/* Landmark glass cards — positioned over map */}
+                  {/* Landmark glass cards */}
                   {landmarks.map((lm, i) => (
-                    <LandmarkCard
-                      key={lm.id}
-                      lm={lm}
-                      index={i}
+                    <LandmarkCard key={lm.id} lm={lm} index={i}
                       hovered={hoveredLandmark === lm.id}
                       onHover={() => setHoveredLandmark(lm.id)}
                       onLeave={() => setHoveredLandmark(null)}
-                      onGo={go}
-                    />
+                      onGo={go} />
                   ))}
                 </div>
               </motion.div>
 
-              {/* Bottom: trust badges + Quran quote */}
-              <div className="mt-5 flex flex-col gap-3 lg:flex-row">
-                <motion.div
-                  className="flex flex-1 items-center justify-between gap-3 rounded-[22px] px-6 py-4"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.72, duration: 0.55 }}
-                  style={{
-                    background: "rgba(17,24,39,0.55)",
-                    backdropFilter: "blur(28px)",
-                    border: "1px solid rgba(255,255,255,0.07)",
-                  }}
-                >
-                  {trustBadges.map(({ Icon, label }) => (
-                    <div key={label} className="flex flex-col items-center gap-1.5">
-                      <Icon className="h-4 w-4" style={{ color: "#D4AF37" }} />
-                      <span className="text-[11px] font-semibold text-white">{label}</span>
-                    </div>
-                  ))}
-                </motion.div>
+              {/* Journey progress bar */}
+              <JourneyProgressBar steps={journeySteps} />
 
-                <motion.div
-                  className="relative flex w-full items-center gap-4 overflow-hidden rounded-[22px] px-5 py-4 lg:w-[40%]"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.80, duration: 0.55 }}
-                  style={{
-                    background: "rgba(17,24,39,0.55)",
-                    backdropFilter: "blur(28px)",
-                    border: "1px solid rgba(212,175,55,0.28)",
-                  }}
-                >
-                  <div className="flex flex-col">
-                    <span
-                      className="text-[24px] leading-none"
-                      style={{ color: "rgba(212,175,55,0.5)", fontFamily: "'Playfair Display', serif" }}
-                    >
-                      "
-                    </span>
-                    <p
-                      className="text-[12.5px] leading-relaxed"
-                      style={{ color: "rgba(255,255,255,0.9)", fontFamily: "'Playfair Display', serif" }}
-                    >
-                      And proclaim to the people the Hajj; they will come to you on foot and on every lean camel.
-                    </p>
-                    <span
-                      className="mt-2 text-[10px] font-semibold uppercase"
-                      style={{ color: "rgba(212,175,55,0.85)", letterSpacing: "0.2em" }}
-                    >
-                      Quran 22:27
+              {/* Bottom trust strip */}
+              <motion.div className="flex items-center justify-between gap-3 rounded-[18px] px-5 py-3 mt-3"
+                initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.72, duration: 0.5 }}
+                style={{ background: "rgba(17,24,39,0.55)", backdropFilter: "blur(28px)",
+                  border: "1px solid rgba(255,255,255,0.07)" }}>
+                {trustBadges.map(({ Icon, label }) => (
+                  <div key={label} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
+                    <Icon style={{ width: 15, height: 15, color: "#D4AF37" }} />
+                    <span style={{ fontSize: 10, fontWeight: 600, color: "rgba(255,255,255,0.75)", whiteSpace: "nowrap" }}>
+                      {label}
                     </span>
                   </div>
-                  <div
-                    className="relative h-[82px] w-[82px] shrink-0 overflow-hidden rounded-[14px]"
-                    style={{ border: "1px solid rgba(212,175,55,0.32)" }}
-                  >
-                    <img src="/hero-makkah.png" alt="" className="h-full w-full object-cover" style={{ filter: "brightness(0.88)" }} />
-                  </div>
-                </motion.div>
-              </div>
+                ))}
+              </motion.div>
             </div>
 
-            {/* ══════════ RIGHT PANEL ══════════ */}
-            <motion.aside
-              className="hidden w-[21%] shrink-0 flex-col gap-5 lg:flex"
-              initial={{ opacity: 0, x: 22 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.22, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <SectionLabel>Quick Actions</SectionLabel>
-              <div className="flex flex-col gap-2.5">
-                {quickActions.map((item, i) => (
-                  <NavCard key={item.label} item={item} index={i} onGo={go} gold />
-                ))}
-              </div>
-
-              <SectionLabel>Your Pilgrimage</SectionLabel>
-
-              {/* Journey steps timeline */}
-              <div className="relative flex flex-col">
-                {/* Vertical connector */}
-                <div
-                  className="absolute left-[18px] top-6 z-0"
-                  style={{
-                    width: "1px",
-                    bottom: "28px",
-                    background: "linear-gradient(180deg, rgba(212,175,55,0.55) 0%, rgba(212,175,55,0.06) 100%)",
-                  }}
-                />
-                {journeySteps.map(({ n, label, sub, Icon }, i) => {
-                  const active = n <= 3;
-                  const highlight = n === 4;
-                  return (
-                    <motion.div
-                      key={label}
-                      className="relative z-10 flex items-start gap-3.5 py-2.5"
-                      initial={{ opacity: 0, x: 14 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.38 + i * 0.055, duration: 0.4, ease: "easeOut" }}
-                    >
-                      <div
-                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
-                        style={{
-                          background: highlight
-                            ? "rgba(212,175,55,0.22)"
-                            : active
-                              ? "rgba(212,175,55,0.12)"
-                              : "rgba(17,24,39,0.70)",
-                          border: highlight || active
-                            ? "1.5px solid rgba(212,175,55,0.55)"
-                            : "1px solid rgba(255,255,255,0.10)",
-                          color: highlight || active ? "#F3C969" : "rgba(191,199,213,0.45)",
-                        }}
-                      >
-                        <Icon className="h-3.5 w-3.5" />
-                      </div>
-                      <div className="flex flex-col pt-1">
-                        <span
-                          className="text-[12.5px] font-semibold"
-                          style={{ color: highlight || active ? "rgba(255,255,255,0.92)" : "rgba(191,199,213,0.48)" }}
-                        >
-                          {label}
-                        </span>
-                        <span className="text-[10.5px]" style={{ color: "rgba(191,199,213,0.36)" }}>
-                          {sub}
-                        </span>
-                      </div>
-                    </motion.div>
-                  );
-                })}
-              </div>
-            </motion.aside>
+            {/* ══ RIGHT PANEL ══ */}
+            <RightPanel quickActions={quickActions} onGo={go} />
           </div>
         </motion.div>
       )}
@@ -756,180 +570,431 @@ export function JourneyNavigationOverlay({ open, onClose }: Props) {
   return createPortal(overlay, document.body);
 }
 
-/* ─────────────────────────── sub-components ─────────────────────────── */
+/* ─── Left Panel ─────────────────────────────────────────────────── */
+
+function LeftPanel({ sections, onGo }: { sections: NavSection[]; onGo: (href: string) => void }) {
+  return (
+    <motion.aside
+      className="flex flex-col gap-0 overflow-y-auto"
+      style={{ width: "21%", minWidth: 220, maxWidth: 280, padding: "24px 16px 20px 16px",
+        borderRight: "1px solid rgba(255,255,255,0.05)", scrollbarWidth: "none" }}
+      initial={{ opacity: 0, x: -24 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ delay: 0.16, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
+
+      {/* Logo */}
+      <div style={{ marginBottom: 20 }}>
+        <img src="/logo.png" alt="UGO Umrah" style={{ height: 36, objectFit: "contain",
+          objectPosition: "left", filter: "brightness(1.08) drop-shadow(0 0 8px rgba(212,175,55,0.30))" }} />
+        <span style={{ display: "block", marginTop: 3, fontSize: 7, fontWeight: 300,
+          color: "rgba(212,175,55,0.60)", letterSpacing: "0.30em", textTransform: "uppercase" }}>
+          Beyond Journey, With Care
+        </span>
+      </div>
+
+      {sections.map((section, si) => (
+        <div key={section.label} style={{ marginBottom: 12 }}>
+          <span style={{ display: "block", padding: "2px 4px 6px",
+            fontSize: 9.5, fontWeight: 600, letterSpacing: "0.20em",
+            color: "rgba(191,199,213,0.40)", textTransform: "uppercase" }}>
+            {section.label}
+          </span>
+          <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
+            {section.items.map((item, i) => (
+              <LeftNavRow key={item.label} item={item} delay={0.20 + si * 0.04 + i * 0.03} onGo={onGo} />
+            ))}
+          </div>
+        </div>
+      ))}
+
+      {/* Quote card */}
+      <motion.div className="relative mt-auto overflow-hidden"
+        style={{ borderRadius: 18, border: "1px solid rgba(212,175,55,0.22)", flexShrink: 0 }}
+        initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.65, duration: 0.50 }}>
+        <img src="/hero-makkah.png" alt="Makkah"
+          style={{ width: "100%", height: 140, objectFit: "cover", filter: "brightness(0.48)" }} />
+        <div style={{ position: "absolute", inset: 0,
+          background: "linear-gradient(180deg, transparent 20%, rgba(8,19,31,0.95) 100%)" }} />
+        <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "12px 14px" }}>
+          <p style={{ fontFamily: "'Playfair Display', serif", fontSize: 12.5,
+            color: "rgba(255,255,255,0.92)", lineHeight: 1.45, margin: 0 }}>
+            Every step, a reward.<br />Every intention, accepted.
+          </p>
+          <span style={{ display: "block", marginTop: 6, fontSize: 9, fontWeight: 600,
+            color: "rgba(212,175,55,0.75)", letterSpacing: "0.20em", textTransform: "uppercase" }}>
+            Quran 2:186
+          </span>
+        </div>
+      </motion.div>
+    </motion.aside>
+  );
+}
+
+function LeftNavRow({ item, delay, onGo }: { item: NavEntry; delay: number; onGo: (href: string) => void }) {
+  const [hov, setHov] = useState(false);
+  const { label, Icon, href, active, gold } = item;
+  return (
+    <motion.button type="button" onClick={() => onGo(href)}
+      onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}
+      initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }}
+      transition={{ delay, duration: 0.36, ease: "easeOut" }}
+      style={{
+        display: "flex", alignItems: "center", gap: 10,
+        borderRadius: 12, padding: "8px 10px", textAlign: "left", cursor: "pointer",
+        background: active ? "rgba(212,175,55,0.10)" : hov ? "rgba(255,255,255,0.05)" : "transparent",
+        border: active ? "1px solid rgba(212,175,55,0.38)" : "1px solid transparent",
+        borderLeft: active ? "3px solid #D4AF37" : hov ? "3px solid rgba(212,175,55,0.25)" : "3px solid transparent",
+        transition: "all 0.18s ease",
+      }}>
+      <span style={{ width: 28, height: 28, borderRadius: 8, flexShrink: 0,
+        display: "flex", alignItems: "center", justifyContent: "center",
+        background: active || gold ? "rgba(212,175,55,0.14)" : hov ? "rgba(255,255,255,0.07)" : "rgba(255,255,255,0.04)",
+        color: active || gold ? "#F3C969" : hov ? "rgba(255,255,255,0.85)" : "rgba(191,199,213,0.55)",
+        transition: "all 0.18s ease" }}>
+        <Icon style={{ width: 13, height: 13 }} />
+      </span>
+      <span style={{ fontSize: 12.5, fontWeight: active ? 700 : 500,
+        color: active ? "#F3C969" : hov ? "#fff" : "rgba(191,199,213,0.78)",
+        transition: "color 0.18s ease" }}>
+        {label}
+      </span>
+      {(active || hov) && (
+        <ChevronRight style={{ width: 12, height: 12, marginLeft: "auto", color: "#D4AF37", opacity: 0.65 }} />
+      )}
+    </motion.button>
+  );
+}
+
+/* ─── Layer chip ─────────────────────────────────────────────────── */
+
+function LayerChip({ label, active, onToggle }: { label: string; active: boolean; onToggle: () => void }) {
+  return (
+    <button type="button" onClick={onToggle}
+      style={{
+        fontSize: 11, fontWeight: 500, borderRadius: 100, padding: "4px 11px", cursor: "pointer",
+        background: active ? "rgba(212,175,55,0.15)" : "rgba(255,255,255,0.05)",
+        border: `1px solid ${active ? "rgba(212,175,55,0.50)" : "rgba(255,255,255,0.10)"}`,
+        color: active ? "#F3C969" : "rgba(191,199,213,0.65)",
+        transition: "all 0.18s ease",
+      }}>
+      {label}
+    </button>
+  );
+}
+
+/* ─── Journey Progress Bar ────────────────────────────────────────── */
+
+function JourneyProgressBar({ steps }: { steps: typeof journeySteps }) {
+  return (
+    <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.60, duration: 0.50 }}
+      style={{ marginTop: 10, padding: "10px 16px",
+        background: "rgba(17,24,39,0.55)", backdropFilter: "blur(20px)",
+        border: "1px solid rgba(255,255,255,0.07)", borderRadius: 16,
+        display: "flex", alignItems: "center", gap: 0 }}>
+      {steps.map(({ label, done, n }, i) => {
+        const active = !done && (i === 0 || steps[i - 1]?.done);
+        const future = !done && !active;
+        return (
+          <div key={label} style={{ display: "flex", alignItems: "center", flex: 1, minWidth: 0 }}>
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 3, flex: 1, minWidth: 0 }}>
+              {/* Node */}
+              <div style={{ width: 22, height: 22, borderRadius: "50%", flexShrink: 0,
+                display: "flex", alignItems: "center", justifyContent: "center",
+                background: done ? "rgba(212,175,55,0.25)" : active ? "rgba(212,175,55,0.12)" : "rgba(255,255,255,0.05)",
+                border: done ? "1.5px solid rgba(212,175,55,0.70)" : active ? "1.5px solid rgba(212,175,55,0.40)" : "1px solid rgba(255,255,255,0.12)",
+                boxShadow: done ? "0 0 8px rgba(212,175,55,0.35)" : "none" }}>
+                {done ? (
+                  <svg width="9" height="9" viewBox="0 0 12 12">
+                    <path d="M2 6l3 3 5-5" stroke="#F3C969" strokeWidth="2" fill="none" strokeLinecap="round" />
+                  </svg>
+                ) : (
+                  <span style={{ fontSize: 9, fontWeight: 700,
+                    color: active ? "#F3C969" : "rgba(191,199,213,0.35)" }}>{n}</span>
+                )}
+              </div>
+              <span style={{ fontSize: 9, fontWeight: done || active ? 600 : 400, textAlign: "center", whiteSpace: "nowrap",
+                color: done ? "#F3C969" : active ? "rgba(255,255,255,0.80)" : "rgba(191,199,213,0.30)",
+                overflow: "hidden", textOverflow: "ellipsis", maxWidth: "100%", padding: "0 2px" }}>
+                {label}
+              </span>
+            </div>
+            {/* Connector line */}
+            {i < steps.length - 1 && (
+              <div style={{ height: 1, flex: 0.8, minWidth: 8, margin: "-14px 2px 0",
+                background: done ? "rgba(212,175,55,0.50)" : "rgba(255,255,255,0.08)" }} />
+            )}
+          </div>
+        );
+      })}
+    </motion.div>
+  );
+}
+
+/* ─── Right Panel ────────────────────────────────────────────────── */
+
+interface QuickAction { label: string; Icon: LucideIcon; href: string; primary?: boolean; }
+function RightPanel({ quickActions, onGo }: { quickActions: QuickAction[]; onGo: (href: string) => void }) {
+  const [inspIdx, setInspIdx]   = useState(0);
+  const [autoSpin, setAutoSpin] = useState(true);
+
+  useEffect(() => {
+    if (!autoSpin) return;
+    const t = setInterval(() => setInspIdx(i => (i + 1) % inspirational.length), 5000);
+    return () => clearInterval(t);
+  }, [autoSpin]);
+
+  const rotate = () => {
+    setAutoSpin(false);
+    setInspIdx(i => (i + 1) % inspirational.length);
+  };
+
+  return (
+    <motion.aside
+      style={{ width: "22%", minWidth: 220, maxWidth: 290, padding: "24px 16px 20px",
+        borderLeft: "1px solid rgba(255,255,255,0.05)", display: "flex", flexDirection: "column", gap: 14,
+        overflowY: "auto", scrollbarWidth: "none" }}
+      initial={{ opacity: 0, x: 24 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ delay: 0.20, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
+
+      {/* Quick Actions */}
+      <div>
+        <SectionLabel>Quick Actions</SectionLabel>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6, marginTop: 8 }}>
+          {quickActions.map((qa, i) => (
+            <motion.button key={qa.label} type="button" onClick={() => onGo(qa.href)}
+              initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.28 + i * 0.04, duration: 0.35 }}
+              whileHover={{ y: -2, scale: 1.02 }}
+              style={{
+                display: "flex", flexDirection: "column", alignItems: "center", gap: 5,
+                borderRadius: 14, padding: "10px 6px",
+                background: qa.primary ? "rgba(212,175,55,0.16)" : "rgba(17,24,39,0.55)",
+                border: `1px solid ${qa.primary ? "rgba(212,175,55,0.50)" : "rgba(255,255,255,0.07)"}`,
+                cursor: "pointer", transition: "all 0.18s ease",
+                boxShadow: qa.primary ? "0 0 18px rgba(212,175,55,0.20)" : "none",
+              }}>
+              <qa.Icon style={{ width: 16, height: 16, color: qa.primary ? "#F3C969" : "rgba(191,199,213,0.70)" }} />
+              <span style={{ fontSize: 10.5, fontWeight: qa.primary ? 700 : 500,
+                color: qa.primary ? "#F3C969" : "rgba(191,199,213,0.80)",
+                textAlign: "center", lineHeight: 1.2 }}>
+                {qa.label}
+              </span>
+            </motion.button>
+          ))}
+        </div>
+      </div>
+
+      {/* Journey Summary */}
+      <div>
+        <SectionLabel>Journey Summary</SectionLabel>
+        <div style={{ marginTop: 8, borderRadius: 16, border: "1px solid rgba(255,255,255,0.07)",
+          background: "rgba(17,24,39,0.55)", backdropFilter: "blur(20px)", overflow: "hidden" }}>
+          {[
+            { label: "Nationality", value: "🇬🇧 United Kingdom", status: undefined },
+            { label: "Travel Dates", value: "Oct 15 — Oct 30",   status: undefined },
+            { label: "Pilgrims",     value: "2 Adults",           status: undefined },
+            { label: "Budget",       value: "£8,500 total",       status: undefined },
+            { label: "Package",      value: "Premium Umrah",       status: undefined },
+            { label: "Status",       value: "Planning",            status: "planning" },
+          ].map(({ label, value, status }, i) => (
+            <div key={label} style={{ display: "flex", justifyContent: "space-between", alignItems: "center",
+              padding: "8px 12px", borderBottom: i < 5 ? "1px solid rgba(255,255,255,0.04)" : "none" }}>
+              <span style={{ fontSize: 10.5, color: "rgba(191,199,213,0.50)" }}>{label}</span>
+              {status === "planning" ? (
+                <span style={{ fontSize: 10, fontWeight: 700, borderRadius: 100,
+                  padding: "2px 10px", background: "rgba(212,175,55,0.15)",
+                  border: "1px solid rgba(212,175,55,0.40)", color: "#F3C969" }}>
+                  {value}
+                </span>
+              ) : (
+                <span style={{ fontSize: 11, fontWeight: 600, color: "rgba(255,255,255,0.85)" }}>{value}</span>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Inspirational Card */}
+      <div>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
+          <SectionLabel>Inspiration</SectionLabel>
+          <button type="button" onClick={rotate}
+            style={{ fontSize: 10, color: "rgba(212,175,55,0.70)", background: "none",
+              border: "1px solid rgba(212,175,55,0.28)", borderRadius: 100, padding: "3px 10px",
+              cursor: "pointer", transition: "all 0.18s ease" }}>
+            Rotate ↻
+          </button>
+        </div>
+        <div style={{ position: "relative", overflow: "hidden", borderRadius: 16,
+          border: "1px solid rgba(212,175,55,0.22)",
+          background: "rgba(17,24,39,0.65)", backdropFilter: "blur(20px)", minHeight: 120 }}>
+          <AnimatePresence mode="wait">
+            <motion.div key={inspIdx} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.45 }}
+              style={{ padding: "14px 14px 12px" }}>
+              <span style={{ display: "inline-block", marginBottom: 8, fontSize: 9, fontWeight: 700,
+                letterSpacing: "0.20em", textTransform: "uppercase",
+                color: "rgba(212,175,55,0.75)", borderRadius: 100,
+                padding: "2px 9px", background: "rgba(212,175,55,0.10)",
+                border: "1px solid rgba(212,175,55,0.22)" }}>
+                {inspirational[inspIdx].type}
+              </span>
+              <p style={{ fontFamily: "'Playfair Display', serif", fontSize: 12.5,
+                color: "rgba(255,255,255,0.90)", lineHeight: 1.55, margin: "0 0 8px" }}>
+                "{inspirational[inspIdx].text}"
+              </p>
+              <span style={{ fontSize: 10, fontWeight: 600, color: "rgba(212,175,55,0.65)",
+                letterSpacing: "0.15em", textTransform: "uppercase" }}>
+                {inspirational[inspIdx].ref}
+              </span>
+            </motion.div>
+          </AnimatePresence>
+          {/* dot indicators */}
+          <div style={{ display: "flex", gap: 5, justifyContent: "center", padding: "0 14px 10px" }}>
+            {inspirational.map((_, i) => (
+              <button key={i} type="button" onClick={() => { setAutoSpin(false); setInspIdx(i); }}
+                style={{ width: i === inspIdx ? 18 : 5, height: 5, borderRadius: 3, border: "none", cursor: "pointer",
+                  background: i === inspIdx ? "#D4AF37" : "rgba(255,255,255,0.18)",
+                  transition: "all 0.25s ease" }} />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Weather */}
+      <div>
+        <SectionLabel>Weather</SectionLabel>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6, marginTop: 8 }}>
+          {[
+            { city: "Makkah",  icon: Sun,  temp: 38, desc: "Sunny",   humidity: 24 },
+            { city: "Madinah", icon: Moon, temp: 34, desc: "Clear",   humidity: 20 },
+          ].map(({ city, icon: Icon, temp, desc, humidity }) => (
+            <div key={city} style={{ borderRadius: 14, padding: "10px 12px",
+              background: "rgba(17,24,39,0.55)", border: "1px solid rgba(255,255,255,0.07)" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
+                <Icon style={{ width: 14, height: 14, color: "#D4AF37" }} />
+                <span style={{ fontSize: 11, fontWeight: 700, color: "#fff" }}>{temp}°C</span>
+              </div>
+              <div style={{ fontSize: 10, color: "rgba(191,199,213,0.65)" }}>{city}</div>
+              <div style={{ fontSize: 9.5, color: "rgba(191,199,213,0.40)", marginTop: 2 }}>
+                {desc} · {humidity}% hum
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Currency */}
+      <div>
+        <SectionLabel>Currency</SectionLabel>
+        <div style={{ marginTop: 8, borderRadius: 14, padding: "10px 14px",
+          background: "rgba(17,24,39,0.55)", border: "1px solid rgba(255,255,255,0.07)" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
+            <span style={{ fontSize: 11, color: "rgba(191,199,213,0.60)" }}>1 GBP</span>
+            <span style={{ fontSize: 14, fontWeight: 700, color: "#F3C969" }}>= 4.74 SAR</span>
+          </div>
+          {[
+            { from: "USD", rate: "3.75" },
+            { from: "EUR", rate: "4.12" },
+            { from: "AED", rate: "1.02" },
+          ].map(({ from, rate }) => (
+            <div key={from} style={{ display: "flex", justifyContent: "space-between", padding: "4px 0",
+              borderTop: "1px solid rgba(255,255,255,0.04)" }}>
+              <span style={{ fontSize: 10.5, color: "rgba(191,199,213,0.45)" }}>1 {from}</span>
+              <span style={{ fontSize: 10.5, fontWeight: 600, color: "rgba(255,255,255,0.70)" }}>
+                {rate} SAR
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Download app CTA */}
+      <motion.button type="button" whileHover={{ scale: 1.02 }} onClick={() => onGo("/")}
+        style={{ width: "100%", borderRadius: 14, padding: "11px 16px", cursor: "pointer",
+          background: "linear-gradient(135deg,rgba(212,175,55,0.18),rgba(212,175,55,0.08))",
+          border: "1px solid rgba(212,175,55,0.38)",
+          display: "flex", alignItems: "center", gap: 10 }}>
+        <Smartphone style={{ width: 20, height: 20, color: "#F3C969", flexShrink: 0 }} />
+        <div style={{ textAlign: "left" }}>
+          <div style={{ fontSize: 12, fontWeight: 700, color: "#F3C969" }}>Download UGO App</div>
+          <div style={{ fontSize: 10, color: "rgba(191,199,213,0.55)" }}>Your journey, in your hands</div>
+        </div>
+      </motion.button>
+    </motion.aside>
+  );
+}
+
+/* ─── helpers ────────────────────────────────────────────────────── */
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <span
-      className="text-[10px] font-semibold uppercase"
-      style={{ color: "rgba(191,199,213,0.48)", letterSpacing: "0.22em" }}
-    >
+    <span style={{ display: "block", fontSize: 10, fontWeight: 600, letterSpacing: "0.22em",
+      color: "rgba(191,199,213,0.45)", textTransform: "uppercase" }}>
       {children}
     </span>
   );
 }
 
-function NavCard({
-  item,
-  index,
-  onGo,
-  gold = false,
-}: {
-  item: NavEntry;
-  index: number;
-  onGo: (href: string) => void;
-  gold?: boolean;
-}) {
-  const { label, desc, Icon, href, active } = item;
-  return (
-    <motion.button
-      type="button"
-      onClick={() => onGo(href)}
-      initial={{ opacity: 0, x: -16 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ delay: 0.24 + index * 0.04, duration: 0.4, ease: "easeOut" }}
-      whileHover={{ y: -2 }}
-      className="group flex items-center gap-3 rounded-[16px] px-4 py-3.5 text-left transition-all"
-      style={{
-        background: active
-          ? "rgba(212,175,55,0.10)"
-          : gold
-            ? "rgba(212,175,55,0.07)"
-            : "rgba(17,24,39,0.50)",
-        backdropFilter: "blur(20px)",
-        border: active
-          ? "1px solid rgba(212,175,55,0.42)"
-          : gold
-            ? "1px solid rgba(212,175,55,0.24)"
-            : "1px solid rgba(255,255,255,0.07)",
-        borderLeft: active ? "3px solid #D4AF37" : undefined,
-        boxShadow: active ? "0 0 22px rgba(212,175,55,0.16)" : "none",
-      }}
-    >
-      <span
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px] transition-all group-hover:scale-105"
-        style={{
-          background: active ? "rgba(212,175,55,0.16)" : gold ? "rgba(212,175,55,0.12)" : "rgba(255,255,255,0.06)",
-          color: "#F3C969",
-        }}
-      >
-        <Icon className="h-4 w-4" />
-      </span>
-      <span className="flex flex-col">
-        <span
-          className="text-[13px] font-semibold"
-          style={{ color: active ? "#F3C969" : "rgba(255,255,255,0.9)" }}
-        >
-          {label}
-        </span>
-        <span className="text-[11px]" style={{ color: "rgba(191,199,213,0.60)" }}>
-          {desc}
-        </span>
-      </span>
-      <ChevronRight
-        className="ml-auto h-4 w-4 shrink-0 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-60"
-        style={{ color: "#D4AF37" }}
-      />
-    </motion.button>
-  );
-}
-
 function LandmarkCard({
-  lm,
-  index,
-  hovered,
-  onHover,
-  onLeave,
-  onGo,
+  lm, index, hovered, onHover, onLeave, onGo,
 }: {
-  lm: Landmark;
-  index: number;
-  hovered: boolean;
-  onHover: () => void;
-  onLeave: () => void;
-  onGo: (href: string) => void;
+  lm: Landmark; index: number; hovered: boolean;
+  onHover: () => void; onLeave: () => void; onGo: (href: string) => void;
 }) {
   const { Icon } = lm;
-  const leftPct = `${(lm.vx / VBW) * 100}%`;
-  const topPct  = `${(lm.vy / VBH) * 100}%`;
+  const leftPct  = `${(lm.vx / VBW) * 100}%`;
+  const topPct   = `${(lm.vy / VBH) * 100}%`;
 
   return (
-    <motion.button
-      type="button"
-      onClick={() => onGo(lm.href)}
-      onHoverStart={onHover}
-      onHoverEnd={onLeave}
+    <motion.button type="button" onClick={() => onGo(lm.href)}
+      onHoverStart={onHover} onHoverEnd={onLeave}
       className="group absolute z-10 flex items-center gap-2.5 rounded-[14px] px-3 py-2.5 text-left"
       style={{
-        left: leftPct,
-        top: topPct,
-        transform: lm.cardAbove
-          ? "translate(10px, calc(-100% - 10px))"
-          : "translate(10px, 6px)",
-        minWidth: "156px",
-        background: hovered ? "rgba(212,175,55,0.16)" : "rgba(10,20,34,0.84)",
+        left: leftPct, top: topPct,
+        transform: lm.cardAbove ? "translate(10px, calc(-100% - 8px))" : "translate(10px, 6px)",
+        minWidth: 152,
+        background: hovered ? "rgba(212,175,55,0.16)" : "rgba(10,20,34,0.88)",
         backdropFilter: "blur(24px)",
-        border: hovered ? "1px solid rgba(212,175,55,0.60)" : "1px solid rgba(212,175,55,0.30)",
+        border: hovered ? "1px solid rgba(212,175,55,0.60)" : "1px solid rgba(212,175,55,0.28)",
         boxShadow: hovered
-          ? "0 0 32px rgba(212,175,55,0.24), 0 8px 32px rgba(0,0,0,0.45)"
+          ? "0 0 32px rgba(212,175,55,0.24), 0 8px 28px rgba(0,0,0,0.45)"
           : "0 4px 18px rgba(0,0,0,0.35)",
         transition: "background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease",
       }}
       initial={{ opacity: 0, scale: 0.88 }}
-      animate={{
-        opacity: 1,
-        scale: hovered ? 1.05 : 1,
-        y: hovered ? -3 : 0,
-      }}
+      animate={{ opacity: 1, scale: hovered ? 1.05 : 1, y: hovered ? -3 : 0 }}
       transition={{
-        opacity: { delay: 0.55 + index * 0.09, duration: 0.4 },
-        scale: { duration: 0.22, ease: "easeOut" },
-        y:     { duration: 0.22, ease: "easeOut" },
-      }}
-    >
-      {/* Connector dot (sits at pin position) */}
-      <div
-        className="absolute h-3.5 w-3.5 rounded-full"
-        style={{
-          left: "-5px",
-          top: "50%",
-          transform: "translateY(-50%)",
-          background: "rgba(10,20,34,0.95)",
-          border: "2px solid #D4AF37",
-          boxShadow: hovered ? "0 0 8px rgba(212,175,55,0.55)" : "none",
-          transition: "box-shadow 0.25s ease",
-        }}
-      >
-        <div
-          className="absolute inset-[3px] rounded-full"
-          style={{ background: "#F3C969" }}
-        />
+        opacity: { delay: 0.50 + index * 0.08, duration: 0.38 },
+        scale:   { duration: 0.22, ease: "easeOut" },
+        y:       { duration: 0.22, ease: "easeOut" },
+      }}>
+      {/* Pin dot */}
+      <div style={{ position: "absolute", left: -5, top: "50%", transform: "translateY(-50%)",
+        width: 13, height: 13, borderRadius: "50%",
+        background: "rgba(10,20,34,0.95)", border: "2px solid #D4AF37",
+        boxShadow: hovered ? "0 0 8px rgba(212,175,55,0.55)" : "none", transition: "box-shadow 0.25s ease" }}>
+        <div style={{ position: "absolute", inset: 3, borderRadius: "50%", background: "#F3C969" }} />
       </div>
 
-      {/* Icon badge */}
-      <span
-        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px]"
-        style={{
-          background: hovered ? "rgba(212,175,55,0.22)" : "rgba(212,175,55,0.13)",
-          color: "#F3C969",
-          transition: "background 0.25s ease",
-        }}
-      >
+      {/* Icon */}
+      <span style={{ width: 30, height: 30, borderRadius: 9, flexShrink: 0, display: "flex",
+        alignItems: "center", justifyContent: "center",
+        background: hovered ? "rgba(212,175,55,0.22)" : "rgba(212,175,55,0.13)", color: "#F3C969",
+        transition: "background 0.25s ease" }}>
         <Icon className="h-4 w-4" />
       </span>
 
-      {/* Text */}
-      <span className="flex flex-col">
-        <span className="text-[13px] font-semibold text-white">{lm.title}</span>
-        <span className="text-[10.5px]" style={{ color: "rgba(191,199,213,0.65)" }}>
-          {lm.sub}
-        </span>
+      <span style={{ display: "flex", flexDirection: "column" }}>
+        <span style={{ fontSize: 13, fontWeight: 600, color: "#fff" }}>{lm.title}</span>
+        <span style={{ fontSize: 10.5, color: "rgba(191,199,213,0.65)" }}>{lm.sub}</span>
       </span>
 
-      <ChevronRight
-        className="ml-auto h-3.5 w-3.5 shrink-0 opacity-0 transition-opacity group-hover:opacity-70"
-        style={{ color: "#D4AF37" }}
-      />
+      <ChevronRight style={{ marginLeft: "auto", width: 13, height: 13, flexShrink: 0,
+        color: "#D4AF37", opacity: hovered ? 0.70 : 0, transition: "opacity 0.2s ease" }} />
     </motion.button>
   );
 }

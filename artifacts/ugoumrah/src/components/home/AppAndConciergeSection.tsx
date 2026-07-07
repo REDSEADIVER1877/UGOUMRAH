@@ -249,9 +249,10 @@ function PhoneJourneyScreen() {
 
 /* ─── AI Concierge Card ───────────────────────────────────────────── */
 function ConciergeCard() {
+  type Msg = { role: "assistant" | "user"; text: string };
   const [draft, setDraft]       = useState("");
-  const [messages, setMessages] = useState([
-    { role: "assistant" as const, text: "Assalamu Alaikum,\nHow can I help you today?" },
+  const [messages, setMessages] = useState<Msg[]>([
+    { role: "assistant", text: "Assalamu Alaikum,\nHow can I help you today?" },
   ]);
   const [typing, setTyping]     = useState(false);
   const bottomRef               = useRef<HTMLDivElement>(null);
