@@ -156,6 +156,7 @@ export interface PilgrimInfoSnapshot {
     tempC: number;
     condition: string;
     windKph: number;
+    windDirection?: string;
   };
   prayerTimes: {
     name: string;

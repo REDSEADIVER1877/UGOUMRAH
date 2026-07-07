@@ -1,23 +1,25 @@
 import { HeroSection } from "@/components/home/HeroSection";
 import { SmartSearchBar } from "@/components/home/SmartSearchBar";
+import { QuickLinksSection } from "@/components/home/QuickLinksSection";
 
 import pilgrimInfoData from "@/data/pilgrim-info.json";
-import type { PilgrimInfoSnapshot } from "@/types/content";
+import quickLinksData from "@/data/quick-links.json";
+import type { PilgrimInfoSnapshot, QuickLinkItem } from "@/types/content";
 
 const pilgrimInfo = pilgrimInfoData as PilgrimInfoSnapshot;
+const quickLinks = quickLinksData as QuickLinkItem[];
 
 /**
- * Homepage — Phase 1 of the exact luxury reference build. Only the Header
- * (shared Navbar), Hero, and floating Smart Search bar are built so far,
- * per explicit instruction to build one section at a time and wait for
- * approval before continuing below the hero. Do not add further sections
- * here until asked. Header/Footer render from the shared PageLayout shell.
+ * Homepage — matches the reference screenshot exactly:
+ * Header (Navbar, shared) → Hero (100vh, eyebrow + headline + CTAs + info card)
+ * → Floating Search Bar (–48px overlap) → Quick Links row (8 items)
  */
 export default function Home() {
   return (
     <div className="bg-[var(--home-bg-primary)]">
       <HeroSection info={pilgrimInfo} />
       <SmartSearchBar />
+      <QuickLinksSection links={quickLinks} />
     </div>
   );
 }

@@ -2,7 +2,7 @@
   "location": "Makkah, Saudi Arabia",
   "hijriDate": "16 Rajab 1447",
   "gregorianDate": "Thursday, 6 July 2026",
-  "weather": { "tempC": 32, "condition": "Clear sky", "windKph": 12 },
+  "weather": { "tempC": 32, "condition": "Clear Sky", "windKph": 12, "windDirection": "NNE" },
   "prayerTimes": [
     { "name": "Fajr", "time": "4:42 AM" },
     { "name": "Dhuhr", "time": "12:21 PM" },
