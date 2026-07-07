@@ -24,7 +24,7 @@ export function ExploreSaudiArabiaSection({ cities }: Props) {
   return (
     <section
       style={{
-        background: "#fff",
+        background: "linear-gradient(180deg,#06101a 0%,#08131f 100%)",
         padding: "80px 0 72px",
       }}
     >
@@ -68,7 +68,7 @@ export function ExploreSaudiArabiaSection({ cities }: Props) {
             lineHeight: 1.05,
             margin: "0 0 18px",
           }}>
-            <span style={{ display: "block", color: "#111" }}>Sacred Places.</span>
+            <span style={{ display: "block", color: "#fff" }}>Sacred Places.</span>
             <span style={{ display: "block", color: "#C9A84C" }}>Timeless Journeys.</span>
           </h2>
 
@@ -76,7 +76,7 @@ export function ExploreSaudiArabiaSection({ cities }: Props) {
           <p style={{
             fontFamily: "'Inter',sans-serif",
             fontSize: 15,
-            color: "#6b7280",
+            color: "rgba(191,199,213,0.75)",
             lineHeight: 1.65,
             maxWidth: 480,
             margin: "0 auto",
