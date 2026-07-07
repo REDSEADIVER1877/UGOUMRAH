@@ -1,6 +1,7 @@
 import { HeroSection } from "@/components/home/HeroSection";
 import { QuickAccessNav } from "@/components/home/QuickAccessNav";
 import { ExploreSaudiArabiaSection } from "@/components/home/ExploreSaudiArabiaSection";
+import { AppAndConciergeSection } from "@/components/home/AppAndConciergeSection";
 import pilgrimInfoData from "@/data/pilgrim-info.json";
 import citiesData from "@/data/cities.json";
 import type { PilgrimInfoSnapshot, CityHighlightItem } from "@/types/content";
@@ -14,6 +15,7 @@ export default function Home() {
       <HeroSection info={pilgrimInfo} />
       <QuickAccessNav />
       <ExploreSaudiArabiaSection cities={cities} />
+      <AppAndConciergeSection />
     </div>
   );
 }
