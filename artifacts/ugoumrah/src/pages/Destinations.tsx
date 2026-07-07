@@ -354,14 +354,16 @@ export default function Destinations() {
           </div>
         </div>
 
-        {/* ── Right: city thumbnail panel ───────────────────────── */}
+        {/* ── Right: city thumbnail panel (scrollable, fixed-height thumbs) ── */}
         <div style={{
           width: PANEL_W, flexShrink: 0,
-          display: "flex", flexDirection: "column",
           background: "rgba(4,8,15,0.80)",
           backdropFilter: "blur(18px)",
           borderLeft: `1px solid ${BORDER}`,
-          overflow: "hidden",
+          overflowY: "auto",
+          overflowX: "hidden",
+          /* hide scrollbar visually but keep it functional */
+          scrollbarWidth: "none",
         }}>
           {CITIES.map((c, i) => {
             const isActive = c.id === activeId;
@@ -370,10 +372,14 @@ export default function Destinations() {
                 key={c.id}
                 onClick={() => setActiveId(c.id)}
                 style={{
-                  flex: 1, position: "relative", overflow: "hidden",
+                  width: "100%",
+                  height: 80,
+                  position: "relative", overflow: "hidden",
                   border: "none", padding: 0, cursor: "pointer",
+                  display: "block",
                   borderBottom: i < CITIES.length - 1 ? `1px solid ${BORDER}` : "none",
                   outline: "none",
+                  flexShrink: 0,
                 }}
               >
                 {/* Thumbnail image */}
@@ -384,7 +390,7 @@ export default function Destinations() {
                     position: "absolute", inset: 0,
                     width: "100%", height: "100%",
                     objectFit: "cover",
-                    filter: isActive ? "brightness(0.70)" : "brightness(0.40)",
+                    filter: isActive ? "brightness(0.70)" : "brightness(0.35)",
                     transform: isActive ? "scale(1.06)" : "scale(1)",
                     transition: "all 0.40s ease",
                   }}
@@ -393,7 +399,7 @@ export default function Destinations() {
                 {/* Overlay */}
                 <div style={{
                   position: "absolute", inset: 0,
-                  background: "linear-gradient(to top, rgba(4,8,15,0.88) 0%, transparent 55%)",
+                  background: "linear-gradient(to top, rgba(4,8,15,0.85) 0%, transparent 60%)",
                 }} />
 
                 {/* Active left border */}
@@ -411,27 +417,27 @@ export default function Destinations() {
                 {/* City name */}
                 <div style={{
                   position: "absolute", bottom: 0, left: 0, right: 0,
-                  padding: "6px 12px 8px",
+                  padding: "4px 10px 6px",
                 }}>
                   {isActive && (
                     <motion.p
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       style={{
-                        fontSize: 8, fontWeight: 700, letterSpacing: "0.18em",
+                        fontSize: 7.5, fontWeight: 700, letterSpacing: "0.16em",
                         color: GOLD, textTransform: "uppercase",
-                        margin: "0 0 2px",
+                        margin: "0 0 1px", lineHeight: 1,
                       }}
                     >
                       {c.subtitle}
                     </motion.p>
                   )}
                   <p style={{
-                    fontSize: isActive ? 13 : 12,
+                    fontSize: isActive ? 12.5 : 11.5,
                     fontWeight: 700,
                     fontFamily: "'Cormorant Garamond',Georgia,serif",
-                    color: isActive ? "#fff" : "rgba(255,255,255,0.65)",
-                    margin: 0,
+                    color: isActive ? "#fff" : "rgba(255,255,255,0.58)",
+                    margin: 0, lineHeight: 1,
                     transition: "all 0.25s ease",
                   }}>
                     {c.name}
