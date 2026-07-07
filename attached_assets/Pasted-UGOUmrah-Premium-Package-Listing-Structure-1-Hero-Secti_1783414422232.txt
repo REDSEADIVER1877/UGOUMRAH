@@ -1,0 +1,559 @@
+UGOUmrah Premium Package Listing (Structure)
+1. Hero Section
+
+Large cinematic hero
+
+Contains:
+
+Background video/photo
+Search
+Quick filters
+AI Recommendation
+Prayer Time
+Weather
+Currency
+
+Buttons
+
+All Packages
+AI Build My Journey
+Customize Package
+2. Smart Search
+
+Instead of normal filters
+
+Use:
+
+Destination
+Makkah
+Madinah
+Umrah+
+Combined
+Departure
+
+Country
+
+Airport
+
+City
+
+Travel Dates
+
+Flexible dates
+
+Ramadan
+
+School Holiday
+
+Eid
+
+Weekend
+
+Number of Pilgrims
+
+Adults
+
+Children
+
+Infants
+
+Senior Citizens
+
+Wheelchair
+
+Budget
+
+Slider
+
+Economy
+
+Comfort
+
+Premium
+
+Luxury
+
+VIP
+
+Hotel Category
+
+3★
+
+4★
+
+5★
+
+Palace
+
+Walking Distance
+
+0-100m
+
+100-300m
+
+300-500m
+
+500m+
+
+Meal Plan
+
+Room Only
+
+Breakfast
+
+Half Board
+
+Full Board
+
+Airlines
+
+Saudia
+
+Flynas
+
+Qatar
+
+Emirates
+
+Any
+
+Include
+
+Visa
+
+Flights
+
+Transfers
+
+Train
+
+Ziyarah
+
+Guide
+
+SIM
+
+Insurance
+
+Sort
+
+AI Recommended
+
+Most Popular
+
+Closest Haram
+
+Lowest Price
+
+Luxury
+
+Newest
+
+Highest Rated
+
+3. AI Recommendation
+
+Above the listings
+
+Example
+
+✨ AI Recommendation
+
+Based on your nationality,
+budget,
+family size,
+and travel dates,
+
+we found 6 packages
+perfect for you.
+4. Package Cards
+
+Not flat cards.
+
+Luxury horizontal cards.
+
+Left
+
+Large cinematic image
+
+Badges
+
+Best Seller
+
+Luxury
+
+Family
+
+VIP
+
+Ramadan
+
+Center
+
+Package Title
+
+Short description
+
+Duration
+
+Cities
+
+Hotels
+
+Walking distance
+
+Meals
+
+Flights
+
+Visa
+
+Transfers
+
+Train
+
+Guide
+
+Languages
+
+Cancellation
+
+Journey Timeline
+
+London
+
+↓
+
+Jeddah
+
+↓
+
+Makkah
+
+↓
+
+Madinah
+
+↓
+
+Return
+
+Highlights
+
+Kaaba View
+
+5★
+
+Private Transfer
+
+Business Train
+
+AI Guide
+
+Ratings
+
+Stars
+
+Reviews
+
+Nationality breakdown
+
+Right
+
+Price
+
+Original
+
+Discount
+
+Installments
+
+Availability
+
+Book
+
+Compare
+
+Save
+
+5. Hover
+
+Image zoom
+
+Glow
+
+Expand
+
+Preview itinerary
+
+6. Compare Packages
+
+Checkbox
+
+Maximum
+
+4
+
+Side-by-side comparison
+
+7. Map View
+
+Toggle
+
+List
+
+Map
+
+Mapbox
+
+Show
+
+Hotels
+
+Packages
+
+Walking routes
+
+8. Package Details
+
+Popup
+
+Without leaving page
+
+Contains
+
+Gallery
+
+Video
+
+Hotels
+
+Flights
+
+Map
+
+Day by day
+
+What's included
+
+Not included
+
+Terms
+
+Reviews
+
+9. Itinerary
+
+Timeline
+
+Day 1
+
+Arrival
+
+↓
+
+Day 2
+
+Umrah
+
+↓
+
+Day 3
+
+Ziyarah
+
+↓
+
+Day 4
+
+Madinah
+
+etc.
+
+10. Hotel Preview
+
+Each hotel
+
+Photo
+
+Walking minutes
+
+Map
+
+Amenities
+
+Prayer View
+
+11. Transportation
+
+Vehicle
+
+Airport
+
+Train
+
+Private
+
+Coach
+
+12. AI Assistant
+
+Floating
+
+Questions
+
+Best for elderly?
+Cheapest?
+Closest hotel?
+Which airline?
+Compare packages
+13. Reviews
+
+Photos
+
+Video
+
+Country
+
+Family
+
+Solo
+
+Group
+
+14. Related Packages
+
+Carousel
+
+AI Similar
+
+15. Sticky Booking Bar
+
+Always visible
+
+Price
+
+Book
+
+WhatsApp
+
+Compare
+
+Save
+
+16. Package Builder ⭐⭐⭐⭐⭐
+
+This is where UGOUmrah becomes unique.
+
+User can build package.
+
+Step
+
+1
+
+Flights
+
+↓
+
+2
+
+Hotels
+
+↓
+
+3
+
+Transfers
+
+↓
+
+4
+
+Train
+
+↓
+
+5
+
+Visa
+
+↓
+
+6
+
+Tours
+
+↓
+
+7
+
+Review
+
+↓
+
+8
+
+Book
+
+17. Live Price
+
+Price updates
+
+Without refresh
+
+18. Journey Progress
+
+Small timeline
+
+Planning
+
+↓
+
+Visa
+
+↓
+
+Flights
+
+↓
+
+Hotel
+
+↓
+
+Complete
+
+19. Accessibility
+
+Filter
+
+Wheelchair
+
+Medical
+
+Senior
+
+Children
+
+20. Save Journey
+
+Save
+
+Share
+
+Continue later
+
+Features Umrahme Doesn't Emphasize
+AI Journey Builder that recommends packages based on nationality, budget, family profile, and travel season.
+Interactive Mapbox showing hotel locations, Haram walking routes, transfer routes, and nearby services.
+Visual itinerary timeline instead of plain text.
+Compare up to four packages with differences highlighted automatically.
+Live personalization (weather, prayer times, hotel walking distance, airport transfer options).
+Package customization wizard instead of forcing users into fixed packages.
+My recommendation
+
+For UGOUmrah, don't think of this as a "package listing page."
+
+Think of it as a Luxury Journey Marketplace.
+
+Users shouldn't feel like they're shopping for products—they should feel like they're designing the pilgrimage that fits them best. That shift in mindset will make the experience much more memorable than a traditional travel booking page.
