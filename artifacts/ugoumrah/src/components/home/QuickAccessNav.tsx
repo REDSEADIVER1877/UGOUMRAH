@@ -1,234 +1,48 @@
-import { useState } from "react";
+import { Link } from "wouter";
+import "./QuickAccessNavigation.css";
 
-const GOLD     = "#D4AF37";
-const SURFACE  = "#111827";
-const IVORY    = "#F5EBD7";
+const svgMap: Record<string, string> = {
+  packages: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 7L9 15.2L24 23.4L39 15.2L24 7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 15.2V31.8L24 40L39 31.8V15.2" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M24 23.4V40" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M15.5 11.7L30.5 20M32.5 11.6L17.5 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+  hotels: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 40V12L24 7L38 12V40" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 40H41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19 40V31H29V40" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 16H18M23 16H25M30 16H32M16 23H18M23 23H25M30 23H32" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10 40H5V24H10M38 40H43V24H38" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
+  flights: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M40 15L26.5 26.5L31 41L25 43L17.8 31.5L8 38L5 35L14.5 25.2L3 18L5 12L19.5 16.5L31 3C34 0.5 42.5 12 40 15Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
+  transfers: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 31V21.5C9 19.6 10.6 18 12.5 18H35.5C37.4 18 39 19.6 39 21.5V31" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 18L15.2 11H32.8L35 18" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 31H41V37H7V31Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 37V41M35 37V41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="34" r="1.8" fill="currentColor"/><circle cx="33" cy="34" r="1.8" fill="currentColor"/></svg>`,
+  visa: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="13" y="6" width="22" height="36" rx="3" stroke="currentColor" stroke-width="2"/><path d="M18 13H30M18 34H30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="24" r="6" stroke="currentColor" stroke-width="2"/><path d="M18 24H30M24 18C26 20 27 22 27 24C27 26 26 28 24 30M24 18C22 20 21 22 21 24C21 26 22 28 24 30" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+  tours: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="14" r="7" stroke="currentColor" stroke-width="2"/><path d="M12 41C13.6 32.5 18.3 27.5 24 27.5C29.7 27.5 34.4 32.5 36 41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 34H31" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M24 27.5V34" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+  "ai-concierge": `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 6L38 14V30L24 42L10 30V14L24 6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="24" r="5" stroke="currentColor" stroke-width="2"/><path d="M24 11V15M24 33V37M11 24H15M33 24H37M15.5 15.5L18.3 18.3M29.7 29.7L32.5 32.5M32.5 15.5L29.7 18.3M18.3 29.7L15.5 32.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  "umrah-plus": `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 5L31 16H17L24 5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 16V34M32 16V34" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 34H36V41H12V34Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M24 19V30M18.5 24.5H29.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 22C6 24 6 30 9 32M39 22C42 24 42 30 39 32" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+};
 
-function IconPackages() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke={GOLD} strokeWidth="1.5"
-      strokeLinecap="round" strokeLinejoin="round" width={24} height={24}>
-      <path d="M4 11h16v9a1 1 0 01-1 1H5a1 1 0 01-1-1v-9z" />
-      <rect x="2" y="8" width="20" height="3" rx="1" />
-      <line x1="12" y1="8" x2="12" y2="21" />
-      <line x1="4"  y1="15.5" x2="20" y2="15.5" />
-      <path d="M12 8 C12 8 10.5 3.5 8 4.5 C6 5.5 7 8 12 8" />
-      <path d="M12 8 C12 8 13.5 3.5 16 4.5 C18 5.5 17 8 12 8" />
-    </svg>
-  );
-}
-
-function IconHotels() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke={GOLD} strokeWidth="1.5"
-      strokeLinecap="round" strokeLinejoin="round" width={24} height={24}>
-      <path d="M3 22V10l9-7 9 7v12" />
-      <rect x="10" y="16" width="4" height="6" rx="0.5" />
-      <rect x="5"  y="12" width="3" height="2.5" rx="0.5" />
-      <rect x="16" y="12" width="3" height="2.5" rx="0.5" />
-      <rect x="5"  y="16" width="3" height="2.5" rx="0.5" />
-      <rect x="16" y="16" width="3" height="2.5" rx="0.5" />
-      <path d="M12 2l.5 1.6H14l-1.3.95.5 1.6L12 5.2l-1.2.95.5-1.6L10 3.6h1.5z"
-        fill={GOLD} stroke="none" />
-    </svg>
-  );
-}
-
-function IconFlights() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke={GOLD} strokeWidth="1.5"
-      strokeLinecap="round" strokeLinejoin="round" width={24} height={24}>
-      <path d="M12 2c-1 0-2 1.5-2 5v1.5L4 12v2l6-1.5V15l-2.5 1.5V18L12 17l4.5 1v-1.5L14 15v-2.5L20 14v-2l-6-3.5V7c0-3.5-1-5-2-5z" />
-    </svg>
-  );
-}
-
-function IconTransfers() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke={GOLD} strokeWidth="1.5"
-      strokeLinecap="round" strokeLinejoin="round" width={24} height={24}>
-      <path d="M2 14h20v4a1 1 0 01-1 1H3a1 1 0 01-1-1v-4z" />
-      <path d="M4 14l2.5-5h11L20 14" />
-      <line x1="12" y1="9" x2="12" y2="14" />
-      <circle cx="6.5" cy="19" r="2" />
-      <circle cx="6.5" cy="19" r="0.75" fill={GOLD} stroke="none" />
-      <circle cx="17.5" cy="19" r="2" />
-      <circle cx="17.5" cy="19" r="0.75" fill={GOLD} stroke="none" />
-    </svg>
-  );
-}
-
-function IconVisa() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke={GOLD} strokeWidth="1.5"
-      strokeLinecap="round" strokeLinejoin="round" width={24} height={24}>
-      <rect x="2" y="5" width="20" height="14" rx="2" />
-      <circle cx="8" cy="12" r="3" />
-      <path d="M5.2 10.5a4 4 0 005.6 0" strokeWidth="1" />
-      <path d="M5.2 13.5a4 4 0 005.6 0" strokeWidth="1" />
-      <line x1="8" y1="9" x2="8" y2="15" strokeWidth="1" />
-      <line x1="13.5" y1="10"   x2="20"  y2="10"   strokeWidth="1.25" />
-      <line x1="13.5" y1="12.5" x2="20"  y2="12.5" strokeWidth="1.25" />
-      <line x1="13.5" y1="15"   x2="17"  y2="15"   strokeWidth="1.25" />
-    </svg>
-  );
-}
-
-function IconTours() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke={GOLD} strokeWidth="1.5"
-      strokeLinecap="round" strokeLinejoin="round" width={24} height={24}>
-      <path d="M3 6l6-2.5L15 6l6-2.5V18l-6 2.5L9 18l-6 2.5V6z" />
-      <line x1="9"  y1="3.5" x2="9"  y2="18"   strokeWidth="1" opacity="0.6" />
-      <line x1="15" y1="6"   x2="15" y2="20.5"  strokeWidth="1" opacity="0.6" />
-      <path d="M12 7a3.5 3.5 0 00-3.5 3.5c0 3.5 3.5 6.5 3.5 6.5s3.5-3 3.5-6.5A3.5 3.5 0 0012 7z" />
-      <circle cx="12" cy="10.5" r="1.2" fill={GOLD} stroke="none" />
-    </svg>
-  );
-}
-
-function IconAIConcierge() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke={GOLD} strokeWidth="1.5"
-      strokeLinecap="round" strokeLinejoin="round" width={24} height={24}>
-      <rect x="5" y="8" width="14" height="12" rx="4" />
-      <circle cx="9.5"  cy="13" r="1.5" />
-      <circle cx="9.5"  cy="13" r="0.5" fill={GOLD} stroke="none" />
-      <circle cx="14.5" cy="13" r="1.5" />
-      <circle cx="14.5" cy="13" r="0.5" fill={GOLD} stroke="none" />
-      <path d="M9.5 16.5q2.5 2 5 0" />
-      <line x1="12" y1="8" x2="12" y2="5" />
-      <circle cx="12" cy="4.2" r="1.2" />
-      <line x1="5"  y1="12.5" x2="3"  y2="12.5" />
-      <line x1="19" y1="12.5" x2="21" y2="12.5" />
-    </svg>
-  );
-}
-
-function IconUmrahPlus() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" width={24} height={24}>
-      <circle cx="10" cy="12" r="7.5" stroke={GOLD} strokeWidth="1.5" fill="none" />
-      <circle cx="13.5" cy="12" r="6.2" stroke="none" fill={SURFACE} />
-      <line x1="19" y1="7"  x2="19" y2="15" stroke={GOLD} strokeWidth="1.75" strokeLinecap="round" />
-      <line x1="15" y1="11" x2="23" y2="11" stroke={GOLD} strokeWidth="1.75" strokeLinecap="round" />
-      <path d="M13.5 5.5l.5 1.4H15.5l-1.2.9.45 1.4-1.25-.9-1.25.9.45-1.4-1.2-.9H13z"
-        fill={GOLD} />
-    </svg>
-  );
-}
-
-const TILES = [
-  { id: "packages",     Icon: IconPackages,    label: "Packages",     sub: "Best Deals"      },
-  { id: "hotels",       Icon: IconHotels,      label: "Hotels",       sub: "Near Haram"      },
-  { id: "flights",      Icon: IconFlights,     label: "Flights",      sub: "Best Prices"     },
-  { id: "transfers",    Icon: IconTransfers,   label: "Transfers",    sub: "Comfort & Safe"  },
-  { id: "visa",         Icon: IconVisa,        label: "Visa",         sub: "Fast & Easy"     },
-  { id: "tours",        Icon: IconTours,       label: "Tours",        sub: "Spiritual Tours" },
-  { id: "ai-concierge", Icon: IconAIConcierge, label: "AI Concierge", sub: "24/7 Support"    },
-  { id: "umrah-plus",   Icon: IconUmrahPlus,   label: "Umrah+",       sub: "Explore More"    },
+const items = [
+  { key: "packages",     title: "Packages",     subtitle: "Best Deals",      href: "/packages"     },
+  { key: "hotels",       title: "Hotels",        subtitle: "Near Haram",      href: "/hotels"       },
+  { key: "flights",      title: "Flights",       subtitle: "Best Prices",     href: "/flights"      },
+  { key: "transfers",    title: "Transfers",     subtitle: "Comfort & Safe",  href: "/transfers"    },
+  { key: "visa",         title: "Visa",          subtitle: "Fast & Easy",     href: "/visa"         },
+  { key: "tours",        title: "Tours",         subtitle: "Spiritual Tours", href: "/tours"        },
+  { key: "ai-concierge", title: "AI Concierge",  subtitle: "24/7 Support",    href: "/ai-concierge" },
+  { key: "umrah-plus",   title: "Umrah+",        subtitle: "Explore More",    href: "/umrah-plus"   },
 ];
-
-function Tile({ Icon, label, sub }: { Icon: () => React.ReactElement; label: string; sub: string }) {
-  const [hov, setHov]     = useState(false);
-  const [press, setPress] = useState(false);
-
-  return (
-    <button
-      onMouseEnter={() => setHov(true)}
-      onMouseLeave={() => { setHov(false); setPress(false); }}
-      onMouseDown={() => setPress(true)}
-      onMouseUp={() => setPress(false)}
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        gap: 10,
-        padding: "18px 8px",
-        borderRadius: 16,
-        border: `1px solid ${hov ? "rgba(212,175,55,0.35)" : "transparent"}`,
-        background: hov ? "rgba(212,175,55,0.06)" : "transparent",
-        cursor: "pointer",
-        flex: "1 1 0",
-        transition: "all 0.2s ease",
-        transform: press ? "scale(0.97)" : "scale(1)",
-        position: "relative",
-      }}
-    >
-      {press && (
-        <div style={{
-          position: "absolute", top: 8, right: 8,
-          width: 8, height: 8, borderRadius: "50%",
-          background: GOLD,
-          boxShadow: "0 0 6px rgba(212,175,55,0.6)",
-        }} />
-      )}
-
-      <div style={{
-        width: 56, height: 56,
-        borderRadius: 16,
-        background: hov ? "rgba(212,175,55,0.14)" : "rgba(255,255,255,0.05)",
-        border: `1px solid ${hov ? "rgba(212,175,55,0.4)" : "rgba(212,175,55,0.18)"}`,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        transition: "all 0.2s ease",
-        boxShadow: hov ? "0 0 16px rgba(212,175,55,0.12)" : "none",
-      }}>
-        <Icon />
-      </div>
-
-      <span style={{
-        fontFamily: "'Inter', sans-serif",
-        fontSize: 13,
-        fontWeight: 600,
-        color: hov ? IVORY : "rgba(245,235,215,0.9)",
-        lineHeight: 1.2,
-        textAlign: "center",
-        transition: "color 0.2s",
-      }}>
-        {label}
-      </span>
-
-      <span style={{
-        fontFamily: "'Inter', sans-serif",
-        fontSize: 11,
-        fontWeight: 400,
-        color: hov ? "rgba(212,175,55,0.9)" : "rgba(212,175,55,0.6)",
-        lineHeight: 1.2,
-        textAlign: "center",
-        transition: "color 0.2s",
-      }}>
-        {sub}
-      </span>
-    </button>
-  );
-}
 
 export function QuickAccessNav() {
   return (
-    <section
-      style={{
-        background: SURFACE,
-        borderTop: "1px solid rgba(255,255,255,0.06)",
-        borderBottom: "1px solid rgba(255,255,255,0.06)",
-        padding: "8px 48px",
-      }}
-    >
-      <div
-        style={{
-          maxWidth: 1340,
-          margin: "0 auto",
-          display: "flex",
-          alignItems: "stretch",
-          gap: 4,
-        }}
-      >
-        {TILES.map(({ id, Icon, label, sub }) => (
-          <Tile key={id} Icon={Icon} label={label} sub={sub} />
+    <div style={{ padding: "24px 24px 0", background: "#08131F" }}>
+      <nav className="ugo-quick-access" aria-label="Quick access navigation">
+        {items.map((item) => (
+          <Link
+            key={item.key}
+            href={item.href}
+            className="ugo-quick-item"
+          >
+            <span
+              className="ugo-icon-ring"
+              dangerouslySetInnerHTML={{ __html: svgMap[item.key] }}
+            />
+            <span className="ugo-quick-title">{item.title}</span>
+            <span className="ugo-quick-subtitle">{item.subtitle}</span>
+          </Link>
         ))}
-      </div>
-    </section>
+      </nav>
+    </div>
   );
 }
 
