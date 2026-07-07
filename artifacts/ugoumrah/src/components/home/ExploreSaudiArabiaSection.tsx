@@ -103,7 +103,7 @@ export function ExploreSaudiArabiaSection({ cities }: Props) {
             style={{ display: "flex", alignItems: "center", gap: 10 }}
           >
             <Link
-              href="/umrah-plus"
+              href="/destinations"
               style={{
                 display: "flex",
                 alignItems: "center",

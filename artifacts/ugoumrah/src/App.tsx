@@ -17,6 +17,7 @@ import Transfers from "@/pages/Transfers";
 import Visa from "@/pages/Visa";
 import Tours from "@/pages/Tours";
 import UmrahPlus from "@/pages/UmrahPlus";
+import Destinations from "@/pages/Destinations";
 import Makkah from "@/pages/Makkah";
 import Madinah from "@/pages/Madinah";
 import AIConcierge from "@/pages/AIConcierge";
@@ -57,6 +58,7 @@ function Router() {
           <Route path="/transfers" component={Transfers} />
           <Route path="/visa" component={Visa} />
           <Route path="/tours" component={Tours} />
+          <Route path="/destinations" component={Destinations} />
           <Route path="/umrah-plus" component={UmrahPlus} />
           <Route path="/makkah" component={Makkah} />
           <Route path="/madinah" component={Madinah} />

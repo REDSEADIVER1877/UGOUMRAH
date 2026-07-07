@@ -5,7 +5,7 @@
     "title": "Makkah",
     "subtitle": "The Holy City",
     "image": "https://images.pexels.com/photos/11895059/pexels-photo-11895059.jpeg?cs=tinysrgb&w=1600",
-    "href": "/makkah"
+    "href": "/destinations"
   },
   {
     "id": "madinah",
@@ -13,7 +13,7 @@
     "title": "Madinah",
     "subtitle": "The City of Peace",
     "image": "https://images.pexels.com/photos/31297474/pexels-photo-31297474/free-photo-of-madinah.jpeg?auto=compress&cs=tinysrgb&w=1600",
-    "href": "/madinah"
+    "href": "/destinations"
   },
   {
     "id": "alula",
@@ -21,7 +21,7 @@
     "title": "AlUla",
     "subtitle": "Timeless Heritage",
     "image": "https://images.unsplash.com/photo-1704645622368-6a56a5c98c30?fm=jpg&q=80&w=1600&auto=format&fit=crop",
-    "href": "/umrah-plus"
+    "href": "/destinations"
   },
   {
     "id": "red-sea",
@@ -29,7 +29,7 @@
     "title": "Red Sea",
     "subtitle": "Natural Paradise",
     "image": "https://images.unsplash.com/photo-1546456073-6712f79251bb?fm=jpg&q=80&w=1600&auto=format&fit=crop",
-    "href": "/umrah-plus"
+    "href": "/destinations"
   },
   {
     "id": "riyadh",
@@ -37,7 +37,7 @@
     "title": "Riyadh",
     "subtitle": "The Capital",
     "image": "https://images.unsplash.com/photo-1653395356764-1b03e2557f52?fm=jpg&q=80&w=1600&auto=format&fit=crop",
-    "href": "/umrah-plus"
+    "href": "/destinations"
   },
   {
     "id": "jeddah",
@@ -45,6 +45,6 @@
     "title": "Jeddah",
     "subtitle": "The Gateway",
     "image": "https://images.unsplash.com/photo-1596895111956-bf1cf0599ce5?fm=jpg&q=80&w=1600&auto=format&fit=crop",
-    "href": "/umrah-plus"
+    "href": "/destinations"
   }
 ]
