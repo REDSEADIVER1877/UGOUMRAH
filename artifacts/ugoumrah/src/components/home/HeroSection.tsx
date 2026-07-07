@@ -249,8 +249,8 @@ export function HeroSection({ info }: HeroSectionProps) {
         </motion.div>
       </motion.div>
 
-      {/* ── Floating search bar — 30% overlaps into next section ── */}
-      <div className="absolute bottom-0 left-0 right-0 z-30 translate-y-[30%] px-6 sm:px-10">
+      {/* ── Floating search bar — sits flush at the bottom edge of the hero ── */}
+      <div className="absolute bottom-0 left-0 right-0 z-30 px-6 sm:px-10">
         <SmartSearchBar />
       </div>
     </section>

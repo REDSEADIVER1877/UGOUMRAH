@@ -13,8 +13,7 @@ export default function Home() {
       {/* Hero — search bar floats out of its bottom edge */}
       <HeroSection info={pilgrimInfo} />
 
-      {/* Search bar hangs 30% below hero edge (~26px). Push content down by that + gap. */}
-      <div className="pt-[64px]">
+      <div className="pt-[8px]">
         <QuickLinksSection links={quickLinks} />
       </div>
     </div>
