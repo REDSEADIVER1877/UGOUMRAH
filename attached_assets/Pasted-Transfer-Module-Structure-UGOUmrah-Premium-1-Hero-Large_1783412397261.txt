@@ -1,0 +1,190 @@
+Transfer Module Structure (UGOUmrah Premium)
+1. Hero
+Large cinematic transfer background (luxury GMC / Mercedes / airport arrival)
+Title: Airport & Intercity Transfers
+Subtitle
+"Book Your Transfer" CTA
+Live pricing badge
+24/7 availability badge
+2. Smart Booking Widget
+
+Instead of a simple form, include:
+
+Pickup type
+Airport
+Hotel
+Train Station
+Landmark
+Custom Location
+Pickup Location
+Drop-off Location
+Date
+Time
+Number of passengers
+Number of suitcases
+Child seats
+Wheelchair assistance
+Flight number (auto-track arrival)
+Meet & Greet
+Language preference
+Vehicle class
+One-way / Return
+Promo code
+3. Interactive Map (Mapbox)
+
+This is where UGOUmrah should stand out.
+
+Features:
+
+Pickup pin
+Drop-off pin
+Animated driving route
+Distance
+Estimated duration
+Live traffic
+Toll information
+Airport terminals
+Haram gates
+Hotel entrances
+Walking route after drop-off
+4. Vehicle Categories
+
+Instead of plain cards:
+
+Sedan
+SUV
+GMC Yukon
+Mercedes V-Class
+Hiace
+Coaster
+Luxury Coach
+VIP Limousine
+
+Each card should include:
+
+Large vehicle photo
+Passenger capacity
+Luggage capacity
+Wi-Fi
+Water
+Air-conditioning
+Price
+"Select Vehicle"
+5. Service Comparison
+
+Include badges such as:
+
+Airport Meet & Greet
+Flight Tracking
+Free Waiting Time
+Multilingual Driver
+Licensed Vehicles
+GPS Tracking
+24/7 Support
+6. Journey Timeline
+
+Example:
+
+Flight Lands
+↓
+
+Driver Assigned
+↓
+
+Meet & Greet
+
+↓
+
+Luggage Assistance
+
+↓
+
+Transfer
+
+↓
+
+Hotel Arrival
+
+↓
+
+Journey Complete
+7. Driver Card
+
+After booking:
+
+Driver photo
+Name
+Rating
+Vehicle
+Plate number
+Live location
+WhatsApp
+Call
+ETA
+8. Hotel Drop-off Preview
+
+When selecting a hotel:
+
+Main entrance photo
+Walking distance to Haram
+Nearby gate
+Reception location
+Accessibility information
+9. Add-ons
+
+Allow users to add:
+
+SIM card
+eSIM
+Zamzam water
+Wheelchair
+Porter service
+Fast Track
+Child seat
+Private guide
+Ziyarah tour
+VIP lounge
+10. AI Concierge
+
+Instead of static FAQs:
+
+"Which vehicle is best for 5 adults?"
+"My flight is delayed."
+"Can I stop in Madinah?"
+"Can I add Ziyarah?"
+"What's the fastest route to the Haram?"
+11. Journey Summary
+
+Display:
+
+Total distance
+Estimated time
+Vehicle
+Driver language
+Pickup time
+Flight status
+Total price
+Included services
+12. Trust Section
+
+Include:
+
+Licensed by Saudi authorities
+Professional drivers
+Flight monitoring
+Secure payments
+24/7 support
+Free cancellation (where applicable)
+Features I would add that Umrahme doesn't emphasize
+⭐ Real-time Mapbox journey visualization
+⭐ Live flight tracking integrated into pickup timing
+⭐ Walking route from hotel entrance to the nearest Haram gate
+⭐ Vehicle interior 360° preview
+⭐ AI vehicle recommendation based on luggage, family size, and accessibility
+⭐ Multi-stop itinerary builder (Airport → Madinah → Makkah)
+⭐ Live driver tracking
+⭐ Shared vs. private transfer comparison
+⭐ Accessibility mode for elderly and wheelchair users
+⭐ Premium arrival experience with meet-and-greet visualization
+
+If your goal is for UGOUmrah to become the Apple of Umrah travel, this transfer module shouldn't feel like "booking a car." It should feel like planning the entire arrival experience, with the map, vehicle, driver, hotel, and pilgrimage journey all connected into one seamless flow.
