@@ -22,58 +22,76 @@ const PICKUP_TYPES = [
 
 const vehicles = [
   {
-    id: "sedan",
-    name: "Business Sedan",
-    model: "Mercedes E-Class / BMW 5",
-    image: "https://images.unsplash.com/photo-1550355291-bbee04a92027?fm=jpg&q=80&w=600&auto=format&fit=crop",
-    pax: 3, bags: 3, price: 85, currency: "GBP",
-    features: ["Wi-Fi", "Water", "A/C", "USB Charging"],
+    id: "sprinter-vip",
+    tabLabel: "Mercedes Sprinter VIP",
+    name: "MERCEDES SPRINTER VIP",
+    tagline: "Seamless Travel, Every Mile",
+    desc: "From the moment you land to every sacred destination — we handle all movement so you focus on your journey.",
+    badge: "VIP",
+    pax: 9, bags: 9,
+    price: 1500, currency: "SAR", unit: "/day",
+    features: ["High Ceiling", "Reclining Seats", "Storage Compartments", "VIP Interior"],
+    image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?fm=jpg&q=80&w=1920&auto=format&fit=crop",
+  },
+  {
+    id: "sprinter",
+    tabLabel: "Mercedes Sprinter",
+    name: "MERCEDES SPRINTER",
+    tagline: "Reliable Comfort, Every Journey",
+    desc: "Spacious and well-equipped, the Sprinter keeps your group together in air-conditioned comfort across every route.",
     badge: null,
-  },
-  {
-    id: "suv",
-    name: "Premium SUV",
-    model: "GMC Yukon / Chevrolet Suburban",
-    image: "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?fm=jpg&q=80&w=600&auto=format&fit=crop",
-    pax: 6, bags: 6, price: 120, currency: "GBP",
-    features: ["Wi-Fi", "Water", "A/C", "USB Charging"],
-    badge: "Most Popular",
-  },
-  {
-    id: "vclass",
-    name: "Mercedes V-Class",
-    model: "Mercedes-Benz V-Class",
-    image: "https://images.unsplash.com/photo-1566933293069-b55c7f326dd4?fm=jpg&q=80&w=600&auto=format&fit=crop",
-    pax: 7, bags: 7, price: 160, currency: "GBP",
-    features: ["Wi-Fi", "Water", "A/C", "Leather"],
-    badge: "Premium",
+    pax: 14, bags: 12,
+    price: 1200, currency: "SAR", unit: "/day",
+    features: ["Climate Control", "USB Charging", "Storage Racks", "Tinted Glass"],
+    image: "https://images.unsplash.com/photo-1570125909517-53cb21c89ff2?fm=jpg&q=80&w=1920&auto=format&fit=crop",
   },
   {
     id: "hiace",
-    name: "Toyota Hiace",
-    model: "Toyota Hiace 12-Seater",
-    image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?fm=jpg&q=80&w=600&auto=format&fit=crop",
-    pax: 12, bags: 12, price: 195, currency: "GBP",
-    features: ["A/C", "Water", "USB Charging"],
+    tabLabel: "Toyota Hiace",
+    name: "TOYOTA HIACE",
+    tagline: "Trusted by Pilgrims for Decades",
+    desc: "The iconic Hiace — dependable, roomy, and built for the roads between Jeddah, Makkah and Madinah.",
     badge: "Group",
+    pax: 12, bags: 12,
+    price: 950, currency: "SAR", unit: "/day",
+    features: ["Full A/C", "Water Cooler", "USB Ports", "Roof Rack"],
+    image: "https://images.unsplash.com/photo-1464219789935-c2d9d9aba644?fm=jpg&q=80&w=1920&auto=format&fit=crop",
   },
   {
     id: "coaster",
-    name: "Toyota Coaster",
-    model: "Toyota Coaster 22-Seater",
-    image: "https://images.unsplash.com/photo-1570125909232-eb263c188f7e?fm=jpg&q=80&w=600&auto=format&fit=crop",
-    pax: 22, bags: 20, price: 280, currency: "GBP",
-    features: ["A/C", "Water", "Reclining Seats"],
+    tabLabel: "Coaster Bus",
+    name: "COASTER BUS",
+    tagline: "Your Group, One Journey",
+    desc: "The 22-seater Coaster combines coach comfort with agility, ideal for larger pilgrim groups moving between holy sites.",
     badge: null,
+    pax: 22, bags: 20,
+    price: 1800, currency: "SAR", unit: "/day",
+    features: ["Reclining Seats", "Overhead Storage", "PA System", "A/C"],
+    image: "https://images.unsplash.com/photo-1570125909232-eb263c188f7e?fm=jpg&q=80&w=1920&auto=format&fit=crop",
   },
   {
-    id: "limo",
-    name: "VIP Limousine",
-    model: "Mercedes-Maybach / Rolls-Royce",
-    image: "https://images.unsplash.com/photo-1558981852-426c349a7c8e?fm=jpg&q=80&w=600&auto=format&fit=crop",
-    pax: 3, bags: 3, price: 320, currency: "GBP",
-    features: ["Wi-Fi", "Champagne", "Leather", "Privacy Glass"],
-    badge: "VIP",
+    id: "yukon",
+    tabLabel: "GMC Yukon XL",
+    name: "GMC YUKON XL",
+    tagline: "Power Meets Premium Comfort",
+    desc: "The Yukon XL's commanding presence and cavernous interior make it the first choice for executive-level pilgrim transfers.",
+    badge: "Executive",
+    pax: 7, bags: 7,
+    price: 1350, currency: "SAR", unit: "/day",
+    features: ["Captain Chairs", "Rear A/C", "Wi-Fi Hotspot", "Privacy Glass"],
+    image: "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?fm=jpg&q=80&w=1920&auto=format&fit=crop",
+  },
+  {
+    id: "landcruiser",
+    tabLabel: "Toyota Land Cruiser",
+    name: "TOYOTA LAND CRUISER",
+    tagline: "The Icon of the Holy Roads",
+    desc: "Legendary reliability and luxury, the Land Cruiser has carried pilgrims across the Kingdom for generations.",
+    badge: "Premium",
+    pax: 7, bags: 6,
+    price: 1100, currency: "SAR", unit: "/day",
+    features: ["Leather Interior", "4WD", "Panoramic Roof", "Cooler Box"],
+    image: "https://images.unsplash.com/photo-1562534033-8e7af25ccf9f?fm=jpg&q=80&w=1920&auto=format&fit=crop",
   },
 ];
 
@@ -374,94 +392,184 @@ function RouteMap() {
   );
 }
 
-/* ─── Vehicle Fleet ──────────────────────────────────────────────── */
+/* ─── Vehicle Showcase (full-screen) ────────────────────────────── */
 
-function VehicleCard({ v, selected, onSelect }: {
-  v: typeof vehicles[0]; selected: boolean; onSelect: () => void;
-}) {
+function VehicleShowcase() {
+  const [idx, setIdx] = useState(0);
+  const v = vehicles[idx];
+
+  const prev = () => setIdx(i => (i - 1 + vehicles.length) % vehicles.length);
+  const next = () => setIdx(i => (i + 1) % vehicles.length);
+
   return (
-    <motion.button type="button" onClick={onSelect}
-      whileHover={{ y: -4 }}
-      style={{
-        textAlign: "left", borderRadius: 22, overflow: "hidden", cursor: "pointer",
-        border: selected ? `2px solid ${G}` : "1px solid rgba(255,255,255,0.08)",
-        background: selected ? "rgba(212,175,55,0.06)" : "rgba(17,24,39,0.65)",
-        boxShadow: selected ? `0 0 32px rgba(212,175,55,0.22)` : "0 4px 20px rgba(0,0,0,0.30)",
-        transition: "border-color 0.22s ease, box-shadow 0.22s ease",
-        width: "100%",
-      }}>
-      {/* Image */}
-      <div style={{ position: "relative", height: 160, overflow: "hidden" }}>
-        <img src={v.image} alt={v.name}
-          style={{ width: "100%", height: "100%", objectFit: "cover",
-            filter: "brightness(0.78) saturate(0.9)",
-            transition: "transform 0.40s ease" }} />
-        <div style={{ position: "absolute", inset: 0,
-          background: "linear-gradient(180deg, transparent 45%, rgba(8,19,31,0.90) 100%)" }} />
-        {v.badge && (
-          <div style={{ position: "absolute", top: 12, right: 12,
-            padding: "3px 10px", borderRadius: 100, fontSize: 9.5, fontWeight: 700,
-            background: v.badge === "VIP" ? "rgba(212,175,55,0.90)" : "rgba(212,175,55,0.20)",
-            border: "1px solid rgba(212,175,55,0.60)",
-            color: v.badge === "VIP" ? "#08131F" : GL }}>
-            {v.badge}
-          </div>
-        )}
-        {selected && (
-          <div style={{ position: "absolute", top: 12, left: 12, width: 24, height: 24,
-            borderRadius: "50%", background: G, display: "flex", alignItems: "center",
-            justifyContent: "center" }}>
-            <Check style={{ width: 13, height: 13, color: "#08131F" }} />
-          </div>
-        )}
-      </div>
+    <div style={{ position: "relative", width: "100%", height: "100vh", minHeight: 600, overflow: "hidden" }}>
 
-      {/* Info */}
-      <div style={{ padding: "14px 16px" }}>
-        <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 4 }}>
-          <div>
-            <div style={{ fontSize: 14.5, fontWeight: 700, color: "#fff" }}>{v.name}</div>
-            <div style={{ fontSize: 10.5, color: "rgba(191,199,213,0.55)", marginTop: 1 }}>{v.model}</div>
-          </div>
-          <div style={{ textAlign: "right" }}>
-            <div style={{ fontSize: 17, fontWeight: 800, color: GL }}>£{v.price}</div>
-            <div style={{ fontSize: 9, color: "rgba(191,199,213,0.40)" }}>from</div>
-          </div>
-        </div>
+      {/* ── Background image with crossfade ── */}
+      <AnimatePresence mode="sync">
+        <motion.div key={v.id}
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+          transition={{ duration: 0.65, ease: "easeInOut" }}
+          style={{ position: "absolute", inset: 0 }}>
+          <img src={v.image} alt={v.name}
+            style={{ width: "100%", height: "100%", objectFit: "cover",
+              filter: "brightness(0.45) saturate(0.80)" }} />
+        </motion.div>
+      </AnimatePresence>
 
-        {/* Pax / bags */}
-        <div style={{ display: "flex", gap: 14, margin: "10px 0 10px" }}>
-          <span style={{ fontSize: 11, color: "rgba(191,199,213,0.65)", display: "flex", alignItems: "center", gap: 4 }}>
-            <Users style={{ width: 12, height: 12 }} /> {v.pax} pax
-          </span>
-          <span style={{ fontSize: 11, color: "rgba(191,199,213,0.65)", display: "flex", alignItems: "center", gap: 4 }}>
-            <Briefcase style={{ width: 12, height: 12 }} /> {v.bags} bags
-          </span>
-        </div>
+      {/* Dark gradient overlay — heavy bottom-left for readability */}
+      <div style={{ position: "absolute", inset: 0, pointerEvents: "none",
+        background: "linear-gradient(120deg, rgba(7,13,24,0.88) 0%, rgba(7,13,24,0.55) 50%, rgba(7,13,24,0.10) 100%)" }} />
+      <div style={{ position: "absolute", inset: 0, pointerEvents: "none",
+        background: "linear-gradient(0deg, rgba(7,13,24,0.92) 0%, transparent 48%)" }} />
 
-        {/* Feature icons */}
-        <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-          {v.features.map(f => (
-            <span key={f} style={{ fontSize: 10, padding: "2px 8px", borderRadius: 100,
-              background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.09)",
-              color: "rgba(191,199,213,0.60)" }}>
-              {f}
-            </span>
+      {/* ── Tab navigation bar ── */}
+      <div style={{ position: "absolute", top: 0, left: 0, right: 0, zIndex: 10,
+        borderBottom: "1px solid rgba(255,255,255,0.08)",
+        background: "rgba(7,13,24,0.72)", backdropFilter: "blur(18px)" }}>
+        <div style={{ display: "flex", gap: 0, overflowX: "auto", scrollbarWidth: "none" }}>
+          {vehicles.map((veh, i) => (
+            <button key={veh.id} type="button" onClick={() => setIdx(i)}
+              style={{
+                padding: "14px 22px", cursor: "pointer", whiteSpace: "nowrap",
+                fontSize: 11, fontWeight: 700, letterSpacing: "0.10em",
+                textTransform: "uppercase", border: "none",
+                background: "transparent",
+                color: i === idx ? GL : "rgba(191,199,213,0.45)",
+                borderBottom: i === idx ? `2px solid ${G}` : "2px solid transparent",
+                transition: "all 0.20s ease",
+                marginBottom: -1,
+              }}>
+              {veh.tabLabel}
+            </button>
           ))}
         </div>
-
-        {/* Select button */}
-        <motion.div whileTap={{ scale: 0.97 }}
-          style={{ marginTop: 12, padding: "9px 0", borderRadius: 12, textAlign: "center",
-            fontSize: 12, fontWeight: 700, cursor: "pointer",
-            background: selected ? `linear-gradient(135deg,${G},#b8962e)` : "rgba(212,175,55,0.10)",
-            border: `1px solid ${selected ? "transparent" : "rgba(212,175,55,0.30)"}`,
-            color: selected ? "#08131F" : GL,
-            transition: "all 0.22s ease" }}>
-          {selected ? "✓ Selected" : "Select Vehicle"}
-        </motion.div>
       </div>
-    </motion.button>
+
+      {/* ── Bottom-left content overlay ── */}
+      <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, zIndex: 5,
+        padding: "0 56px 52px" }}>
+        <AnimatePresence mode="wait">
+          <motion.div key={v.id}
+            initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+            style={{ maxWidth: 560 }}>
+
+            {/* Category label */}
+            <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}>
+              <div style={{ width: 18, height: 2, background: G, borderRadius: 1 }} />
+              <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.26em",
+                color: GL, textTransform: "uppercase" }}>Transportation</span>
+            </div>
+
+            {/* Tagline */}
+            <p style={{ fontSize: "clamp(15px,1.5vw,18px)", color: "rgba(191,199,213,0.80)",
+              lineHeight: 1.55, marginBottom: 10 }}>
+              {v.tagline}
+            </p>
+            <p style={{ fontSize: 13, color: "rgba(191,199,213,0.55)", lineHeight: 1.60, marginBottom: 18 }}>
+              {v.desc}
+            </p>
+
+            {/* Badge + vehicle name */}
+            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
+              {v.badge && (
+                <span style={{ fontSize: 10, fontWeight: 800, padding: "3px 10px",
+                  borderRadius: 4, letterSpacing: "0.12em",
+                  background: "rgba(212,175,55,0.90)", color: "#08131F" }}>
+                  {v.badge}
+                </span>
+              )}
+            </div>
+            <h2 style={{ fontFamily: "'Inter', sans-serif", fontWeight: 900,
+              fontSize: "clamp(28px,3.5vw,46px)", color: "#fff", letterSpacing: "0.04em",
+              lineHeight: 1.0, marginBottom: 16 }}>
+              {v.name}
+            </h2>
+
+            {/* Pax / bags */}
+            <div style={{ display: "flex", gap: 20, marginBottom: 14 }}>
+              <span style={{ fontSize: 13, color: "rgba(191,199,213,0.70)",
+                display: "flex", alignItems: "center", gap: 6 }}>
+                <Users style={{ width: 15, height: 15, color: GL }} />
+                {v.pax} Passengers
+              </span>
+              <span style={{ fontSize: 13, color: "rgba(191,199,213,0.70)",
+                display: "flex", alignItems: "center", gap: 6 }}>
+                <Luggage style={{ width: 15, height: 15, color: GL }} />
+                {v.bags} Luggage
+              </span>
+            </div>
+
+            {/* Feature chips */}
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 24 }}>
+              {v.features.map(f => (
+                <span key={f} style={{ fontSize: 11, fontWeight: 600,
+                  padding: "5px 12px", borderRadius: 6,
+                  background: "rgba(255,255,255,0.07)",
+                  border: "1px solid rgba(255,255,255,0.13)",
+                  color: "rgba(255,255,255,0.80)" }}>
+                  {f}
+                </span>
+              ))}
+            </div>
+
+            {/* Price + CTA row */}
+            <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+              <div>
+                <span style={{ fontSize: 10, color: "rgba(191,199,213,0.40)",
+                  textTransform: "uppercase", letterSpacing: "0.12em" }}>From</span>
+                <div style={{ display: "flex", alignItems: "baseline", gap: 4 }}>
+                  <span style={{ fontFamily: "'Playfair Display', serif",
+                    fontSize: 32, fontWeight: 700, color: "#fff" }}>
+                    {v.price.toLocaleString()}
+                  </span>
+                  <span style={{ fontSize: 13, color: "rgba(191,199,213,0.55)" }}>
+                    {v.currency}{v.unit}
+                  </span>
+                </div>
+              </div>
+              <motion.button type="button" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}
+                style={{ padding: "13px 30px", borderRadius: 10, cursor: "pointer",
+                  background: `linear-gradient(135deg, ${G} 0%, #b8962e 100%)`,
+                  border: "none", color: "#08131F", fontWeight: 800, fontSize: 13,
+                  letterSpacing: "0.08em", textTransform: "uppercase",
+                  boxShadow: "0 0 28px rgba(212,175,55,0.38)" }}>
+                Book Now
+              </motion.button>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {/* ── Prev / Next arrow ── */}
+      <motion.button type="button" onClick={next} whileHover={{ scale: 1.08 }}
+        style={{ position: "absolute", right: 56, top: "50%", transform: "translateY(-50%)",
+          zIndex: 10, width: 50, height: 50, borderRadius: "50%", cursor: "pointer",
+          background: "rgba(255,255,255,0.08)", backdropFilter: "blur(16px)",
+          border: "1px solid rgba(255,255,255,0.16)",
+          display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <ChevronRight style={{ width: 22, height: 22, color: "#fff" }} />
+      </motion.button>
+
+      {/* ── Numbered indicators (right edge) ── */}
+      <div style={{ position: "absolute", right: 20, top: "50%", transform: "translateY(-50%)",
+        zIndex: 10, display: "flex", flexDirection: "column", gap: 10, marginRight: 4 }}>
+        {vehicles.map((veh, i) => (
+          <button key={veh.id} type="button" onClick={() => setIdx(i)}
+            style={{
+              width: 28, height: 28, borderRadius: "50%", cursor: "pointer",
+              display: "flex", alignItems: "center", justifyContent: "center",
+              fontSize: 9, fontWeight: 700,
+              background: i === idx ? "rgba(212,175,55,0.85)" : "rgba(255,255,255,0.08)",
+              border: i === idx ? "none" : "1px solid rgba(255,255,255,0.14)",
+              color: i === idx ? "#08131F" : "rgba(255,255,255,0.45)",
+              transition: "all 0.22s ease",
+            }}>
+            {String(i + 1).padStart(2, "0")}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -570,7 +678,6 @@ function AddOnsGrid() {
 /* ─── Page ───────────────────────────────────────────────────────── */
 
 export default function Transfers() {
-  const [selectedVehicle, setSelectedVehicle] = useState("suv");
 
   return (
     <div style={{ background: "#08131F", minHeight: "100vh", color: "#fff" }}>
@@ -687,26 +794,9 @@ export default function Transfers() {
         </ScrollReveal>
       </section>
 
-      {/* ══ VEHICLE FLEET ══ */}
-      <section style={{ maxWidth: 1280, margin: "0 auto", padding: "0 48px 64px" }}>
-        <ScrollReveal>
-          <div style={{ marginBottom: 32 }}>
-            <span style={{ fontSize: 10, fontWeight: 600, letterSpacing: "0.22em",
-              color: `rgba(212,175,55,0.80)`, textTransform: "uppercase" }}>Our Fleet</span>
-            <h2 style={{ fontFamily: "'Playfair Display', serif",
-              fontSize: "clamp(26px,3vw,38px)", color: "#fff", fontWeight: 500, marginTop: 6 }}>
-              Choose Your Vehicle
-            </h2>
-          </div>
-        </ScrollReveal>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 18 }}>
-          {vehicles.map((v, i) => (
-            <ScrollReveal key={v.id} delay={i * 0.06}>
-              <VehicleCard v={v} selected={selectedVehicle === v.id}
-                onSelect={() => setSelectedVehicle(v.id)} />
-            </ScrollReveal>
-          ))}
-        </div>
+      {/* ══ VEHICLE FLEET (full-screen showcase) ══ */}
+      <section>
+        <VehicleShowcase />
       </section>
 
       {/* ══ JOURNEY TIMELINE + ADDONS ══ */}
