@@ -1,1 +1,137 @@
-:root{--ugo-bg:#08131F;--ugo-card:rgba(15,28,45,.86);--ugo-gold:#D4AF37;--ugo-gold-light:#F3C969;--ugo-white:#fff;--ugo-muted:#BFC7D5;--ugo-border:rgba(255,255,255,.08);--ugo-divider:rgba(255,255,255,.06)}.ugo-quick-access{width:100%;max-width:1540px;margin:0 auto;padding:22px 30px;border-radius:28px;background:radial-gradient(circle at 12% 0%,rgba(212,175,55,.10),transparent 30%),linear-gradient(180deg,rgba(15,28,45,.90),rgba(6,18,29,.92));border:1px solid var(--ugo-border);box-shadow:0 30px 90px rgba(0,0,0,.35);backdrop-filter:blur(20px);display:grid;grid-template-columns:repeat(8,1fr);overflow:hidden}.ugo-quick-item{position:relative;min-height:144px;padding:16px 18px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--ugo-white);text-decoration:none;transition:.32s cubic-bezier(.22,.61,.36,1)}.ugo-quick-item:not(:last-child)::after{content:"";position:absolute;right:0;top:24px;bottom:24px;width:1px;background:var(--ugo-divider)}.ugo-icon-ring{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;color:var(--ugo-gold);border:1px solid rgba(212,175,55,.42);background:radial-gradient(circle at 50% 50%,rgba(212,175,55,.13),transparent 58%),rgba(255,255,255,.03);box-shadow:0 0 22px rgba(212,175,55,.18);position:relative;transition:.32s cubic-bezier(.22,.61,.36,1)}.ugo-icon-ring::before,.ugo-icon-ring::after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:var(--ugo-gold-light);box-shadow:0 0 14px var(--ugo-gold-light)}.ugo-icon-ring::before{top:8px;right:10px}.ugo-icon-ring::after{bottom:9px;left:12px;opacity:.65}.ugo-icon-ring svg{width:42px;height:42px;stroke-linecap:round;stroke-linejoin:round}.ugo-quick-title{font-size:20px;font-weight:650;line-height:1.05;letter-spacing:-.02em}.ugo-quick-subtitle{font-size:16px;color:var(--ugo-muted);line-height:1.1}.ugo-quick-item:hover,.ugo-quick-item.is-active{transform:translateY(-4px);background:rgba(255,255,255,.035)}.ugo-quick-item:hover .ugo-icon-ring,.ugo-quick-item.is-active .ugo-icon-ring{border-color:var(--ugo-gold-light);box-shadow:0 0 34px rgba(212,175,55,.34);color:var(--ugo-gold-light)}.ugo-quick-item:focus-visible{outline:2px solid var(--ugo-gold);outline-offset:-4px;border-radius:18px}@media(max-width:1100px){.ugo-quick-access{grid-template-columns:repeat(4,1fr)}}@media(max-width:640px){.ugo-quick-access{display:flex;overflow-x:auto;padding:16px;scroll-snap-type:x mandatory}.ugo-quick-item{min-width:150px;scroll-snap-align:start}.ugo-quick-item::after{display:none}.ugo-icon-ring{width:64px;height:64px}.ugo-icon-ring svg{width:36px;height:36px}.ugo-quick-title{font-size:17px}.ugo-quick-subtitle{font-size:13px}}
+:root{--ugo-bg:#08131F;--ugo-card:rgba(15,28,45,.86);--ugo-gold:#D4AF37;--ugo-gold-light:#F3C969;--ugo-white:#fff;--ugo-muted:#BFC7D5;--ugo-border:rgba(255,255,255,.08);--ugo-divider:rgba(255,255,255,.06)}
+
+.ugo-quick-access{
+  width:100%;
+  max-width:1540px;
+  margin:0 auto;
+  padding:0 30px;
+  border-radius:28px;
+  background:radial-gradient(circle at 12% 0%,rgba(212,175,55,.10),transparent 30%),linear-gradient(180deg,rgba(15,28,45,.90),rgba(6,18,29,.92));
+  border:1px solid var(--ugo-border);
+  box-shadow:0 30px 90px rgba(0,0,0,.35);
+  backdrop-filter:blur(20px);
+  display:grid;
+  grid-template-columns:repeat(8,1fr);
+  overflow:hidden;
+  align-items:stretch;
+}
+
+/* ── Each tile ── */
+.ugo-quick-item{
+  position:relative;
+  padding:20px 8px 18px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  gap:9px;
+  color:var(--ugo-white);
+  text-decoration:none;
+  transition:.32s cubic-bezier(.22,.61,.36,1);
+}
+
+/* vertical dividers between tiles */
+.ugo-quick-item:not(:last-child)::after{
+  content:"";
+  position:absolute;
+  right:0;
+  top:20px;
+  bottom:20px;
+  width:1px;
+  background:var(--ugo-divider);
+}
+
+/* ── Icon ring ── */
+.ugo-icon-ring{
+  width:56px;
+  height:56px;
+  flex-shrink:0;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:var(--ugo-gold);
+  border:1px solid rgba(212,175,55,.42);
+  background:radial-gradient(circle at 50% 50%,rgba(212,175,55,.13),transparent 58%),rgba(255,255,255,.03);
+  box-shadow:0 0 22px rgba(212,175,55,.18);
+  position:relative;
+  transition:.32s cubic-bezier(.22,.61,.36,1);
+}
+
+.ugo-icon-ring::before,.ugo-icon-ring::after{
+  content:"";
+  position:absolute;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:var(--ugo-gold-light);
+  box-shadow:0 0 10px var(--ugo-gold-light);
+}
+.ugo-icon-ring::before{top:6px;right:7px}
+.ugo-icon-ring::after{bottom:7px;left:9px;opacity:.65}
+
+.ugo-icon-ring svg{
+  width:30px;
+  height:30px;
+  display:block;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+/* ── Text ── */
+.ugo-quick-title{
+  font-family:'Inter',sans-serif;
+  font-size:13px;
+  font-weight:600;
+  line-height:1.2;
+  letter-spacing:-.01em;
+  text-align:center;
+  white-space:nowrap;
+}
+.ugo-quick-subtitle{
+  font-family:'Inter',sans-serif;
+  font-size:11px;
+  font-weight:400;
+  color:var(--ugo-muted);
+  line-height:1.2;
+  text-align:center;
+  white-space:nowrap;
+}
+
+/* ── Hover / active ── */
+.ugo-quick-item:hover,.ugo-quick-item.is-active{
+  transform:translateY(-3px);
+  background:rgba(255,255,255,.035);
+}
+.ugo-quick-item:hover .ugo-icon-ring,.ugo-quick-item.is-active .ugo-icon-ring{
+  border-color:var(--ugo-gold-light);
+  box-shadow:0 0 28px rgba(212,175,55,.34);
+  color:var(--ugo-gold-light);
+}
+
+.ugo-quick-item:focus-visible{
+  outline:2px solid var(--ugo-gold);
+  outline-offset:-4px;
+  border-radius:18px;
+}
+
+/* ── Responsive ── */
+@media(max-width:1100px){
+  .ugo-quick-access{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:640px){
+  .ugo-quick-access{
+    display:flex;
+    overflow-x:auto;
+    padding:12px;
+    scroll-snap-type:x mandatory;
+    border-radius:0;
+  }
+  .ugo-quick-item{
+    min-width:120px;
+    scroll-snap-align:start;
+    padding:16px 8px 14px;
+  }
+  .ugo-quick-item::after{display:none}
+  .ugo-icon-ring{width:48px;height:48px}
+  .ugo-icon-ring svg{width:26px;height:26px}
+}
