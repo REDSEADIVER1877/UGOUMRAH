@@ -19,7 +19,8 @@ const CITY_ICONS: Record<string, React.ReactNode> = {
 
 export function ExploreSaudiArabiaSection({ cities }: Props) {
   const top    = cities.slice(0, 2);
-  const bottom = cities.slice(2);
+  const middle = cities.slice(2, 5);
+  const last   = cities.slice(5);
 
   return (
     <section
@@ -98,14 +99,22 @@ export function ExploreSaudiArabiaSection({ cities }: Props) {
           ))}
         </div>
 
-        {/* ── Bottom row: 4 smaller cards ── */}
+        {/* ── Middle row: 3 cards ── */}
         <div style={{
           display: "grid",
-          gridTemplateColumns: "repeat(4, 1fr)",
+          gridTemplateColumns: "repeat(3, 1fr)",
           gap: 16,
+          marginBottom: 16,
         }}>
-          {bottom.map((city, i) => (
+          {middle.map((city, i) => (
             <CityCard key={city.id} city={city} index={i + 2} large={false} />
+          ))}
+        </div>
+
+        {/* ── Last row: 1 full-width card ── */}
+        <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 16 }}>
+          {last.map((city, i) => (
+            <CityCard key={city.id} city={city} index={i + 5} large fullWidth />
           ))}
         </div>
 
@@ -115,7 +124,7 @@ export function ExploreSaudiArabiaSection({ cities }: Props) {
 }
 
 /* ── Single card ── */
-function CityCard({ city, index, large }: { city: CityHighlightItem; index: number; large: boolean }) {
+function CityCard({ city, index, large, fullWidth = false }: { city: CityHighlightItem; index: number; large: boolean; fullWidth?: boolean }) {
   const [hov, setHov] = useState(false);
   const icon = CITY_ICONS[city.id] ?? <Building2 size={20} />;
 
@@ -131,7 +140,7 @@ function CityCard({ city, index, large }: { city: CityHighlightItem; index: numb
         position: "relative",
         borderRadius: 16,
         overflow: "hidden",
-        height: large ? 340 : 260,
+        height: fullWidth ? 320 : large ? 340 : 260,
         cursor: "pointer",
         boxShadow: hov
           ? "0 16px 48px rgba(0,0,0,0.28)"
