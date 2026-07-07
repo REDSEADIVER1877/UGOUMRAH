@@ -1,5 +1,4 @@
 import { HeroSection } from "@/components/home/HeroSection";
-import { SmartSearchBar } from "@/components/home/SmartSearchBar";
 import { QuickLinksSection } from "@/components/home/QuickLinksSection";
 import pilgrimInfoData from "@/data/pilgrim-info.json";
 import quickLinksData from "@/data/quick-links.json";
@@ -11,9 +10,13 @@ const quickLinks = quickLinksData as QuickLinkItem[];
 export default function Home() {
   return (
     <div style={{ background: "#08101a" }}>
+      {/* Hero — search bar floats out of its bottom edge */}
       <HeroSection info={pilgrimInfo} />
-      <SmartSearchBar />
-      <QuickLinksSection links={quickLinks} />
+
+      {/* Push content down to clear the floating search bar (~half its height ~44px + gap) */}
+      <div className="pt-[88px]">
+        <QuickLinksSection links={quickLinks} />
+      </div>
     </div>
   );
 }

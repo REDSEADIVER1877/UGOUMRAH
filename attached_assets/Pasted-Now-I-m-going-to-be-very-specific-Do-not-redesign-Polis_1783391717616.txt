@@ -1,0 +1,132 @@
+Now, I'm going to be very specific. Do not redesign. Polish.
+
+Priority 1 — The Logo ⭐⭐⭐⭐⭐
+
+This is the biggest issue.
+
+The logo is far too large and dominates the page.
+
+Tell Replit:
+
+Reduce the logo by 30%
+Increase left margin to 40px
+Make the slogan smaller and lighter
+Give the logo more breathing room
+
+The hero—not the logo—should be the first thing users notice.
+
+Priority 2 — Hero ⭐⭐⭐⭐⭐
+
+The composition is good.
+
+Keep it.
+
+But:
+
+Make the Kaaba 20% brighter
+Darken the towers slightly
+Add a subtle vignette around the edges
+Increase blue-hour tones
+Reduce the orange sunset cast
+
+The Kaaba should become the visual focal point.
+
+Priority 3 — Headline ⭐⭐⭐⭐⭐
+
+This is already good.
+
+Improve it:
+
+Increase font size by about 8–10%
+Increase line spacing slightly
+Move the text block 30px upward
+Reduce paragraph width to ~520px
+Add more spacing between headline and paragraph
+
+This creates a stronger editorial feel.
+
+Priority 4 — Prayer Card ⭐⭐⭐⭐⭐
+
+One of the best elements.
+
+Just refine it:
+
+Increase blur to around 28px
+Reduce border opacity
+Increase border radius slightly
+Add a soft shadow so it appears to float
+Priority 5 — Header ⭐⭐⭐⭐☆
+
+The chips are nice.
+
+But:
+
+Make them 10–15% smaller
+Reduce horizontal spacing
+Increase transparency
+Make the header blend more into the hero
+
+The gold three-dot button should remain the brightest element.
+
+Priority 6 — Buttons ⭐⭐⭐⭐☆
+
+The gold button is good.
+
+Improve:
+
+Slightly taller
+More rounded corners
+Stronger hover glow
+Smooth lift animation
+Priority 7 — Search Bar ⭐⭐⭐⭐⭐
+
+I don't see it in this screenshot.
+
+It should float over the bottom of the hero, not sit below it.
+
+That floating search bar is one of the signature elements of the homepage.
+
+Priority 8 — Scroll Indicator ⭐⭐⭐⭐⭐
+
+Add a subtle cue at the bottom center of the hero:
+
+Animated downward chevron
+Thin glowing line
+Gentle pulse
+
+It tells users there's more to discover.
+
+Priority 9 — Hero Height ⭐⭐⭐⭐⭐
+
+Increase the hero to 100vh so it fills the screen.
+
+No empty white gap below.
+
+Priority 10 — Premium Details ⭐⭐⭐⭐⭐
+
+Add subtle life:
+
+Slow zoom on the background image (over 30–40 seconds)
+Tiny shimmer on the gold button
+Soft fade-in for the prayer card
+Gentle rise for the headline
+Almost imperceptible floating motion on the chips
+One major thing I would change
+
+I would remove the solid dark strip behind the logo.
+
+Instead, let the header float over the image with a soft gradient.
+
+The entire top should feel like one continuous cinematic scene.
+
+Overall
+
+You're no longer building a travel website.
+
+You're starting to build a luxury digital experience.
+
+One final suggestion:
+
+Let's not move to the next section until this hero is a 9.8/10.
+
+The hero is what people remember. Once it's perfect, the rest of the homepage becomes much easier to refine.

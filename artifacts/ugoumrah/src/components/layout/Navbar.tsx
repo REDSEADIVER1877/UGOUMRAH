@@ -1,48 +1,71 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Globe, ChevronDown, Moon, Sun } from "lucide-react";
+import { motion } from "framer-motion";
 import pilgrimInfoData from "@/data/pilgrim-info.json";
 import type { PilgrimInfoSnapshot } from "@/types/content";
 import { CinematicMenuDrawer } from "./CinematicMenuDrawer";
 
 const pilgrimInfo = pilgrimInfoData as PilgrimInfoSnapshot;
 
+const chips = [
+  { id: "lang", delay: 0 },
+  { id: "currency", delay: 0.35 },
+  { id: "prayer", delay: 0.70 },
+  { id: "weather", delay: 1.05 },
+];
+
 export function Navbar() {
   const [location] = useLocation();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => { setDrawerOpen(false); }, [location]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 28);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const nextPrayer = pilgrimInfo.prayerTimes.find(
     (p) => p.name === pilgrimInfo.nextPrayer,
   );
 
   return (
-    <header
-      className="fixed inset-x-0 top-0 z-50 h-[78px] backdrop-blur-[22px]"
+    <motion.header
+      className="fixed inset-x-0 top-0 z-50 h-[72px]"
+      animate={{
+        backdropFilter: scrolled ? "blur(20px)" : "blur(0px)",
+        WebkitBackdropFilter: scrolled ? "blur(20px)" : "blur(0px)",
+      }}
       style={{
-        background: "rgba(8,16,26,0.62)",
-        borderBottom: "1px solid rgba(255,255,255,0.055)",
+        background: scrolled
+          ? "rgba(8,16,26,0.78)"
+          : "linear-gradient(to bottom, rgba(6,12,22,0.60) 0%, transparent 100%)",
+        borderBottom: scrolled ? "1px solid rgba(255,255,255,0.055)" : "none",
+        transition: "background 0.40s ease, border-bottom 0.40s ease",
       }}
     >
-      <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-6 sm:px-10">
+      <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between pl-[40px] pr-6 sm:pr-10">
 
-        {/* Logo */}
-        <Link href="/" className="flex flex-col justify-center gap-[3px]">
+        {/* Logo — 30% smaller, elegant, not dominant */}
+        <Link href="/" className="flex flex-col justify-center gap-[2px]">
           <img
             src="/logo.png"
             alt="UGO Umrah"
-            className="h-[51px] w-auto object-contain object-left"
+            className="h-[36px] w-auto object-contain object-left"
             style={{
               filter:
-                "brightness(1.10) drop-shadow(0 0 10px rgba(212,175,55,0.38)) drop-shadow(0 2px 6px rgba(0,0,0,0.55))",
+                "brightness(1.08) drop-shadow(0 0 8px rgba(212,175,55,0.30)) drop-shadow(0 1px 4px rgba(0,0,0,0.50))",
             }}
           />
           <span
-            className="text-[7.5px] font-medium uppercase whitespace-nowrap"
+            className="text-[6.5px] font-light uppercase whitespace-nowrap"
             style={{
-              color: "rgba(212,175,55,0.80)",
-              letterSpacing: "0.30em",
+              color: "rgba(212,175,55,0.60)",
+              letterSpacing: "0.32em",
             }}
           >
             Beyond Journey, With Care
@@ -50,91 +73,100 @@ export function Navbar() {
         </Link>
 
         {/* Right side */}
-        <div className="flex items-center gap-1.5">
-          {/* Language */}
-          <button
+        <div className="flex items-center gap-1">
+
+          {/* Language chip */}
+          <motion.button
             type="button"
-            className="hidden items-center gap-1 rounded-full px-2.5 py-1.5 text-[10.5px] font-medium transition-colors hover:bg-white/10 sm:flex"
+            className="hidden items-center gap-0.5 rounded-full px-2 py-1 text-[9.5px] font-medium hover:bg-white/10 transition-colors sm:flex"
             style={{
-              background: "rgba(255,255,255,0.055)",
-              border: "1px solid rgba(255,255,255,0.08)",
-              color: "rgba(255,255,255,0.78)",
+              background: "rgba(255,255,255,0.045)",
+              border: "1px solid rgba(255,255,255,0.07)",
+              color: "rgba(255,255,255,0.72)",
             }}
+            animate={{ y: [0, -1.2, 0] }}
+            transition={{ duration: 4.0, repeat: Infinity, ease: "easeInOut", delay: 0 }}
           >
-            <Globe className="h-3 w-3 opacity-70" />
+            <Globe className="h-2.5 w-2.5 opacity-65" />
             EN
-            <ChevronDown className="h-2.5 w-2.5 opacity-45" />
-          </button>
+            <ChevronDown className="h-2 w-2 opacity-40" />
+          </motion.button>
 
-          {/* Currency */}
-          <button
+          {/* Currency chip */}
+          <motion.button
             type="button"
-            className="hidden items-center gap-1 rounded-full px-2.5 py-1.5 text-[10.5px] font-medium transition-colors hover:bg-white/10 sm:flex"
+            className="hidden items-center gap-0.5 rounded-full px-2 py-1 text-[9.5px] font-medium hover:bg-white/10 transition-colors sm:flex"
             style={{
-              background: "rgba(255,255,255,0.055)",
-              border: "1px solid rgba(255,255,255,0.08)",
-              color: "rgba(255,255,255,0.78)",
+              background: "rgba(255,255,255,0.045)",
+              border: "1px solid rgba(255,255,255,0.07)",
+              color: "rgba(255,255,255,0.72)",
             }}
+            animate={{ y: [0, -1.2, 0] }}
+            transition={{ duration: 4.0, repeat: Infinity, ease: "easeInOut", delay: 0.35 }}
           >
-            <span className="font-bold opacity-60">$</span>
+            <span className="font-bold opacity-55 text-[9px]">$</span>
             SAR
-            <ChevronDown className="h-2.5 w-2.5 opacity-45" />
-          </button>
+            <ChevronDown className="h-2 w-2 opacity-40" />
+          </motion.button>
 
-          {/* Next prayer */}
-          <div
-            className="hidden items-center gap-1.5 rounded-full px-2.5 py-1.5 lg:flex"
+          {/* Prayer chip */}
+          <motion.div
+            className="hidden items-center gap-1 rounded-full px-2 py-1 lg:flex"
             style={{
-              background: "rgba(255,255,255,0.055)",
-              border: "1px solid rgba(255,255,255,0.08)",
+              background: "rgba(255,255,255,0.045)",
+              border: "1px solid rgba(255,255,255,0.07)",
             }}
+            animate={{ y: [0, -1.2, 0] }}
+            transition={{ duration: 4.0, repeat: Infinity, ease: "easeInOut", delay: 0.70 }}
           >
-            <Moon className="h-3 w-3 shrink-0" style={{ color: "#D4AF37" }} />
+            <Moon className="h-2.5 w-2.5 shrink-0" style={{ color: "#D4AF37" }} />
             <div className="flex flex-col leading-none">
-              <span className="text-[8.5px] uppercase tracking-wide" style={{ color: "rgba(255,255,255,0.42)" }}>
+              <span className="text-[7.5px] uppercase tracking-wide" style={{ color: "rgba(255,255,255,0.38)" }}>
                 {pilgrimInfo.nextPrayer}
               </span>
-              <span className="text-[10.5px] font-semibold text-white">{nextPrayer?.time}</span>
+              <span className="text-[9.5px] font-semibold text-white">{nextPrayer?.time}</span>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Weather */}
-          <div
-            className="hidden items-center gap-1.5 rounded-full px-2.5 py-1.5 lg:flex"
+          {/* Weather chip */}
+          <motion.div
+            className="hidden items-center gap-1 rounded-full px-2 py-1 lg:flex"
             style={{
-              background: "rgba(255,255,255,0.055)",
-              border: "1px solid rgba(255,255,255,0.08)",
+              background: "rgba(255,255,255,0.045)",
+              border: "1px solid rgba(255,255,255,0.07)",
             }}
+            animate={{ y: [0, -1.2, 0] }}
+            transition={{ duration: 4.0, repeat: Infinity, ease: "easeInOut", delay: 1.05 }}
           >
-            <Sun className="h-3 w-3 shrink-0 opacity-65 text-white" />
+            <Sun className="h-2.5 w-2.5 shrink-0 opacity-60 text-white" />
             <div className="flex flex-col leading-none">
-              <span className="text-[10.5px] font-semibold text-white">{pilgrimInfo.weather.tempC}°C</span>
-              <span className="text-[8.5px]" style={{ color: "rgba(255,255,255,0.42)" }}>
+              <span className="text-[9.5px] font-semibold text-white">{pilgrimInfo.weather.tempC}°C</span>
+              <span className="text-[7.5px]" style={{ color: "rgba(255,255,255,0.38)" }}>
                 {pilgrimInfo.location.split(",")[0]}
               </span>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Cinematic menu trigger — gold "···" pill — brightest element */}
+          {/* Gold "···" — brightest element, shimmer */}
           <button
             type="button"
             aria-label="Open menu"
             onClick={() => setDrawerOpen(true)}
-            className="ml-1.5 flex h-[42px] w-[42px] items-center justify-center rounded-full transition-all hover:scale-105 active:scale-95"
+            className="ml-1.5 flex h-[40px] w-[40px] items-center justify-center rounded-full transition-transform hover:scale-105 active:scale-95 gold-shimmer-btn"
             style={{
-              background: "linear-gradient(135deg,#f3c969,#d4af37)",
+              background: "linear-gradient(135deg,#f3c969 0%,#d4af37 50%,#f3c969 100%)",
+              backgroundSize: "200% auto",
               color: "#08101a",
               boxShadow:
-                "0 0 0 1px rgba(243,201,105,0.30), 0 0 18px rgba(212,175,55,0.60), 0 0 36px rgba(212,175,55,0.28), 0 4px 16px rgba(0,0,0,0.40)",
+                "0 0 0 1px rgba(243,201,105,0.35), 0 0 20px rgba(212,175,55,0.65), 0 0 40px rgba(212,175,55,0.30), 0 4px 14px rgba(0,0,0,0.40)",
             }}
           >
-            <span style={{ fontWeight: 900, letterSpacing: "2px", fontSize: "14px" }}>···</span>
+            <span style={{ fontWeight: 900, letterSpacing: "2px", fontSize: "13px" }}>···</span>
           </button>
         </div>
       </div>
 
-      {/* Cinematic drawer */}
       <CinematicMenuDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
-    </header>
+    </motion.header>
   );
 }
