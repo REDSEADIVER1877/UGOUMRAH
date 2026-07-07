@@ -34,22 +34,29 @@ export function Navbar() {
 
   return (
     <header
-      className="fixed inset-x-0 top-0 z-50 h-[88px] backdrop-blur-[18px]"
+      className="fixed inset-x-0 top-0 z-50 h-[96px] backdrop-blur-[18px]"
       style={{ background: "rgba(8,16,26,0.88)", borderBottom: "1px solid rgba(255,255,255,0.07)" }}
     >
       <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-6 sm:px-10">
 
         {/* Logo */}
-        <Link href="/" className="flex flex-col justify-center">
+        <Link href="/" className="flex flex-col justify-center gap-1">
           <img
             src="/logo.png"
             alt="UGO Umrah"
-            className="h-[40px] w-auto object-contain object-left"
-            style={{ filter: "brightness(1.08)" }}
+            className="h-[60px] w-auto object-contain object-left"
+            style={{
+              filter:
+                "brightness(1.12) drop-shadow(0 0 12px rgba(212,175,55,0.45)) drop-shadow(0 2px 8px rgba(0,0,0,0.60))",
+            }}
           />
           <span
-            className="mt-0.5 text-[8px] font-medium uppercase tracking-[0.18em] whitespace-nowrap"
-            style={{ color: "#D4AF37" }}
+            className="text-[8px] font-semibold uppercase tracking-[0.28em] whitespace-nowrap"
+            style={{
+              color: "#D4AF37",
+              textShadow: "0 0 12px rgba(212,175,55,0.55)",
+              letterSpacing: "0.28em",
+            }}
           >
             Beyond Journey, With Care
           </span>
