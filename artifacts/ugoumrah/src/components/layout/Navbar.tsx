@@ -77,7 +77,7 @@ export function Navbar() {
           {/* Language chip */}
           <motion.button
             type="button"
-            className="hidden items-center gap-0.5 rounded-full px-2 py-1 text-[9.5px] font-medium hover:bg-white/10 transition-colors sm:flex"
+            className="hidden items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-medium hover:bg-white/10 transition-colors sm:flex"
             style={{
               background: "rgba(255,255,255,0.045)",
               border: "1px solid rgba(255,255,255,0.07)",
@@ -86,15 +86,15 @@ export function Navbar() {
             animate={{ y: [0, -1.2, 0] }}
             transition={{ duration: 4.0, repeat: Infinity, ease: "easeInOut", delay: 0 }}
           >
-            <Globe className="h-2.5 w-2.5 opacity-65" />
+            <Globe className="h-3.5 w-3.5 opacity-65" />
             EN
-            <ChevronDown className="h-2 w-2 opacity-40" />
+            <ChevronDown className="h-3 w-3 opacity-40" />
           </motion.button>
 
           {/* Currency chip */}
           <motion.button
             type="button"
-            className="hidden items-center gap-0.5 rounded-full px-2 py-1 text-[9.5px] font-medium hover:bg-white/10 transition-colors sm:flex"
+            className="hidden items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-medium hover:bg-white/10 transition-colors sm:flex"
             style={{
               background: "rgba(255,255,255,0.045)",
               border: "1px solid rgba(255,255,255,0.07)",
@@ -103,14 +103,14 @@ export function Navbar() {
             animate={{ y: [0, -1.2, 0] }}
             transition={{ duration: 4.0, repeat: Infinity, ease: "easeInOut", delay: 0.35 }}
           >
-            <span className="font-bold opacity-55 text-[9px]">$</span>
+            <span className="font-bold opacity-55 text-[11px]">$</span>
             SAR
-            <ChevronDown className="h-2 w-2 opacity-40" />
+            <ChevronDown className="h-3 w-3 opacity-40" />
           </motion.button>
 
           {/* Prayer chip */}
           <motion.div
-            className="hidden items-center gap-1 rounded-full px-2 py-1 lg:flex"
+            className="hidden items-center gap-1.5 rounded-full px-3 py-1.5 lg:flex"
             style={{
               background: "rgba(255,255,255,0.045)",
               border: "1px solid rgba(255,255,255,0.07)",
@@ -118,18 +118,18 @@ export function Navbar() {
             animate={{ y: [0, -1.2, 0] }}
             transition={{ duration: 4.0, repeat: Infinity, ease: "easeInOut", delay: 0.70 }}
           >
-            <Moon className="h-2.5 w-2.5 shrink-0" style={{ color: "#D4AF37" }} />
+            <Moon className="h-3.5 w-3.5 shrink-0" style={{ color: "#D4AF37" }} />
             <div className="flex flex-col leading-none">
-              <span className="text-[7.5px] uppercase tracking-wide" style={{ color: "rgba(255,255,255,0.38)" }}>
+              <span className="text-[9px] uppercase tracking-wide" style={{ color: "rgba(255,255,255,0.38)" }}>
                 {pilgrimInfo.nextPrayer}
               </span>
-              <span className="text-[9.5px] font-semibold text-white">{nextPrayer?.time}</span>
+              <span className="text-[11px] font-semibold text-white">{nextPrayer?.time}</span>
             </div>
           </motion.div>
 
           {/* Weather chip */}
           <motion.div
-            className="hidden items-center gap-1 rounded-full px-2 py-1 lg:flex"
+            className="hidden items-center gap-1.5 rounded-full px-3 py-1.5 lg:flex"
             style={{
               background: "rgba(255,255,255,0.045)",
               border: "1px solid rgba(255,255,255,0.07)",
@@ -137,10 +137,10 @@ export function Navbar() {
             animate={{ y: [0, -1.2, 0] }}
             transition={{ duration: 4.0, repeat: Infinity, ease: "easeInOut", delay: 1.05 }}
           >
-            <Sun className="h-2.5 w-2.5 shrink-0 opacity-60 text-white" />
+            <Sun className="h-3.5 w-3.5 shrink-0 opacity-70 text-white" />
             <div className="flex flex-col leading-none">
-              <span className="text-[9.5px] font-semibold text-white">{pilgrimInfo.weather.tempC}°C</span>
-              <span className="text-[7.5px]" style={{ color: "rgba(255,255,255,0.38)" }}>
+              <span className="text-[11px] font-semibold text-white">{pilgrimInfo.weather.tempC}°C</span>
+              <span className="text-[9px]" style={{ color: "rgba(255,255,255,0.38)" }}>
                 {pilgrimInfo.location.split(",")[0]}
               </span>
             </div>
