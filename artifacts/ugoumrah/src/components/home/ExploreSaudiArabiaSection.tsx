@@ -28,7 +28,7 @@ export function ExploreSaudiArabiaSection({ cities }: Props) {
         padding: "80px 0 72px",
       }}
     >
-      <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 24px" }}>
+      <div style={{ maxWidth: 1440, margin: "0 auto", padding: "0 40px" }}>
 
         {/* ── Header ── */}
         <motion.div
