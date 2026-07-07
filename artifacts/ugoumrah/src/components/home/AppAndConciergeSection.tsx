@@ -13,8 +13,8 @@ const QUICK_REPLIES = [
 const BOT_REPLY =
   "The best time for Umrah is outside Hajj season — Ramadan for spirituality, or Shawwal–Dhul-Qa'dah for quieter, crowd-free pilgrimage. Shall I show available packages?";
 
-const ARCH_IMG =
-  "https://images.unsplash.com/photo-1564769625905-50e93615e769?fm=jpg&q=90&w=900&auto=format&fit=crop";
+const ARCH_IMG = "/app-concierge.png";
+const PHONES_IMG = "/app-phones.png";
 
 /* ─── section ─────────────────────────────────────────────────────── */
 export function AppAndConciergeSection() {
@@ -94,11 +94,16 @@ function AppPromoCard() {
         </div>
       </div>
 
-      {/* phones */}
-      <div style={{ display:"flex", gap:18, alignItems:"flex-end", justifyContent:"center",
-        paddingBottom:0 }}>
-        <GoldPhone screen="home" shift={-6} />
-        <GoldPhone screen="journey" shift={6} />
+      {/* phones — use uploaded reference photo */}
+      <div style={{ flex:1, position:"relative", marginLeft:-44, marginRight:-44, minHeight:320, overflow:"hidden" }}>
+        <img
+          src={PHONES_IMG}
+          alt="UGOUmrah mobile app screens"
+          style={{ width:"100%", height:"100%", objectFit:"cover", objectPosition:"center top", display:"block" }}
+        />
+        {/* top fade so it blends into the card */}
+        <div style={{ position:"absolute", top:0, left:0, right:0, height:60,
+          background:"linear-gradient(180deg,rgba(14,26,42,0.98) 0%,transparent 100%)" }} />
       </div>
     </div>
   );
@@ -354,9 +359,9 @@ function ConciergeCard() {
       minHeight:500,
       boxShadow:"0 24px 80px rgba(0,0,0,0.5)",
     }}>
-      {/* Full background: arch photo */}
+      {/* Full background: uploaded reference photo — object-position right shows the arch/lantern half */}
       <img src={ARCH_IMG} alt="Golden arch with lantern"
-        style={{ position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"cover",objectPosition:"center" }} />
+        style={{ position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"cover",objectPosition:"right center" }} />
       {/* dark overlay */}
       <div style={{ position:"absolute",inset:0,
         background:"linear-gradient(135deg,rgba(4,10,20,0.82) 0%,rgba(4,10,20,0.55) 50%,rgba(4,10,20,0.35) 100%)" }} />
