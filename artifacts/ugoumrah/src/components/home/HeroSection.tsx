@@ -196,7 +196,7 @@ export function HeroSection({ info }: HeroSectionProps) {
         initial={{ opacity: 0, scale: 0.80 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.20, duration: 0.90, ease: [0.22, 1, 0.36, 1] }}
-        onClick={() => window.scrollBy({ top: window.innerHeight, behavior: "smooth" })}
+        onClick={() => window.scrollTo({ top: window.innerHeight - 72, behavior: "smooth" })}
       >
         {/* Outer pulse ring */}
         <motion.div
