@@ -4,7 +4,7 @@ import { Globe, ChevronDown, Moon, Sun } from "lucide-react";
 import { motion } from "framer-motion";
 import pilgrimInfoData from "@/data/pilgrim-info.json";
 import type { PilgrimInfoSnapshot } from "@/types/content";
-import { CinematicMenuDrawer } from "./CinematicMenuDrawer";
+import { JourneyNavigationOverlay } from "./JourneyNavigationOverlay";
 
 const pilgrimInfo = pilgrimInfoData as PilgrimInfoSnapshot;
 
@@ -38,7 +38,6 @@ export function Navbar() {
       className="fixed inset-x-0 top-0 z-50 h-[72px]"
       animate={{
         backdropFilter: scrolled ? "blur(20px)" : "blur(0px)",
-        WebkitBackdropFilter: scrolled ? "blur(20px)" : "blur(0px)",
       }}
       style={{
         background: scrolled
@@ -166,7 +165,7 @@ export function Navbar() {
         </div>
       </div>
 
-      <CinematicMenuDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
+      <JourneyNavigationOverlay open={drawerOpen} onClose={() => setDrawerOpen(false)} />
     </motion.header>
   );
 }

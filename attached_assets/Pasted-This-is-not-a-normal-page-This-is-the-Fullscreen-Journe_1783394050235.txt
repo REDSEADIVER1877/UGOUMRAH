@@ -1,0 +1,590 @@
+This is not a normal page.
+
+This is the Fullscreen Journey Navigation Overlay that opens when the user clicks the gold ●●● button in the top-right corner.
+
+The interaction flow should be:
+User lands on the homepage.
+They see only the hero and the gold ●●● button.
+User clicks ●●●.
+The homepage softly blurs and darkens.
+This fullscreen immersive overlay appears with a smooth animation.
+The user chooses a stage of their journey.
+Clicking a stage closes the overlay and takes them to that experience.
+
+This makes the navigation feel like entering a journey, not opening a menu.
+
+I would make this the signature interaction of UGOUmrah. It immediately differentiates the platform from Booking.com, Expedia, or a typical travel site.
+
+# UGOUMRAH
+# COMPONENT 02
+# FULLSCREEN JOURNEY NAVIGATION
+# VERSION 1.0
+
+IMPORTANT
+
+This is NOT a webpage.
+
+This is NOT a dashboard.
+
+This is NOT a sidebar.
+
+This is NOT a mega menu.
+
+This is the signature navigation experience of UGOUmrah.
+
+It appears ONLY when the user clicks the GOLD circular THREE-DOT button located in the top-right corner of the homepage.
+
+Think Apple Vision Pro meets Aman Resorts meets Apple Maps.
+
+==================================================
+GENERAL
+==================================================
+
+Build ONLY this fullscreen overlay.
+
+Do NOT touch the homepage.
+
+Do NOT redesign the homepage.
+
+This is a standalone component.
+
+When opened:
+
+• Homepage slightly scales to 98%
+• Homepage blurs
+• Dark overlay fades in
+• Journey Navigation slides upward
+• Everything feels smooth and premium
+
+Animation duration
+
+650ms
+
+Luxury easing.
+
+==================================================
+SIZE
+==================================================
+
+Width
+
+100vw
+
+Height
+
+100vh
+
+Position
+
+fixed
+
+Top
+
+0
+
+Left
+
+0
+
+z-index
+
+99999
+
+==================================================
+BACKGROUND
+==================================================
+
+Background color
+
+#08131F
+
+Overlay
+
+Very dark cinematic navy.
+
+Apply subtle radial gradients.
+
+Add very subtle animated particles.
+
+No stars.
+
+No moving objects.
+
+Just elegant ambience.
+
+==================================================
+LAYOUT
+==================================================
+
+Desktop
+
+3 Columns
+
+LEFT
+
+24%
+
+CENTER
+
+52%
+
+RIGHT
+
+24%
+
+Gap
+
+40px
+
+Padding
+
+48px
+
+Maximum Width
+
+1800px
+
+Centered
+
+==================================================
+LEFT PANEL
+==================================================
+
+Contains
+
+UGOUmrah logo
+
+Small heading
+
+"My Journey"
+
+Vertical Navigation
+
+Journey Planner
+
+My Bookings
+
+Saved Trips
+
+Travel Documents
+
+Pilgrim Wallet
+
+Prayer Times
+
+Notifications
+
+Preferences
+
+Help & Support
+
+AI Concierge
+
+Download App
+
+Each item
+
+Luxury glass card
+
+18px radius
+
+Soft blur
+
+Gold icon
+
+White title
+
+Grey description
+
+Hover
+
+Card lifts
+
+Gold border appears
+
+Background becomes brighter
+
+Small glow
+
+Active item
+
+Journey Planner
+
+Highlighted using gold left border
+
+Soft gold glow
+
+==================================================
+CENTER PANEL
+==================================================
+
+Large heading
+
+Sacred Journey
+
+Playfair Display
+
+Huge typography
+
+Subheading
+
+From the moment you plan your journey until you return home, we accompany every sacred step.
+
+Maximum width
+
+520px
+
+Below
+
+Interactive Journey Map
+
+This is the hero of the overlay.
+
+==================================================
+MAP
+==================================================
+
+Dark luxury Saudi Arabia map.
+
+Only Saudi Arabia.
+
+No neighboring countries.
+
+Use realistic map styling.
+
+No Google Maps style.
+
+Think Apple Maps dark mode.
+
+Cities
+
+Makkah
+
+Madinah
+
+Jeddah
+
+Taif
+
+AlUla
+
+Red Sea
+
+Riyadh
+
+Each city
+
+Gold glowing pin
+
+Small pulse animation
+
+Connected using glowing pilgrimage route.
+
+Journey
+
+1
+
+Home Country
+
+↓
+
+2
+
+Visa & Entry
+
+↓
+
+3
+
+Flight
+
+↓
+
+4
+
+Makkah
+
+↓
+
+5
+
+Madinah
+
+↓
+
+6
+
+Explore Saudi
+
+↓
+
+7
+
+Return Home
+
+Each stop
+
+Premium icon
+
+Number
+
+Title
+
+Short subtitle
+
+Hover
+
+Pin glows
+
+Route animates
+
+Card appears
+
+Map slightly zooms
+
+Click
+
+Navigate to corresponding page
+
+==================================================
+RIGHT PANEL
+==================================================
+
+Quick Actions
+
+Glass cards
+
+Build My Journey
+
+Find Packages
+
+Hotels Near Haram
+
+Flights
+
+Visa
+
+Transfers
+
+Prayer Times
+
+AI Concierge
+
+Support
+
+Travel Agency Portal
+
+Below
+
+Personal Quote Card
+
+Dark glass card
+
+Gold border
+
+Rounded 28px
+
+Quote
+
+"Every step, every prayer, every intention matters."
+
+Below
+
+Quran Verse
+
+Beautiful typography
+
+Small Kaaba photography
+
+==================================================
+BOTTOM BAR
+==================================================
+
+Floating glass strip
+
+Contains
+
+With Care
+
+Trusted
+
+Expert Guides
+
+Secure Payments
+
+Accessible for All
+
+Each item
+
+Luxury icon
+
+Title
+
+Subtitle
+
+Even spacing
+
+==================================================
+COLOR SYSTEM
+==================================================
+
+Primary
+
+#08131F
+
+Secondary
+
+#0F1C2D
+
+Card
+
+rgba(17,24,39,.60)
+
+Glass Blur
+
+28px
+
+Gold
+
+#D4AF37
+
+Gold Hover
+
+#F3C969
+
+White
+
+#FFFFFF
+
+Grey
+
+#BFC7D5
+
+==================================================
+TYPOGRAPHY
+==================================================
+
+Headings
+
+Playfair Display
+
+Body
+
+Inter
+
+Large Heading
+
+72px
+
+Section Heading
+
+18px
+
+Body
+
+16px
+
+Descriptions
+
+14px
+
+==================================================
+CARDS
+==================================================
+
+Radius
+
+28px
+
+Border
+
+1px rgba(255,255,255,.08)
+
+Blur
+
+28px
+
+Very soft shadow
+
+No hard edges
+
+==================================================
+ANIMATIONS
+==================================================
+
+Overlay
+
+Fade + Slide Up
+
+Cards
+
+Fade Up
+
+Map
+
+Slow glow
+
+Pins
+
+Pulse
+
+Journey Route
+
+Animated drawing
+
+Buttons
+
+Lift
+
+Scale
+
+Glow
+
+Close Button
+
+Rotate slightly
+
+==================================================
+RESPONSIVE
+==================================================
+
+Desktop
+
+Three columns
+
+Tablet
+
+Map on top
+
+Panels below
+
+Mobile
+
+Vertical scrolling
+
+Journey cards become horizontal
+
+Map becomes swipeable
+
+==================================================
+QUALITY
+==================================================
+
+This component must look like an Awwwards Website.
+
+It must become the most memorable feature of UGOUmrah.
+
+When users click the gold three-dot button they should immediately feel they have entered an entirely different premium experience.
+
+Do NOT build a menu.
+
+Build an immersive digital journey.
+
+The visual quality should be comparable to Apple, Aman Resorts, Four Seasons and modern Saudi giga-project websites.
+
+This is the signature experience of the platform.
+⭐ One design improvement before you send it
+
+Looking at the visual we created together, I would make one important enhancement:
+
+Instead of a flat map, ask Replit to create a slightly 3D illuminated Saudi Arabia with glowing city lights and a golden pilgrimage route. It will make the overlay feel much more premium and memorable, almost like a luxury navigation experience rather than a static map. I think that single change will elevate this component significantly.
