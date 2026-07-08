@@ -84,31 +84,12 @@ export function Footer() {
             {/* ── Brand column ── */}
             <div>
               {/* Logo */}
-              <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 4 }}>
-                <div style={{
-                  width: 42,
-                  height: 42,
-                  background: `linear-gradient(135deg,${GOLD},#a07828)`,
-                  clipPath: "polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  flexShrink: 0,
-                }}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0a0d12" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M3 22V10l9-8 9 8v12" />
-                    <path d="M9 22V16h6v6" />
-                    <path d="M12 2v4" />
-                  </svg>
-                </div>
-                <div>
-                  <div style={{ fontSize: 22, fontWeight: 700, lineHeight: 1, letterSpacing: "-0.02em", color: "#fff" }}>
-                    <span style={{ color: GOLD }}>UGO</span>Umrah
-                  </div>
-                  <div style={{ fontSize: 8.5, letterSpacing: "0.18em", color: GOLD, textTransform: "uppercase", marginTop: 2 }}>
-                    Beyond Journey, It's a Call
-                  </div>
-                </div>
+              <div style={{ marginBottom: 4 }}>
+                <img
+                  src="/logo.png"
+                  alt="UGOUmrah"
+                  style={{ height: 52, width: "auto", display: "block" }}
+                />
               </div>
 
               {/* Description */}
@@ -377,21 +358,8 @@ export function Footer() {
             {footer.copyright}
           </p>
 
-          {/* Center logo icon */}
-          <div style={{
-            width: 32,
-            height: 32,
-            background: `linear-gradient(135deg,${GOLD},#a07828)`,
-            clipPath: "polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-          }}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0a0d12" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3 22V10l9-8 9 8v12" />
-              <path d="M9 22V16h6v6" />
-            </svg>
-          </div>
+          {/* Center logo */}
+          <img src="/logo.png" alt="UGOUmrah" style={{ height: 28, width: "auto", opacity: 0.7 }} />
 
           <p style={{ fontSize: 12.5, color: "rgba(210,218,230,0.45)", margin: 0, display: "flex", alignItems: "center", gap: 5 }}>
             Made with <Heart size={12} style={{ color: GOLD }} /> for Pilgrims
