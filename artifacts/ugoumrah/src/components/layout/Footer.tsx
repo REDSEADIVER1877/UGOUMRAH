@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import footerData from "@/data/footer.json";
 import type { FooterContent } from "@/types/content";
+import footerKaaba from "@/assets/footer-kaaba.png";
 
 const footer = footerData as FooterContent;
 
@@ -61,7 +62,7 @@ export function Footer() {
             right: 0,
             width: "38%",
             height: "100%",
-            backgroundImage: "url(https://images.pexels.com/photos/11895059/pexels-photo-11895059.jpeg?cs=tinysrgb&w=1600)",
+            backgroundImage: `url(${footerKaaba})`,
             backgroundSize: "cover",
             backgroundPosition: "center top",
             maskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 30%, rgba(0,0,0,0.75) 100%)",
