@@ -234,7 +234,7 @@ export function Footer() {
               width: "100%",
               height: "100%",
               objectFit: "cover",
-              objectPosition: "30% center",
+              objectPosition: "75% center",
             }}
           />
           {/* Left-edge fade so it blends cleanly into the dark content */}
