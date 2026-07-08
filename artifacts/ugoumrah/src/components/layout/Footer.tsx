@@ -51,27 +51,10 @@ export function Footer() {
     <footer style={{ background: DARK, color: "#fff", fontFamily: "'Inter',sans-serif" }}>
 
       {/* ── Main top section ── */}
-      <div style={{ position: "relative", overflow: "hidden" }}>
+      <div style={{ display: "flex", alignItems: "stretch" }}>
 
-        {/* Kaaba background photo — right side */}
-        <div
-          aria-hidden
-          style={{
-            position: "absolute",
-            top: 0,
-            right: 0,
-            width: "52%",
-            height: "100%",
-            backgroundImage: `url(${footerKaaba})`,
-            backgroundSize: "cover",
-            backgroundPosition: "30% center",
-            maskImage: "linear-gradient(to right, transparent 0%, transparent 12%, rgba(0,0,0,0.15) 30%, rgba(0,0,0,0.65) 55%, black 80%, black 100%)",
-            WebkitMaskImage: "linear-gradient(to right, transparent 0%, transparent 12%, rgba(0,0,0,0.15) 30%, rgba(0,0,0,0.65) 55%, black 80%, black 100%)",
-            pointerEvents: "none",
-          }}
-        />
-
-        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "56px 40px 48px", position: "relative", zIndex: 1 }}>
+        {/* ── Left: all content ── */}
+        <div style={{ flex: "1 1 0", minWidth: 0, padding: "56px 40px 48px" }}>
 
           {/* Grid: brand + 4 columns */}
           <div style={{
@@ -166,7 +149,7 @@ export function Footer() {
             gridTemplateColumns: "auto 1fr",
             gap: 20,
             alignItems: "center",
-            maxWidth: "62%",
+            maxWidth: "100%",
           }}>
             {/* Icon */}
             <div style={{
@@ -238,6 +221,31 @@ export function Footer() {
           </div>
 
         </div>
+
+        {/* ── Right: photo panel ── */}
+        <div style={{ flex: "0 0 36%", position: "relative", overflow: "hidden", minHeight: 400 }}>
+          <img
+            src={footerKaaba}
+            alt=""
+            aria-hidden
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "30% center",
+            }}
+          />
+          {/* Left-edge fade so it blends cleanly into the dark content */}
+          <div aria-hidden style={{
+            position: "absolute",
+            inset: 0,
+            background: `linear-gradient(to right, ${DARK} 0%, rgba(10,13,18,0.6) 30%, transparent 65%)`,
+            pointerEvents: "none",
+          }} />
+        </div>
+
       </div>
 
       {/* ── Sub-footer separator ── */}
