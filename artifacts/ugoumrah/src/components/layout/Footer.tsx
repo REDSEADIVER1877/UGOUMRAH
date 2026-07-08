@@ -60,13 +60,13 @@ export function Footer() {
             position: "absolute",
             top: 0,
             right: 0,
-            width: "38%",
+            width: "52%",
             height: "100%",
             backgroundImage: `url(${footerKaaba})`,
             backgroundSize: "cover",
-            backgroundPosition: "center top",
-            maskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 30%, rgba(0,0,0,0.75) 100%)",
-            WebkitMaskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 30%, rgba(0,0,0,0.75) 100%)",
+            backgroundPosition: "30% center",
+            maskImage: "linear-gradient(to right, transparent 0%, transparent 12%, rgba(0,0,0,0.15) 30%, rgba(0,0,0,0.65) 55%, black 80%, black 100%)",
+            WebkitMaskImage: "linear-gradient(to right, transparent 0%, transparent 12%, rgba(0,0,0,0.15) 30%, rgba(0,0,0,0.65) 55%, black 80%, black 100%)",
             pointerEvents: "none",
           }}
         />
